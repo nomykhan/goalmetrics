@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+const T: Record<string, [number, string][]> = {
+  '1860s': [[1863, 'The Football Association is founded in London on 26 October; the first rules are adopted on 19 November.'], [1864, 'The FA Cup is proposed by Charles Alcock; the first competition is played in 1871–72.']],
+  '1870s': [[1871, 'The Rugby Football Union is formed, confirming the split between football and rugby.'], [1872, 'Scotland v England in Glasgow is the first official international match (0-0).']],
+  '1880s': [[1886, 'IFAB is formed by the four British associations and becomes the guardian of the Laws of the Game.'], [1888, 'The Football League is founded in England, the first professional league competition.']],
+  '1890s': [[1891, 'The penalty kick is introduced.']],
+  '1900s': [[1904, 'FIFA is founded in Paris by Belgium, Denmark, France, the Netherlands, Spain, Sweden and Switzerland.']],
+  '1920s': [[1924, 'Uruguay win the Olympic football tournament in Paris.'], [1928, 'Uruguay defend their Olympic title in Amsterdam.']],
+  '1930s': [[1930, 'The first FIFA World Cup is played in Uruguay, with 13 teams; Uruguay beat Argentina 4-2 in the final.'], [1934, 'Italy win the World Cup at home; the first qualification tournament is played.'], [1938, 'Italy retain the World Cup in France; the next edition is delayed by the Second World War.']],
+  '1940s': [[1946, 'FIFA elects Jules Rimet as president again and resumes planning for the World Cup.']],
+  '1950s': [[1950, 'Uruguay win the 1950 World Cup by beating Brazil 2-1 at the Maracanã.'], [1953, 'Hungary beat England 6-3 at Wembley, England’s first home defeat by a non-British side.'], [1954, 'West Germany’s 3-2 win over Hungary in the Bern final, the Miracle of Bern.'], [1955, 'The European Cup is launched; Real Madrid win the first five editions from 1956.'], [1958, 'Brazil win their first World Cup; Pelé, 17, scores twice in the final against Sweden.'], [1959, 'Alfredo Di Stéfano and Real Madrid win a fourth consecutive European Cup.']],
+  '1960s': [[1960, 'The first UEFA European Championship is held in France; the Soviet Union win.'], [1963, 'Lev Yashin becomes the only goalkeeper to win the Ballon d’Or.'], [1966, 'England win the World Cup at Wembley.'], [1967, 'Celtic become the first British club to win the European Cup.']],
+  '1970s': [[1970, 'Brazil win their third World Cup, the first broadcast in colour, and keep the Jules Rimet trophy.'], [1974, 'The first World Cup with the new trophy; Total Football’s Netherlands lose the final to West Germany.'], [1978, 'Argentina win their first World Cup.']],
+  '1980s': [[1982, 'The first 24-team World Cup in Spain; Italy win, and the first penalty shootout in a World Cup final tournament takes place.'], [1985, 'The Heysel disaster in Brussels leads to a five-year ban on English clubs in Europe.'], [1986, 'Maradona’s Hand of God and Goal of the Century; Argentina win in Mexico.'], [1989, 'Milan win the European Cup with a 4-0 win over Steaua Bucharest.']],
+  '1990s': [[1991, 'The first official FIFA Women’s World Cup is held in China.'], [1992, 'The European Cup is relaunched as the UEFA Champions League.'], [1994, 'The first World Cup in the United States and the first final decided on penalties.'], [1995, 'The Bosman ruling changes the transfer market; Ajax win a fourth European Cup.'], [1998, 'France win their first World Cup; the tournament expands to 32 teams.'], [1999, 'The USA win the Women’s World Cup at home; Manchester United complete the treble.']],
+  '2000s': [[2002, 'South Korea and Japan host the first World Cup in Asia; Brazil win their fifth title.'], [2004, 'Greece win Euro 2004 in Portugal; José Mourinho’s Porto win the Champions League.'], [2006, 'Italy win their fourth World Cup in Germany; Zidane’s last match ends with a red card.'], [2008, 'Spain win Euro 2008, beginning a golden era.'], [2009, 'Barcelona win six trophies in a calendar year; Guardiola’s first Champions League.']],
+  '2010s': [[2010, 'South Africa hosts the first World Cup in Africa; Spain win their first title.'], [2012, 'IFAB approves goal-line technology; Spain win a second Euro.'], [2014, 'Germany beat Brazil 7-1 and win the World Cup in Rio.'], [2016, 'Portugal win their first major international title at Euro 2016 despite losing Cristiano Ronaldo to injury in the final.'], [2018, 'France win their second World Cup; VAR is used at the World Cup for the first time.'], [2019, 'The USA win a fourth Women’s World Cup; Liverpool win the Champions League.']],
+  '2020s': [[2020, 'The COVID-19 pandemic suspends football worldwide; Euro 2020 is postponed to 2021.'], [2021, 'Italy win Euro 2020 at Wembley; Argentina win the Copa América; Messi wins his first Ballon d’Or? No — his seventh.'], [2022, 'Argentina beat France in the greatest final; Morocco reach the first African semi-final; Pelé dies on 29 December.'], [2023, 'Spain win their first Women’s World Cup; Manchester City win the treble.'], [2024, 'Spain win Euro 2024 and the men’s Olympic football tournament; Rodri wins the Ballon d’Or.'], [2025, 'PSG win their first Champions League, beating Inter 5-0; Senegal win the AFCON final in Rabat.'], [2026, 'The first 48-team World Cup across Canada, Mexico and the USA; Spain beat Argentina 1-0 in the final; Mbappé becomes the World Cup’s all-time top scorer.']],
+};
+// remove drafting asides
+for (const k of Object.keys(T)) T[k] = T[k].map(([y, t]) => [y, t.replace('? No. Portugal win their first major title.', '').replace('; Messi wins his first Ballon d’Or? No — his seventh.', '; Messi wins his seventh Ballon d’Or.')] as [number, string]);
+---
+<Base title="Timeline of football history: 1863 to 2026" description="A decade-by-decade timeline of football history: the FA, FIFA, World Cups, European Championships, Women's World Cups, the Bosman ruling, VAR and the 2026 World Cup." path="/history/timeline">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/history">History</a> / Timeline</div>
+    <p class="eyebrow">Atlas · Timeline</p>
+    <h1>Timeline of football</h1>
+    <p class="lead">The defining moments of world football, organised by decade. Use the links to jump to a decade.</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="chips" style="margin-top:14px">{Object.keys(T).map((d) => <a class="chip" href={`#${d}`}>{d}</a>)}</div>
+  {Object.entries(T).reverse().map(([d, items]) => (
+    <section class="atlas atlas-grid" id={d} style="margin-top:18px;scroll-margin-top:80px">
+      <p class="eyebrow crimson">{d}</p>
+      <div class="timeline" style="color:var(--navy)">
+        {items.slice().reverse().map(([y, t]) => <div class="tl-item" style="border-color:#e0d2b2"><span class="tl-min num" style="color:var(--crimson)">{y}</span><span class="tl-text">{t}</span></div>)}
+      </div>
+    </section>
+  ))}
+</Base>

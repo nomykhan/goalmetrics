@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { lineups, fmtDate } from '../../lib/site';
+const list = [...(lineups as any[])].reverse();
+---
+<Base title="World Cup final line-ups: 2010, 2014, 2018 and 2022" description="Confirmed starting line-ups and substitutions for the 2010, 2014, 2018 and 2022 FIFA World Cup finals, with formations and match scores." path="/world-cup/lineups">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / Final line-ups</div>
+    <p class="eyebrow">Atlas · Match centre</p>
+    <h1>World Cup final line-ups</h1>
+    <p class="lead">Starting XIs, formations and substitutes used in four recent World Cup finals, curated and sourced. Our free data feed does not include current match line-ups, so this archive focuses on finals we can verify.</p>
+  </div>
+  <Freshness kind="curated" />
+  {list.map((lu: any) => (
+    <section class="section" style="margin-top:26px">
+      <h2>{lu.match}</h2>
+      <p class="small muted">{fmtDate(lu.date)} · {lu.venue} · <b>{lu.score}</b>{lu.extra ? ` · ${lu.extra}` : ''}</p>
+      <div class="grid g2">
+        {[lu.home, lu.away].map((t: any) => (
+          <div class="pitch-card">
+            <p class="eyebrow" style="color:#c6f432">{t.team} · {t.formation}</p>
+            <ol class="xi">{t.xi.map((n: string, i: number) => <li><span class="no">{i + 1}</span>{n}</li>)}</ol>
+            <p class="eyebrow" style="color:#9fe0b0;margin-top:14px">Substitutes used</p>
+            <ul class="small" style="margin:0;padding-left:18px;position:relative;z-index:1">{t.subs.map((s: string) => <li>{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="legend-note">{lu.source}</p>
+    </section>
+  ))}
+</Base>

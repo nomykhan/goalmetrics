@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Freshness from '../../../components/Freshness.astro';
+import { tournaments } from '../../../lib/site';
+const ww = tournaments.women_world_cup;
+const eds = [...ww.editions].reverse();
+---
+<Base title="FIFA Women’s World Cup history 1991–2023" description="Every FIFA Women’s World Cup from China 1991 to Australia and New Zealand 2023: champions, runners-up, final scores and top scorers." path="/world-cup/women">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / Women’s World Cup</div>
+    <p class="eyebrow">Atlas · Women’s football</p>
+    <h1>FIFA Women’s World Cup</h1>
+    <p class="lead">From 12 teams in China in 1991 to 32 teams in Australia and New Zealand in 2023 — and on to Brazil 2027.</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="year-strip" style="margin-top:14px">
+    {ww.editions.map((e: any) => <a class="year-cell" href={`/world-cup/women/${e.year}`} style="background:var(--panel);border-color:var(--line)"><div class="y">{e.year}</div><div class="c">{e.champion}</div><div class="h" style="color:var(--muted2)">{e.host}</div></a>)}
+    <a class="year-cell" href="/world-cup/women/2027" style="background:var(--lime-dim);border-color:var(--lime)"><div class="y">2027</div><div class="c">Brazil</div><div class="h" style="color:var(--muted)">Upcoming</div></a>
+  </div>
+  <div class="tbl-wrap" style="margin-top:20px">
+    <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Year</th><th scope="col" style="text-align:left">Host</th><th scope="col" style="text-align:left">Champion</th><th scope="col" style="text-align:left" class="hide-m">Runner-up</th><th scope="col" style="text-align:left" class="hide-m">Top scorer</th></tr></thead>
+      <tbody>{eds.map((e: any) => <tr><td style="text-align:left" class="num"><a href={`/world-cup/women/${e.year}`}><b>{e.year}</b></a></td><td style="text-align:left">{e.host}</td><td style="text-align:left"><b style="color:var(--lime)">{e.champion}</b></td><td style="text-align:left" class="hide-m">{e.runner_up}</td><td style="text-align:left" class="hide-m">{e.top_scorer} ({e.top_scorer_goals})</td></tr>)}</tbody>
+    </table>
+  </div>
+  <style>@media (max-width: 640px) { .hide-m { display: none; } }</style>
+  <section class="section">
+    <h2>Titles by nation</h2>
+    <ul class="record-list">{ww.tally.map(([n, v]: any) => <li style="border-color:var(--line)"><span>{n}</span><span class="v">{v}</span></li>)}</ul>
+  </section>
+</Base>

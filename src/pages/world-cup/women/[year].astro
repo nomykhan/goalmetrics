@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TeamBadge from '../../../components/TeamBadge.astro';
+import Freshness from '../../../components/Freshness.astro';
+import { tournaments } from '../../../lib/site';
+export function getStaticPaths() { return tournaments.women_world_cup.editions.map((e) => ({ params: { year: String(e.year) } })); }
+const e = tournaments.women_world_cup.editions.find((x) => String(x.year) === Astro.params.year)!;
+const eds = tournaments.women_world_cup.editions;
+const idx = eds.indexOf(e); const prev = eds[idx - 1]; const next = eds[idx + 1];
+const finalScore = e.final_score.split('(')[0].trim();
+---
+<Base title={`${e.year} FIFA Women’s World Cup: ${e.champion} beat ${e.runner_up}`} description={`${e.year} FIFA Women’s World Cup in ${e.host}. Final: ${e.champion} ${e.final_score} ${e.runner_up} at ${e.final_venue}. Top scorer: ${e.top_scorer} (${e.top_scorer_goals}).`} path={`/world-cup/women/${e.year}`}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / <a href="/world-cup/women">Women’s World Cup</a> / {e.year}</div>
+    <p class="eyebrow">FIFA Women’s World Cup · {e.host}</p>
+    <h1>{e.year} Women’s World Cup: {e.champion} are champions</h1>
+    <p class="lead">{e.note}</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="hero-main" style="min-height:0">
+    <div>
+      <div class="date-line"><span class="tag ft">Final</span> &nbsp;{e.final_venue}</div>
+      <div class="hero-match" style="margin-top:18px">
+        <div class="tm"><TeamBadge team={e.champion} size="xl" /><span>{e.champion}</span></div>
+        <div class="big num">{finalScore}{e.final_score.includes('penalties') ? <small>{e.final_score.match(/\(([^)]+)\)/)?.[1]}</small> : <small>&nbsp;</small>}</div>
+        <div class="tm"><TeamBadge team={e.runner_up} size="xl" /><span>{e.runner_up}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="panel"><p class="eyebrow">Champion</p><h3 style="margin:0">{e.champion}</h3></div>
+    <div class="panel"><p class="eyebrow">Runner-up</p><h3 style="margin:0">{e.runner_up}</h3></div>
+    <div class="panel"><p class="eyebrow">Top scorer</p><h3 style="margin:0">{e.top_scorer}</h3><p class="small muted" style="margin:2px 0 0">{e.top_scorer_team} · {e.top_scorer_goals} goals</p></div>
+  </div>
+  <nav class="chips" style="justify-content:space-between;margin-top:24px">
+    <span>{prev ? <a class="chip" href={`/world-cup/women/${prev.year}`}>← {prev.year}</a> : ''}</span>
+    <span>{next ? <a class="chip" href={`/world-cup/women/${next.year}`}>{next.year} →</a> : <a class="chip" href="/world-cup/women/2027">2027 preview →</a>}</span>
+  </nav>
+</Base>

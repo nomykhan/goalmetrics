@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import { clubs } from '../../lib/site';
+const sorted = [...(clubs as any[])].sort((a, b) => a.country.localeCompare(b.country) || a.name.localeCompare(b.name));
+const byCountry: Record<string, any[]> = {};
+for (const c of sorted) (byCountry[c.country] ||= []).push(c);
+---
+<Base title="Football clubs: history, honours, stadiums and legends" description="Club profiles for 21 of the world's greatest football clubs: history, foundation year, stadium, major trophies and club legends." path="/clubs">
+  <div class="page-hero">
+    <p class="eyebrow">Leagues &amp; clubs</p>
+    <h1>Football clubs</h1>
+    <p class="lead">History, foundation, stadium, major trophies and legends for 21 of the most storied clubs in world football — from Madrid and Manchester to Buenos Aires and Riyadh.</p>
+  </div>
+  {Object.entries(byCountry).map(([country, list]) => (
+    <section class="section" style="margin-top:28px">
+      <h2>{country}</h2>
+      <div class="grid g3">
+        {list.map((c) => (
+          <a class="card" href={`/clubs/${c.slug}`} style="display:flex;gap:14px;align-items:center">
+            <TeamBadge team={c.name} size="lg" />
+            <div style="min-width:0">
+              <h3 style="margin:0">{c.name}</h3>
+              <p class="small muted" style="margin:2px 0 0">Founded {c.founded} · {c.stadium}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

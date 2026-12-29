@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TeamBadge from '../../../components/TeamBadge.astro';
+import { tournaments, daysBetween, todayISO } from '../../../lib/site';
+const ww = tournaments.women_world_cup;
+const d = daysBetween(todayISO(), '2027-06-24');
+const champs = [...ww.editions].reverse();
+---
+<Base title="2027 FIFA Women’s World Cup in Brazil: dates and preview" description="The 2027 FIFA Women’s World Cup in Brazil runs from 24 June to 25 July 2027. Dates, format, previous champions and what to watch." path="/world-cup/women/2027">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / <a href="/world-cup/women">Women’s World Cup</a> / 2027</div>
+    <p class="eyebrow">Upcoming · {ww.next.status}</p>
+    <h1>2027 FIFA Women’s World Cup</h1>
+    <p class="lead">Brazil host the tenth FIFA Women’s World Cup — the first staged in South America — from {ww.next.dates}, with {ww.next.teams} teams.</p>
+  </div>
+  <div class="hero-main" style="min-height:0">
+    <div class="hero-match">
+      <div class="tm"><TeamBadge team="Brazil" size="xl" /><span>Brazil</span></div>
+      <div class="big num" style="font-size:clamp(2.4rem,8vw,4.2rem)">{d}<small>days to go</small></div>
+      <div class="tm"><TeamBadge team="FIFA" size="xl" /><span>32 teams</span></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="panel"><p class="eyebrow">Dates</p><h3 style="margin:0">{ww.next.dates}</h3></div>
+    <div class="panel"><p class="eyebrow">Host</p><h3 style="margin:0">Brazil</h3></div>
+    <div class="panel"><p class="eyebrow">Defending champions</p><h3 style="margin:0">Spain</h3><p class="small muted" style="margin:0">Won their first title in 2023</p></div>
+  </div>
+  <section class="section">
+    <h2>The road to Brazil</h2>
+    <p class="muted">The 2027 tournament is the first Women’s World Cup in South America. Brazil reached the 2007 final and have long been one of the strongest teams in the Americas; the host nation will hope home advantage can bring a first title.</p>
+    <h3>Previous finals</h3>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col" style="text-align:left">Year</th><th scope="col" style="text-align:left">Final</th><th scope="col" style="text-align:left">Venue</th></tr></thead>
+      <tbody>{champs.map((e: any) => <tr><td style="text-align:left" class="num">{e.year}</td><td style="text-align:left"><b>{e.champion}</b> {e.final_score} {e.runner_up}</td><td style="text-align:left" class="muted">{e.final_venue}</td></tr>)}</tbody></table></div>
+    <p class="legend-note">Qualified teams, squad lists and the match schedule will be added when FIFA publishes them. No predicted results or simulated squads are shown.</p>
+  </section>
+</Base>

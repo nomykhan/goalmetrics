@@ -1,0 +1,7 @@
+---
+import { monogram, teamColor } from '../lib/site';
+interface Props { team: string; size?: 'sm' | 'lg' | 'xl'; }
+const { team, size = 'sm' } = Astro.props;
+const cls = size === 'sm' ? 'badge' : `badge ${size}`;
+---
+<span class={cls} style={`background:${teamColor(team)}`} aria-hidden="true">{monogram(team)}</span>

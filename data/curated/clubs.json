@@ -1,0 +1,326 @@
+[
+ {
+  "slug": "real-madrid",
+  "name": "Real Madrid",
+  "aliases": [
+   "Real Madrid CF"
+  ],
+  "country": "Spain",
+  "city": "Madrid",
+  "founded": 1902,
+  "stadium": "Santiago Bernabéu",
+  "honours": "15 European Cups, 36 La Liga titles (as of 2025)",
+  "legends": "Di Stéfano, Puskás, Raúl, Zidane, Ronaldo, Ramos, Modrić",
+  "history": "Founded in 1902 and made royal in 1920, Real Madrid became the club of Europe in the 1950s by winning the first five European Cups. The club has won more European Cups than any other, including three in a row between 2016 and 2018 and again in 2022 and 2024.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "fc-barcelona",
+  "name": "FC Barcelona",
+  "aliases": [
+   "FC Barcelona",
+   "Barcelona"
+  ],
+  "country": "Spain",
+  "city": "Barcelona",
+  "founded": 1899,
+  "stadium": "Spotify Camp Nou",
+  "honours": "5 European Cups, 28 La Liga titles (as of 2025)",
+  "legends": "Cruyff, Messi, Xavi, Iniesta, Ronaldinho, Puyol",
+  "history": "Founded in 1899 by Swiss, Catalan and English enthusiasts, Barcelona carries the slogan Més que un club (\"more than a club\"). The Cruyff era, the Guardiola years and Messi’s 17 seasons made Barcelona the defining club of the 21st century, with trebles in 2009 and 2015.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "manchester-united",
+  "name": "Manchester United",
+  "aliases": [
+   "Manchester United FC"
+  ],
+  "country": "England",
+  "city": "Manchester",
+  "founded": 1878,
+  "stadium": "Old Trafford",
+  "honours": "3 European Cups, 20 English top-flight titles (as of 2025)",
+  "legends": "George Best, Bobby Charlton, Denis Law, Eric Cantona, Ryan Giggs, Cristiano Ronaldo, Alex Ferguson (manager)",
+  "history": "Born as Newton Heath in 1878, United became the first English club to win the European Cup in 1968, ten years after the Munich air disaster. Under Sir Alex Ferguson the club won 13 Premier League titles and the 1999 treble.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "manchester-city",
+  "name": "Manchester City",
+  "aliases": [
+   "Manchester City FC"
+  ],
+  "country": "England",
+  "city": "Manchester",
+  "founded": 1880,
+  "stadium": "Etihad Stadium",
+  "honours": "1 European Cup, 10 English top-flight titles (as of 2025)",
+  "legends": "Kun Agüero, David Silva, Vincent Kompany, Kevin De Bruyne, Pep Guardiola (manager)",
+  "history": "Formed in 1880 as St Mark’s, City won their first league title in 1937 and first European trophy, the Cup Winners’ Cup, in 1970. Under Pep Guardiola they won six league titles in seven seasons and completed the English treble and their first Champions League title in 2022–23.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "liverpool",
+  "name": "Liverpool",
+  "aliases": [
+   "Liverpool FC"
+  ],
+  "country": "England",
+  "city": "Liverpool",
+  "founded": 1892,
+  "stadium": "Anfield",
+  "honours": "6 European Cups, 19 English top-flight titles (as of 2025)",
+  "legends": "Bill Shankly, Bob Paisley, Kenny Dalglish, Steven Gerrard, Mohamed Salah",
+  "history": "Liverpool’s European dynasty of the 1970s and 1980s produced six European Cups, the most by an English club. The 2005 Champions League final in Istanbul, where Liverpool came from 3-0 down at half-time to beat AC Milan on penalties, is among the greatest comebacks in football.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "arsenal",
+  "name": "Arsenal",
+  "aliases": [
+   "Arsenal FC"
+  ],
+  "country": "England",
+  "city": "London",
+  "founded": 1886,
+  "stadium": "Emirates Stadium",
+  "honours": "13 English top-flight titles (as of 2025); 2025–26 Premier League champions",
+  "legends": "Herbert Chapman, Arsène Wenger (manager), Thierry Henry, Patrick Vieira, Dennis Bergkamp",
+  "history": "Arsenal, born as Dial Square in 1886, won the 2003–04 Premier League unbeaten — the \"Invincibles\". In 2025–26 the club won its first league title since 2004, confirmed by the final standings published by OpenFootball.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "chelsea",
+  "name": "Chelsea",
+  "aliases": [
+   "Chelsea FC"
+  ],
+  "country": "England",
+  "city": "London",
+  "founded": 1905,
+  "stadium": "Stamford Bridge",
+  "honours": "2 European Cups, 2 Europa Leagues, 2 Cup Winners’ Cups, 6 English top-flight titles (as of 2025)",
+  "legends": "Frank Lampard, John Terry, Didier Drogba, Eden Hazard",
+  "history": "Chelsea became the first London club to win the European Cup in 2012 and won it again in 2021. The Roman Abramovich era brought five Premier League titles between 2005 and 2017.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "bayern-munich",
+  "name": "Bayern Munich",
+  "aliases": [
+   "FC Bayern München"
+  ],
+  "country": "Germany",
+  "city": "Munich",
+  "founded": 1900,
+  "stadium": "Allianz Arena",
+  "honours": "6 European Cups, 33 Bundesliga titles (as of 2025)",
+  "legends": "Franz Beckenbauer, Gerd Müller, Karl-Heinz Rummenigge, Oliver Kahn, Philipp Lahm",
+  "history": "Bayern won three consecutive European Cups from 1974 to 1976 and completed a second treble in 2019–20 under Hansi Flick. No club has dominated a national league as completely as Bayern have dominated the Bundesliga since 2013.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "borussia-dortmund",
+  "name": "Borussia Dortmund",
+  "aliases": [
+   "Borussia Dortmund",
+   "BVB"
+  ],
+  "country": "Germany",
+  "city": "Dortmund",
+  "founded": 1909,
+  "stadium": "Signal Iduna Park",
+  "honours": "1 European Cup, 2 UEFA Cups, 8 Bundesliga titles (as of 2025)",
+  "legends": "Jürgen Kohler, Marco Reus, Michael Zorc",
+  "history": "Dortmund beat Juventus 3-1 in the 1997 Champions League final in Munich and won back-to-back Bundesliga titles in 2011 and 2012. The 80,000-capacity \"Yellow Wall\" at Signal Iduna Park is one of world football’s most famous sights.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "juventus",
+  "name": "Juventus",
+  "aliases": [
+   "Juventus FC"
+  ],
+  "country": "Italy",
+  "city": "Turin",
+  "founded": 1897,
+  "stadium": "Allianz Stadium",
+  "honours": "2 European Cups, 36 Serie A titles (as of 2025)",
+  "legends": "Giampiero Boniperti, Gaetano Scirea, Roberto Baggio, Alessandro Del Piero, Gianluigi Buffon, Andrea Pirlo",
+  "history": "The most successful club in Italian history, Juventus won the European Cup in 1985 and 1996. Juventus hold the record for consecutive Serie A titles, nine in a row between 2012 and 2020.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "ac-milan",
+  "name": "AC Milan",
+  "aliases": [
+   "AC Milan"
+  ],
+  "country": "Italy",
+  "city": "Milan",
+  "founded": 1899,
+  "stadium": "San Siro",
+  "honours": "7 European Cups, 19 Serie A titles (as of 2025)",
+  "legends": "Paolo Maldini, Franco Baresi, Ruud Gullit, Marco van Basten, Kaká, Andrea Pirlo",
+  "history": "Milan are second only to Real Madrid in European Cups, winning back-to-back titles in 1989 and 1990 under Arrigo Sacchi and again in 1994. The club’s rivalry with Inter, the Derby della Madonnina, is one of the oldest in world football.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "inter-milan",
+  "name": "Inter Milan",
+  "aliases": [
+   "FC Internazionale Milano",
+   "Inter"
+  ],
+  "country": "Italy",
+  "city": "Milan",
+  "founded": 1908,
+  "stadium": "San Siro",
+  "honours": "3 European Cups, 20 Serie A titles (as of 2025)",
+  "legends": "Helenio Herrera (manager), Giacinto Facchetti, Javier Zanetti, Ronaldo",
+  "history": "Inter’s Catenaccio side under Helenio Herrera won consecutive European Cups in 1964 and 1965. Inter won the treble in 2009–10 under José Mourinho and won the 2025–26 Serie A title according to the standings published by OpenFootball.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "paris-saint-germain",
+  "name": "Paris Saint-Germain",
+  "aliases": [
+   "Paris Saint-Germain FC"
+  ],
+  "country": "France",
+  "city": "Paris",
+  "founded": 1970,
+  "stadium": "Parc des Princes",
+  "honours": "1 European Cup (2024–25), 13 Ligue 1 titles (as of 2025)",
+  "legends": "Kylian Mbappé, Neymar, Thiago Silva",
+  "history": "PSG were founded in 1970 and won their first European Cup in 2024–25, beating Inter Milan 5-0 in the final in Munich. The Qatari investment since 2011 turned Paris into one of the wealthiest clubs in the world.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "ajax",
+  "name": "Ajax",
+  "aliases": [
+   "AFC Ajax",
+   "Ajax"
+  ],
+  "country": "Netherlands",
+  "city": "Amsterdam",
+  "founded": 1900,
+  "stadium": "Johan Cruijff ArenA",
+  "honours": "4 European Cups, 36 Eredivisie titles (as of 2025)",
+  "legends": "Johan Cruyff, Johan Neeskens, Marco van Basten, Dennis Bergkamp",
+  "history": "Ajax won three consecutive European Cups from 1971 to 1973 with Total Football, and a fourth in 1995 with a team led by Patrick Kluivert, Edgar Davids and Jari Litmanen.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "benfica",
+  "name": "Benfica",
+  "aliases": [
+   "Sport Lisboa e Benfica",
+   "SL Benfica"
+  ],
+  "country": "Portugal",
+  "city": "Lisbon",
+  "founded": 1904,
+  "stadium": "Estádio da Luz",
+  "honours": "2 European Cups, 38 Primeira Liga titles (as of 2025)",
+  "legends": "Eusébio, Toni, Simão Sabrosa, Álex Grimaldo",
+  "history": "Benfica won the European Cup in 1961 and 1962 under Béla Guttmann, ending Real Madrid’s five-year dominance, and reached five finals in eight seasons between 1961 and 1968.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "porto",
+  "name": "Porto",
+  "aliases": [
+   "FC Porto"
+  ],
+  "country": "Portugal",
+  "city": "Porto",
+  "founded": 1893,
+  "stadium": "Estádio do Dragão",
+  "honours": "2 European Cups, 2 Europa Leagues, 30 Primeira Liga titles (as of 2025)",
+  "legends": "José Mourinho (manager), Deco, Ricardo Quaresma",
+  "history": "Porto won the European Cup in 1987 under Artur Jorge and the Champions League in 2004 under José Mourinho, a team built on a scouting model that later shaped European transfer markets.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "celtic",
+  "name": "Celtic",
+  "aliases": [
+   "Celtic FC"
+  ],
+  "country": "Scotland",
+  "city": "Glasgow",
+  "founded": 1887,
+  "stadium": "Celtic Park",
+  "honours": "1 European Cup, 53 Scottish top-flight titles (as of 2025)",
+  "legends": "Jock Stein (manager), Billy McNeill, Kenny Dalglish, Henrik Larsson",
+  "history": "Founded in 1887 by Irish Catholic monks in Glasgow, Celtic became the first British club to win the European Cup in 1967, the \"Lisbon Lions\" beating Inter Milan 2-1 in Lisbon.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "boca-juniors",
+  "name": "Boca Juniors",
+  "aliases": [
+   "Club Atlético Boca Juniors"
+  ],
+  "country": "Argentina",
+  "city": "Buenos Aires",
+  "founded": 1905,
+  "stadium": "La Bombonera",
+  "honours": "6 Copa Libertadores (most successful), 3 Intercontinental Cups",
+  "legends": "Juan Román Riquelme, Diego Maradona, Carlos Bianchi (manager)",
+  "history": "Boca Juniors are Argentina’s most successful club in continental competition, with six Copa Libertadores titles, and the club of Maradona and Riquelme.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "river-plate",
+  "name": "River Plate",
+  "aliases": [
+   "Club Atlético River Plate"
+  ],
+  "country": "Argentina",
+  "city": "Buenos Aires",
+  "founded": 1901,
+  "stadium": "Estadio Monumental",
+  "honours": "4 Copa Libertadores, 3 Intercontinental Cups, 38 Argentine league titles (as of 2025)",
+  "legends": "Marcel Gallardo (manager), Enzo Francescoli",
+  "history": "River Plate won the Intercontinental Cup in 1986 under Héctor Veira and a second Copa Libertadores in 2018, beating Boca Juniors 3-1 in a final played in Madrid.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "al-hilal",
+  "name": "Al-Hilal",
+  "aliases": [
+   "Al-Hilal Saudi FC",
+   "Al-Hilal"
+  ],
+  "country": "Saudi Arabia",
+  "city": "Riyadh",
+  "founded": 1957,
+  "stadium": "Kingdom Arena",
+  "honours": "4 AFC Champions League titles (record), 19 Saudi league titles (as of 2025)",
+  "legends": "Salem Al-Dawsari, Yasser Al-Qahtani, Mohamed Al-Deayea",
+  "history": "Al-Hilal are the most successful club in Asian club competition, with four AFC Champions League titles, including a run of three in four years between 2019 and 2021.",
+  "source": "FIFA, UEFA, AFC and club official records; titles as of 2025 unless stated."
+ },
+ {
+  "slug": "atletico-madrid",
+  "name": "Atlético Madrid",
+  "aliases": [
+   "Club Atlético de Madrid",
+   "Atlético de Madrid",
+   "Atletico Madrid",
+   "Club Atletico de Madrid"
+  ],
+  "country": "Spain",
+  "city": "Madrid",
+  "founded": 1903,
+  "stadium": "Riyadh Air Metropolitano",
+  "honours": "3 Europa Leagues, 11 La Liga titles (as of 2025)",
+  "legends": "Diego Simeone (manager), Koke, Fernando Torres, Diego Godín, Jan Oblak",
+  "history": "Founded in 1903, Atlético won the Europa League three times (2010, 2012, 2018) and reached the Champions League finals of 2014 and 2016. Under Diego Simeone they won La Liga in 2014 and 2021.",
+  "source": "La Liga, UEFA and club official records; titles as of 2025."
+ }
+]

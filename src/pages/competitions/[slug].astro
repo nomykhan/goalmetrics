@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import StandingsTable from '../../components/StandingsTable.astro';
+import MatchRow from '../../components/MatchRow.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import Freshness from '../../components/Freshness.astro';
+import { leagues, leagueById, champions, clubForTeam, season } from '../../lib/site';
+
+export function getStaticPaths() { return leagues.map((l) => ({ params: { slug: l.id } })); }
+const l = leagueById[Astro.params.slug!];
+const info: Record<string, any> = {
+  'premier-league': { founded: 1992, clubs: 20, rounds: 38, record: ['Alan Shearer', 260, 'most career Premier League goals'], note: 'The top division of English football, founded in 1992 when the First Division clubs left the Football League.' },
+  'championship': { founded: 2004, clubs: 24, rounds: 46, record: ['Not yet verified', 0, 'our editorial desk has not verified the English second-tier scoring record'], note: 'The second tier of English football. The top two are promoted automatically, third to sixth enter the play-offs.' },
+  'bundesliga': { founded: 1963, clubs: 18, rounds: 34, record: ['Gerd Müller', 365, 'most Bundesliga goals'], note: 'Germany’s top flight, created in 1963. Bayern Munich hold the record for consecutive titles.' },
+  'la-liga': { founded: 1929, clubs: 20, rounds: 38, record: ['Lionel Messi', 474, 'most La Liga goals'], note: 'Spain’s top division, first played in 1929. Real Madrid and Barcelona have dominated its history.' },
+  'serie-a': { founded: 1898, clubs: 20, rounds: 38, record: ['Silvio Piola', 274, 'most Serie A goals'], note: 'The top flight of Italian football; the Serie A name dates from 1929.' },
+  'ligue-1': { founded: 1932, clubs: 18, rounds: 34, record: ['Delio Onnis', 299, 'most goals in the French top flight'], note: 'France’s top division, professional since 1932. Paris Saint-Germain have won most titles in the modern era.' },
+  'eredivisie': { founded: 1956, clubs: 18, rounds: 34, record: ['Willy van der Kuijlen', 311, 'most Eredivisie goals'], note: 'The Netherlands’ top division, formed in 1956. Ajax, PSV and Feyenoord are its traditional powers.' },
+  'primeira-liga': { founded: 1934, clubs: 18, rounds: 34, record: ['Eusébio', 319, 'Primeira Liga goals (widely cited)'], note: 'Portugal’s top division, with Benfica, Porto and Sporting as its big three.' },
+}[l.id];
+const rounds = Array.from(new Set(l.matches.map((m: any) => m.round)));
+const playedByRound = (r: string) => l.matches.filter((m: any) => m.round === r && m.score);
+const upcoming = rounds.filter((r) => playedByRound(r).length < l.matches.filter((m: any) => m.round === r).length).slice(0, 4);
+const finished = rounds.filter((r) => playedByRound(r).length === l.matches.filter((m: any) => m.round === r).length).slice(-4).reverse();
+const ch = (champions[l.id] || []).slice().reverse();
+const tally: Record<string, number> = {};
+for (const c of ch) tally[c.champion] = (tally[c.champion] || 0) + 1;
+const tallyArr = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+---
+<Base title={`${l.name} table ${season}: fixtures, results and champions`} description={`${l.name} (${l.country}) 2026–27 standings computed from every published result, upcoming fixtures, recent results, champions since 2010–11 and club profiles.`} path={`/competitions/${l.id}`}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/competitions">Competitions</a> / {l.name}</div>
+    <p class="eyebrow">{l.country} · {season} season</p>
+    <h1>{l.name}</h1>
+    <p class="lead">{info.note}</p>
+  </div>
+  <dl class="kv">
+    <div><dt>Founded</dt><dd class="num">{info.founded}</dd></div>
+    <div><dt>Clubs</dt><dd class="num">{info.clubs}</dd></div>
+    <div><dt>Rounds</dt><dd class="num">{info.rounds}</dd></div>
+    <div><dt>Kick-off times</dt><dd>{l.tz}</dd></div>
+    <div><dt>All-time top scorer</dt><dd>{info.record[0]} · {info.record[1]}</dd></div>
+  </dl>
+  <nav class="tabs" aria-label="League sections">
+    <a href="#table" aria-current="page">Table</a><a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#scorers">Scorers</a><a href="#champions">Champions</a><a href="#clubs">Clubs</a>
+  </nav>
+  <Freshness kind="scores" />
+  <section id="table">
+    <h2>Standings {season}</h2>
+    <StandingsTable table={l.table} />
+    <p class="legend-note">P played · W won · D drawn · L lost · GF goals for · GA goals against · GD goal difference · Pts points. Form shows the last five results, oldest first.</p>
+  </section>
+  <section class="section split" id="fixtures">
+    <div>
+      <h2>Fixtures</h2>
+      {upcoming.length === 0 && <div class="empty">The 2026–27 season has finished or no future fixtures are published yet.</div>}
+      {upcoming.map((r) => (
+        <div class="comp-block"><div class="cb-head"><h3>{r}</h3><span class="tiny muted">{l.matches.filter((m: any) => m.round === r && !m.score).length} matches</span></div>
+          {l.matches.filter((m: any) => m.round === r && !m.score).map((m: any) => <MatchRow m={m} />)}
+        </div>
+      ))}
+    </div>
+    <div id="scorers">
+      <h2>Top scorers</h2>
+      <div class="panel">
+        <p class="eyebrow">2026–27 season</p>
+        <p class="muted" style="margin:0 0 14px">Goalscorer data for the current season is not published in our free source. We show no invented list.</p>
+        <hr class="rule" style="border-color:var(--line)" />
+        <p class="eyebrow">All-time record</p>
+        <p class="stat-hero num">{info.record[1] || '—'}</p>
+        <p style="margin:4px 0 0"><b>{info.record[0]}</b> — {info.record[2]}. <span class="tiny muted">Source: league official records.</span></p>
+      </div>
+      <Freshness kind="scores" />
+    </div>
+  </section>
+  <section class="section" id="results">
+    <h2>Latest results</h2>
+    {finished.map((r) => (
+      <div class="comp-block"><div class="cb-head"><h3>{r}</h3><span class="tiny muted">{playedByRound(r).length} played</span></div>
+        {playedByRound(r).map((m: any) => <MatchRow m={m} />)}
+      </div>
+    ))}
+  </section>
+  <section class="section" id="champions">
+    <h2>Champions since 2010–11</h2>
+    <div class="split-even">
+      <div class="tbl-wrap">
+        <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Season</th><th scope="col" style="text-align:left">Champion</th><th scope="col">Pts</th><th scope="col">Played</th></tr></thead>
+          <tbody>{ch.map((c: any) => <tr><td style="text-align:left">{c.season}</td><td style="text-align:left"><span class="team-cell" style="min-width:0"><TeamBadge team={c.champion} />{c.champion}</span></td><td class="num">{c.points}</td><td class="num">{c.played}{c.complete ? '' : '*'}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Titles in this period</h3>
+        <ul class="record-list" style="color:var(--text)">
+          {tallyArr.map(([n, v]) => <li style="border-color:var(--line)"><span>{n}</span><span class="v">{v}</span></li>)}
+        </ul>
+        <p class="tiny muted" style="margin-top:12px">Champions computed by GoalMetrics from final standings (points, then goal difference, then goals scored). * = a few matches missing from the source data, so the table was computed from published results only.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="clubs">
+    <h2>Clubs in {l.name}</h2>
+    <div class="grid g4">
+      {l.table.map((r: any, i: number) => {
+        const c = clubForTeam(r.team);
+        return c
+          ? <a class="card" href={`/clubs/${c.slug}`} style="padding:12px"><span class="team"><TeamBadge team={r.team} /><span class="name">{r.team}</span></span><span class="tiny muted">Club profile →</span></a>
+          : <div class="card" style="padding:12px"><span class="team"><TeamBadge team={r.team} /><span class="name">{r.team}</span></span><span class="tiny muted">Position {i + 1}</span></div>;
+      })}
+    </div>
+    <p class="legend-note">Club profiles with history, honours and legends are available for 21 of the best-known clubs. <a href="/clubs" style="text-decoration:underline">See all club profiles</a>.</p>
+  </section>
+</Base>

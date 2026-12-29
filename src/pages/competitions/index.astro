@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import StandingsTable from '../../components/StandingsTable.astro';
+import { leagues, champions, season } from '../../lib/site';
+---
+<Base title="Football leagues: tables, fixtures, results and champions" description="2026–27 league tables, fixtures, results and champions for the Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga and the Championship, plus European and Asian club competitions." path="/competitions">
+  <div class="page-hero">
+    <p class="eyebrow">Leagues &amp; clubs</p>
+    <h1>Europe’s leagues, {season} season</h1>
+    <p class="lead">Every table is computed from each match published in our free data source — every result, every goal difference. Champions history covers 2010–11 to the present.</p>
+  </div>
+  <div class="grid g2">
+    {leagues.map((l) => (
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+          <h2 style="margin:0"><a href={`/competitions/${l.id}`}>{l.name}</a></h2>
+          <span class="tiny muted">{l.country} · {l.matches.length} fixtures · last champion: {(champions[l.id] || [])[0]?.champion || '—'}</span>
+        </div>
+        <StandingsTable table={l.table} compact />
+        <p style="margin:10px 0 0"><a class="more" href={`/competitions/${l.id}`} style="color:var(--lime);font-weight:600">Table, fixtures, results, champions →</a></p>
+      </div>
+    ))}
+  </div>
+  <section class="section">
+    <h2>International club competitions</h2>
+    <div class="grid g3">
+      <a class="card" href="/competitions/champions-league"><p class="eyebrow">UEFA</p><h3>UEFA Champions League</h3><p class="small muted" style="margin:0">All 70 finals, 1956–2025, champions by club and the greatest finals.</p></a>
+      <a class="card" href="/competitions/afc-champions-league"><p class="eyebrow">AFC</p><h3>AFC Champions League Elite</h3><p class="small muted" style="margin:0">Recent Asian champions and the new 2024–25 format.</p></a>
+      <a class="card" href="/competitions/world-leagues"><p class="eyebrow">Beyond Europe</p><h3>Leagues around the world</h3><p class="small muted" style="margin:0">Saudi Pro League, MLS, Liga MX, Brasileirão, J1, K League and more.</p></a>
+    </div>
+    <p class="legend-note">UEFA Europa League, UEFA Conference League and the domestic cups are not yet covered by our free data source. They will be added as soon as a legally usable free feed becomes available.</p>
+  </section>
+</Base>

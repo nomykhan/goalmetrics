@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import Freshness from '../../components/Freshness.astro';
+import { players } from '../../lib/site';
+const legends = (players as any[]).filter((p) => p.kind === 'legend');
+const current = (players as any[]).filter((p) => p.kind === 'current');
+---
+<Base title="Football players: legends and current stars" description="Profiles of football's greatest players — Pelé, Maradona, Messi, Ronaldo, Cruyff, Beckenbauer, Yashin and more — plus current stars such as Mbappé, Haaland, Bellingham and Lamine Yamal." path="/players">
+  <div class="page-hero">
+    <p class="eyebrow">Players &amp; legends</p>
+    <h1>Players</h1>
+    <p class="lead">Career histories, honours, records and the stories that made them. Every statistic carries its competition and source.</p>
+  </div>
+  <Freshness kind="curated" />
+  <h2>Legends</h2>
+  <div class="grid g3">
+    {legends.map((p) => (
+      <a class="card" href={`/players/${p.slug}`} style="display:flex;gap:14px;align-items:center">
+        <TeamBadge team={p.country} size="lg" />
+        <div style="min-width:0">
+          <h3 style="margin:0">{p.name}</h3>
+          <p class="small muted" style="margin:2px 0 0">{p.country} · {p.position}</p>
+          <p class="tiny" style="margin:2px 0 0;color:var(--lime)">{p.key}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+  <h2 style="margin-top:34px">Current stars</h2>
+  <div class="grid g3">
+    {current.map((p) => (
+      <a class="card" href={`/players/${p.slug}`} style="display:flex;gap:14px;align-items:center">
+        <TeamBadge team={p.country} size="lg" />
+        <div style="min-width:0">
+          <h3 style="margin:0">{p.name}</h3>
+          <p class="small muted" style="margin:2px 0 0">{p.country} · {p.position} · b. {p.born}</p>
+          <p class="tiny" style="margin:2px 0 0;color:var(--lime)">{p.key}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

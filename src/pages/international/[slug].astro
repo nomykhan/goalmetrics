@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { tournaments } from '../../lib/site';
+const slugs = ['euro', 'copa-america', 'afcon', 'asian-cup', 'gold-cup', 'confederations'];
+export function getStaticPaths() { return ['euro', 'copa-america', 'afcon', 'asian-cup', 'gold-cup', 'confederations'].map((slug) => ({ params: { slug } })); }
+const slug = Astro.params.slug!;
+const t = (tournaments as any)[slug.replace('-' , '_')];
+const eds = [...t.editions].reverse();
+const intro: Record<string, string> = {
+  euro: 'The European Championship has been played 17 times since 1960. Spain lead with four titles; Germany and Italy have won it as well as the World Cup.',
+  'copa-america': 'Copa América is the world’s oldest international football tournament, first played in 1916. Argentina (16) and Uruguay (15) lead the tally.',
+  afcon: 'The Africa Cup of Nations has crowned 35 champions since 1957. Egypt lead with seven titles, followed by Cameroon with five.',
+  'asian-cup': 'The AFC Asian Cup has been played 18 times since 1956. Japan lead with four titles; Saudi Arabia host the 2027 edition.',
+  'gold-cup': 'The CONCACAF Gold Cup has been held every two years since 1991. Mexico (9) and the United States (7) dominate its history.',
+  confederations: 'The FIFA Confederations Cup was played eight times between 1997 and 2017, always as a preview of the following World Cup host.',
+};
+const hasScore = eds.some((e: any) => e.score);
+---
+<Base title={`${t.name}: every winner and final`} description={`Every ${t.name} winner and runner-up: ${t.tally.slice(0, 4).map(([n, v]: any) => `${n} (${v})`).join(', ')}.`} path={`/international/${slug}`}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/international">International</a> / {t.name}</div>
+    <p class="eyebrow">{t.editions.length} editions</p>
+    <h1>{t.name}</h1>
+    <p class="lead">{intro[slug]}</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="atlas atlas-grid" style="margin:14px 0 22px">
+    <p class="eyebrow crimson">Titles by nation</p>
+    <ul class="record-list" style="columns:2;column-gap:32px">
+      {t.tally.map(([n, v]: any) => <li><span>{n}</span><span class="v">{v}</span></li>)}
+    </ul>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Edition</th><th scope="col" style="text-align:left">Winner</th><th scope="col" style="text-align:left">Runner-up</th>{hasScore && <th scope="col" style="text-align:left" class="hide-m">Final score</th>}</tr></thead>
+      <tbody>{eds.map((e: any) => <tr><td style="text-align:left" class="num">{e.label || e.year}</td><td style="text-align:left"><b>{e.winner}</b></td><td style="text-align:left" class="muted">{e.runner_up}</td>{hasScore && <td style="text-align:left hide-m">{e.score || '—'}</td>}</tr>)}</tbody>
+    </table>
+  </div>
+  <style>@media (max-width: 640px) { .hide-m { display: none; } }</style>
+  {t.note ? <p class="legend-note">{t.note}</p> : null}
+  {t.next ? <p class="notice"><span><strong>Next edition:</strong> {t.next.year} in {t.next.host} ({t.next.status}).</span></p> : null}
+</Base>

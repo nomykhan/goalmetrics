@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileNav from '../components/MobileNav.astro';
+import { BRAND, buildStamp } from '../lib/site';
+
+interface Props { title?: string; description?: string; path?: string; jsonld?: object[]; noindex?: boolean; type?: string; }
+const { title, description = BRAND.description, path = Astro.url.pathname, jsonld = [], noindex = false, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${BRAND.name}` : `${BRAND.name} — ${BRAND.tagline}`;
+const canonical = new URL(path, BRAND.url).href;
+const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND.name, url: BRAND.url, potentialAction: { '@type': 'SearchAction', target: `${BRAND.url}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } };
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: BRAND.name, url: BRAND.url, logo: `${BRAND.url}/favicon.svg` };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>try{var t=localStorage.getItem('gm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content={BRAND.name} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${BRAND.url}/og.png`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+  <Footer stamp={buildStamp} />
+  <MobileNav />
+</body>
+</html>

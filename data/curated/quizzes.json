@@ -1,0 +1,820 @@
+[
+ {
+  "slug": "world-cup-champions",
+  "title": "World Cup champions challenge",
+  "dek": "Twenty World Cups, twelve questions. Can you name every winner?",
+  "icon": "trophy",
+  "questions": [
+   {
+    "q": "Which nation won the 1958 FIFA World Cup?",
+    "options": [
+     "Poland",
+     "Portugal",
+     "Germany",
+     "Brazil"
+    ],
+    "a": 3,
+    "why": "Brazil — host: Sweden. Final: Brazil 5-2 Sweden."
+   },
+   {
+    "q": "Which nation won the 2010 FIFA World Cup?",
+    "options": [
+     "Czechoslovakia",
+     "France",
+     "Spain",
+     "Netherlands"
+    ],
+    "a": 2,
+    "why": "Spain — host: South Africa. Final: Spain 1-0 (a.e.t.) Netherlands."
+   },
+   {
+    "q": "Which nation won the 2018 FIFA World Cup?",
+    "options": [
+     "Czechoslovakia",
+     "France",
+     "Brazil",
+     "West Germany"
+    ],
+    "a": 1,
+    "why": "France — host: Russia. Final: France 4-2 Croatia."
+   },
+   {
+    "q": "Which nation won the 2006 FIFA World Cup?",
+    "options": [
+     "Sweden",
+     "Spain",
+     "Italy",
+     "Poland"
+    ],
+    "a": 2,
+    "why": "Italy — host: Germany. Final: Italy 1-1 (Italy won 5-3 on penalties) France."
+   },
+   {
+    "q": "Which nation won the 2014 FIFA World Cup?",
+    "options": [
+     "France",
+     "Poland",
+     "Hungary",
+     "Germany"
+    ],
+    "a": 3,
+    "why": "Germany — host: Brazil. Final: Germany 1-0 (a.e.t.) Argentina."
+   },
+   {
+    "q": "Which nation won the 1990 FIFA World Cup?",
+    "options": [
+     "Germany",
+     "Belgium",
+     "Spain",
+     "West Germany"
+    ],
+    "a": 3,
+    "why": "West Germany — host: Italy. Final: West Germany 1-0 Argentina."
+   },
+   {
+    "q": "Which nation won the 2022 FIFA World Cup?",
+    "options": [
+     "Netherlands",
+     "Sweden",
+     "Uruguay",
+     "Argentina"
+    ],
+    "a": 3,
+    "why": "Argentina — host: Qatar. Final: Argentina 3-3 (Argentina won 4-2 on penalties) France."
+   },
+   {
+    "q": "Which nation won the 1950 FIFA World Cup?",
+    "options": [
+     "Uruguay",
+     "Poland",
+     "Belgium",
+     "Czechoslovakia"
+    ],
+    "a": 0,
+    "why": "Uruguay — host: Brazil. Final: Uruguay 2-1 Brazil."
+   },
+   {
+    "q": "Which nation won the 1930 FIFA World Cup?",
+    "options": [
+     "Argentina",
+     "Uruguay",
+     "Croatia",
+     "Poland"
+    ],
+    "a": 1,
+    "why": "Uruguay — host: Uruguay. Final: Uruguay 4-2 Argentina."
+   },
+   {
+    "q": "Which nation won the 1994 FIFA World Cup?",
+    "options": [
+     "Brazil",
+     "Croatia",
+     "Portugal",
+     "France"
+    ],
+    "a": 0,
+    "why": "Brazil — host: United States. Final: Brazil 0-0 (Brazil won 3-2 on penalties) Italy."
+   },
+   {
+    "q": "Which nation won the 2026 FIFA World Cup?",
+    "options": [
+     "Hungary",
+     "Germany",
+     "Spain",
+     "Czechoslovakia"
+    ],
+    "a": 2,
+    "why": "Spain — host: Canada, Mexico & United States. Final: Spain 1-0 (a.e.t.) Argentina."
+   },
+   {
+    "q": "Which nation won the 1982 FIFA World Cup?",
+    "options": [
+     "Sweden",
+     "Netherlands",
+     "Italy",
+     "Poland"
+    ],
+    "a": 2,
+    "why": "Italy — host: Spain. Final: Italy 3-1 West Germany."
+   }
+  ]
+ },
+ {
+  "slug": "world-cup-runners-up",
+  "title": "World Cup finalists quiz",
+  "dek": "Who lost the final? The other half of World Cup history.",
+  "icon": "medal",
+  "questions": [
+   {
+    "q": "Who finished as runners-up at the 1986 World Cup?",
+    "options": [
+     "Sweden",
+     "West Germany",
+     "Uruguay",
+     "Croatia"
+    ],
+    "a": 1,
+    "why": "Argentina beat West Germany 3-2 in the final at Estadio Azteca, Mexico City."
+   },
+   {
+    "q": "Who finished as runners-up at the 1958 World Cup?",
+    "options": [
+     "Hungary",
+     "England",
+     "Sweden",
+     "Belgium"
+    ],
+    "a": 2,
+    "why": "Brazil beat Sweden 5-2 in the final at Råsundastadion, Stockholm."
+   },
+   {
+    "q": "Who finished as runners-up at the 1970 World Cup?",
+    "options": [
+     "Croatia",
+     "Argentina",
+     "Italy",
+     "Germany"
+    ],
+    "a": 2,
+    "why": "Brazil beat Italy 4-1 in the final at Estadio Azteca, Mexico City."
+   },
+   {
+    "q": "Who finished as runners-up at the 2026 World Cup?",
+    "options": [
+     "Belgium",
+     "Poland",
+     "Argentina",
+     "Czechoslovakia"
+    ],
+    "a": 2,
+    "why": "Spain beat Argentina 1-0 (a.e.t.) in the final at New York New Jersey Stadium, New Jersey."
+   },
+   {
+    "q": "Who finished as runners-up at the 1982 World Cup?",
+    "options": [
+     "Italy",
+     "West Germany",
+     "France",
+     "Netherlands"
+    ],
+    "a": 1,
+    "why": "Italy beat West Germany 3-1 in the final at Estadio Santiago Bernabéu, Madrid."
+   },
+   {
+    "q": "Who finished as runners-up at the 2010 World Cup?",
+    "options": [
+     "Germany",
+     "Netherlands",
+     "West Germany",
+     "Sweden"
+    ],
+    "a": 1,
+    "why": "Spain beat Netherlands 1-0 (a.e.t.) in the final at Soccer City, Johannesburg."
+   },
+   {
+    "q": "Who finished as runners-up at the 1994 World Cup?",
+    "options": [
+     "Belgium",
+     "Italy",
+     "Germany",
+     "Argentina"
+    ],
+    "a": 1,
+    "why": "Brazil beat Italy 0-0 (Brazil won 3-2 on penalties) in the final at Rose Bowl, Pasadena."
+   },
+   {
+    "q": "Who finished as runners-up at the 1990 World Cup?",
+    "options": [
+     "Netherlands",
+     "Czechoslovakia",
+     "Argentina",
+     "Hungary"
+    ],
+    "a": 2,
+    "why": "West Germany beat Argentina 1-0 in the final at Stadio Olimpico, Rome."
+   },
+   {
+    "q": "Who finished as runners-up at the 1998 World Cup?",
+    "options": [
+     "Brazil",
+     "Italy",
+     "Hungary",
+     "Poland"
+    ],
+    "a": 0,
+    "why": "France beat Brazil 3-0 in the final at Stade de France, Saint-Denis."
+   },
+   {
+    "q": "Who finished as runners-up at the 2002 World Cup?",
+    "options": [
+     "Spain",
+     "West Germany",
+     "Croatia",
+     "Germany"
+    ],
+    "a": 3,
+    "why": "Brazil beat Germany 2-0 in the final at International Stadium, Yokohama."
+   }
+  ]
+ },
+ {
+  "slug": "world-cup-top-scorers",
+  "title": "World Cup Golden Boot quiz",
+  "dek": "From Fontaine to Mbappé: who scored the most at each World Cup?",
+  "icon": "boot",
+  "questions": [
+   {
+    "q": "Who was the top scorer of the 1958 World Cup?",
+    "options": [
+     "Just Fontaine",
+     "James Rodríguez",
+     "Gerd Müller",
+     "Guillermo Stábile"
+    ],
+    "a": 0,
+    "why": "Just Fontaine (France) scored 13 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1962 World Cup?",
+    "options": [
+     "Davor Šuker",
+     "Just Fontaine",
+     "Sándor Kocsis",
+     "Six players (4 goals each)"
+    ],
+    "a": 3,
+    "why": "Six players (4 goals each) (Various) scored 4 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1966 World Cup?",
+    "options": [
+     "Eusébio",
+     "Gary Lineker",
+     "Davor Šuker",
+     "Ronaldo"
+    ],
+    "a": 0,
+    "why": "Eusébio (Portugal) scored 9 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1970 World Cup?",
+    "options": [
+     "Gerd Müller",
+     "Hristo Stoichkov & Oleg Salenko",
+     "Gary Lineker",
+     "Mario Kempes"
+    ],
+    "a": 0,
+    "why": "Gerd Müller (West Germany) scored 10 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1978 World Cup?",
+    "options": [
+     "Mario Kempes",
+     "Sándor Kocsis",
+     "Eusébio",
+     "Miroslav Klose"
+    ],
+    "a": 0,
+    "why": "Mario Kempes (Argentina) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1982 World Cup?",
+    "options": [
+     "Hristo Stoichkov & Oleg Salenko",
+     "Harry Kane",
+     "Just Fontaine",
+     "Paolo Rossi"
+    ],
+    "a": 3,
+    "why": "Paolo Rossi (Italy) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1986 World Cup?",
+    "options": [
+     "Eusébio",
+     "Gary Lineker",
+     "Kylian Mbappé",
+     "Oldřich Nejedlý"
+    ],
+    "a": 1,
+    "why": "Gary Lineker (England) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1994 World Cup?",
+    "options": [
+     "Hristo Stoichkov & Oleg Salenko",
+     "Salvatore Schillaci",
+     "Eusébio",
+     "Guillermo Stábile"
+    ],
+    "a": 0,
+    "why": "Hristo Stoichkov & Oleg Salenko (Bulgaria & Russia) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 1998 World Cup?",
+    "options": [
+     "Davor Šuker",
+     "Hristo Stoichkov & Oleg Salenko",
+     "Gary Lineker",
+     "Leônidas"
+    ],
+    "a": 0,
+    "why": "Davor Šuker (Croatia) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2002 World Cup?",
+    "options": [
+     "Ronaldo",
+     "James Rodríguez",
+     "Paolo Rossi",
+     "Salvatore Schillaci"
+    ],
+    "a": 0,
+    "why": "Ronaldo (Brazil) scored 8 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2006 World Cup?",
+    "options": [
+     "Gerd Müller",
+     "Hristo Stoichkov & Oleg Salenko",
+     "Miroslav Klose",
+     "Gary Lineker"
+    ],
+    "a": 2,
+    "why": "Miroslav Klose (Germany) scored 5 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2010 World Cup?",
+    "options": [
+     "Thomas Müller",
+     "James Rodríguez",
+     "Hristo Stoichkov & Oleg Salenko",
+     "Guillermo Stábile"
+    ],
+    "a": 0,
+    "why": "Thomas Müller (Germany) scored 5 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2014 World Cup?",
+    "options": [
+     "Hristo Stoichkov & Oleg Salenko",
+     "Paolo Rossi",
+     "James Rodríguez",
+     "Ronaldo"
+    ],
+    "a": 2,
+    "why": "James Rodríguez (Colombia) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2018 World Cup?",
+    "options": [
+     "Harry Kane",
+     "Davor Šuker",
+     "James Rodríguez",
+     "Ademir"
+    ],
+    "a": 0,
+    "why": "Harry Kane (England) scored 6 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2022 World Cup?",
+    "options": [
+     "Oldřich Nejedlý",
+     "Grzegorz Lato",
+     "Salvatore Schillaci",
+     "Kylian Mbappé"
+    ],
+    "a": 3,
+    "why": "Kylian Mbappé (France) scored 8 goals."
+   },
+   {
+    "q": "Who was the top scorer of the 2026 World Cup?",
+    "options": [
+     "Gerd Müller",
+     "Kylian Mbappé",
+     "Eusébio",
+     "Gary Lineker"
+    ],
+    "a": 1,
+    "why": "Kylian Mbappé (France) scored 10 goals."
+   }
+  ]
+ },
+ {
+  "slug": "football-history",
+  "title": "Football history quiz",
+  "dek": "Origins, competitions and records from 1863 to 2026.",
+  "icon": "book",
+  "questions": [
+   {
+    "q": "In which year was The Football Association founded?",
+    "options": [
+     "1857",
+     "1863",
+     "1872",
+     "1886"
+    ],
+    "a": 1,
+    "why": "The FA was founded in London on 26 October 1863."
+   },
+   {
+    "q": "Who won the first European Championship in 1960?",
+    "options": [
+     "Yugoslavia",
+     "Spain",
+     "Soviet Union",
+     "France"
+    ],
+    "a": 2,
+    "why": "The Soviet Union beat Yugoslavia 2-1 after extra time in Paris."
+   },
+   {
+    "q": "Which country hosted the first FIFA Women’s World Cup in 1991?",
+    "options": [
+     "Sweden",
+     "China",
+     "United States",
+     "Norway"
+    ],
+    "a": 1,
+    "why": "China hosted the 12-team tournament; the USA beat Norway 2-1 in the final."
+   },
+   {
+    "q": "Which competition is the oldest international football tournament in the world?",
+    "options": [
+     "FIFA World Cup",
+     "Copa América",
+     "Olympic football",
+     "UEFA European Championship"
+    ],
+    "a": 1,
+    "why": "The Copa América was first played in 1916."
+   },
+   {
+    "q": "At which World Cup was the Video Assistant Referee first used?",
+    "options": [
+     "2014",
+     "2018",
+     "2022",
+     "2010"
+    ],
+    "a": 1,
+    "why": "VAR was introduced at the 2018 World Cup in Russia."
+   },
+   {
+    "q": "Which two managers have won the World Cup as a player and as a coach?",
+    "options": [
+     "Franz Beckenbauer and Mário Zagallo",
+     "Didier Deschamps and Vicente del Bosque",
+     "Jupp Heynckes and Dunga",
+     "Joachim Löw and Carlos Alberto Parreira"
+    ],
+    "a": 0,
+    "why": "Beckenbauer (Germany 1974/1990) and Zagallo (Brazil 1958, 1962 as player; 1970 as coach)."
+   },
+   {
+    "q": "Which player holds the record for the most World Cup goals of all time?",
+    "options": [
+     "Miroslav Klose",
+     "Ronaldo (Brazil)",
+     "Gerd Müller",
+     "Kylian Mbappé"
+    ],
+    "a": 3,
+    "why": "Mbappé passed Klose’s 16 during the 2026 World Cup, finishing with 22."
+   },
+   {
+    "q": "In which year did Scotland and England play the first official international match?",
+    "options": [
+     "1863",
+     "1872",
+     "1881",
+     "1890"
+    ],
+    "a": 1,
+    "why": "The 0-0 draw was played in Glasgow on 30 November 1872."
+   },
+   {
+    "q": "Which club won the European Cup three times in a row between 1971 and 1973?",
+    "options": [
+     "Bayern Munich",
+     "Real Madrid",
+     "Ajax",
+     "Liverpool"
+    ],
+    "a": 2,
+    "why": "Johan Cruyff’s Ajax won in 1971, 1972 and 1973."
+   },
+   {
+    "q": "Which nation won Euro 2004?",
+    "options": [
+     "Portugal",
+     "Greece",
+     "Czech Republic",
+     "Netherlands"
+    ],
+    "a": 1,
+    "why": "Greece beat hosts Portugal 1-0 in the Lisbon final."
+   },
+   {
+    "q": "How many times have England won the men’s World Cup?",
+    "options": [
+     "Once",
+     "Twice",
+     "Three times",
+     "Never"
+    ],
+    "a": 0,
+    "why": "England won in 1966, at Wembley."
+   },
+   {
+    "q": "Who scored the winning goal in the 2026 World Cup final?",
+    "options": [
+     "Pedri",
+     "Lamine Yamal",
+     "Ferran Torres",
+     "Rodri"
+    ],
+    "a": 2,
+    "why": "Ferran Torres scored in extra time as Spain beat Argentina 1-0."
+   }
+  ]
+ },
+ {
+  "slug": "guess-the-club",
+  "title": "Guess the club from its stadium",
+  "dek": "Twenty of the world’s great clubs, ten grounds.",
+  "icon": "stadium",
+  "questions": [
+   {
+    "q": "Which club plays its home matches at Johan Cruijff ArenA?",
+    "options": [
+     "Manchester City",
+     "Bayern Munich",
+     "Inter Milan",
+     "Ajax"
+    ],
+    "a": 3,
+    "why": "Ajax, Amsterdam, Netherlands. Founded 1900."
+   },
+   {
+    "q": "Which club plays its home matches at Anfield?",
+    "options": [
+     "Chelsea",
+     "River Plate",
+     "Borussia Dortmund",
+     "Liverpool"
+    ],
+    "a": 3,
+    "why": "Liverpool, Liverpool, England. Founded 1892."
+   },
+   {
+    "q": "Which club plays its home matches at Spotify Camp Nou?",
+    "options": [
+     "Benfica",
+     "FC Barcelona",
+     "Inter Milan",
+     "Borussia Dortmund"
+    ],
+    "a": 1,
+    "why": "FC Barcelona, Barcelona, Spain. Founded 1899."
+   },
+   {
+    "q": "Which club plays its home matches at Allianz Stadium?",
+    "options": [
+     "Celtic",
+     "Juventus",
+     "Ajax",
+     "FC Barcelona"
+    ],
+    "a": 1,
+    "why": "Juventus, Turin, Italy. Founded 1897."
+   },
+   {
+    "q": "Which club plays its home matches at San Siro?",
+    "options": [
+     "Inter Milan",
+     "Bayern Munich",
+     "Paris Saint-Germain",
+     "Juventus"
+    ],
+    "a": 0,
+    "why": "Inter Milan, Milan, Italy. Founded 1908."
+   },
+   {
+    "q": "Which club plays its home matches at Estádio da Luz?",
+    "options": [
+     "Benfica",
+     "Borussia Dortmund",
+     "AC Milan",
+     "Paris Saint-Germain"
+    ],
+    "a": 0,
+    "why": "Benfica, Lisbon, Portugal. Founded 1904."
+   },
+   {
+    "q": "Which club plays its home matches at Parc des Princes?",
+    "options": [
+     "AC Milan",
+     "Ajax",
+     "Paris Saint-Germain",
+     "Boca Juniors"
+    ],
+    "a": 2,
+    "why": "Paris Saint-Germain, Paris, France. Founded 1970."
+   },
+   {
+    "q": "Which club plays its home matches at Santiago Bernabéu?",
+    "options": [
+     "Real Madrid",
+     "Juventus",
+     "Manchester United",
+     "Chelsea"
+    ],
+    "a": 0,
+    "why": "Real Madrid, Madrid, Spain. Founded 1902."
+   },
+   {
+    "q": "Which club plays its home matches at Emirates Stadium?",
+    "options": [
+     "Benfica",
+     "Arsenal",
+     "Inter Milan",
+     "Paris Saint-Germain"
+    ],
+    "a": 1,
+    "why": "Arsenal, London, England. Founded 1886."
+   },
+   {
+    "q": "Which club plays its home matches at Etihad Stadium?",
+    "options": [
+     "FC Barcelona",
+     "Manchester City",
+     "Benfica",
+     "Juventus"
+    ],
+    "a": 1,
+    "why": "Manchester City, Manchester, England. Founded 1880."
+   }
+  ]
+ },
+ {
+  "slug": "guess-the-player",
+  "title": "Guess the player from the clue",
+  "dek": "Records and milestones: name the footballer.",
+  "icon": "shirt",
+  "questions": [
+   {
+    "q": "Who is the only player to win three FIFA World Cups?",
+    "options": [
+     "Diego Maradona",
+     "Pelé",
+     "Cafu",
+     "Franz Beckenbauer"
+    ],
+    "a": 1,
+    "why": "Pelé won in 1958, 1962 and 1970 with Brazil."
+   },
+   {
+    "q": "Who is the only goalkeeper to win the Ballon d’Or?",
+    "options": [
+     "Gianluigi Buffon",
+     "Iker Casillas",
+     "Lev Yashin",
+     "Oliver Kahn"
+    ],
+    "a": 2,
+    "why": "Lev Yashin won the Ballon d’Or in 1963."
+   },
+   {
+    "q": "Which player has won the Ballon d’Or a record eight times?",
+    "options": [
+     "Cristiano Ronaldo",
+     "Lionel Messi",
+     "Michel Platini",
+     "Johan Cruyff"
+    ],
+    "a": 1,
+    "why": "Messi: 2009, 2010, 2011, 2012, 2015, 2019, 2021 and 2023."
+   },
+   {
+    "q": "Which manager won three consecutive Champions League titles with Real Madrid?",
+    "options": [
+     "Pep Guardiola",
+     "Carlo Ancelotti",
+     "Zinedine Zidane",
+     "José Mourinho"
+    ],
+    "a": 2,
+    "why": "Zidane won in 2016, 2017 and 2018."
+   },
+   {
+    "q": "Which goalkeeper holds the record for Italy caps?",
+    "options": [
+     "Dino Zoff",
+     "Gianluigi Buffon",
+     "Walter Zenga",
+     "Gianluca Pagliuca"
+    ],
+    "a": 1,
+    "why": "Buffon won 176 caps for Italy."
+   },
+   {
+    "q": "Who scored 13 goals at the 1958 World Cup?",
+    "options": [
+     "Pelé",
+     "Just Fontaine",
+     "Gerd Müller",
+     "Sándor Kocsis"
+    ],
+    "a": 1,
+    "why": "Fontaine’s 13 goals remain a single-tournament World Cup record."
+   },
+   {
+    "q": "Which player won the 2024 Ballon d’Or?",
+    "options": [
+     "Vinícius Júnior",
+     "Rodri",
+     "Jude Bellingham",
+     "Erling Haaland"
+    ],
+    "a": 1,
+    "why": "Rodri, Euro 2024 player of the tournament, won the 2024 Ballon d’Or."
+   },
+   {
+    "q": "Who was the top scorer of the 2026 World Cup?",
+    "options": [
+     "Kylian Mbappé",
+     "Lamine Yamal",
+     "Lionel Messi",
+     "Ferran Torres"
+    ],
+    "a": 0,
+    "why": "Mbappé scored 10 goals for France."
+   },
+   {
+    "q": "Which player captained Hungary’s Mighty Magyars?",
+    "options": [
+     "Ferenc Puskás",
+     "Sándor Kocsis",
+     "Nándor Hidegkuti",
+     "Zoltán Czibor"
+    ],
+    "a": 0,
+    "why": "Puskás was captain and scored 84 goals in 85 matches for Hungary."
+   },
+   {
+    "q": "Who became the youngest player to score at a European Championship?",
+    "options": [
+     "Pelé",
+     "Lamine Yamal",
+     "Kylian Mbappé",
+     "Jude Bellingham"
+    ],
+    "a": 1,
+    "why": "Yamal scored against France at Euro 2024 at 16 years and 362 days."
+   }
+  ]
+ }
+]

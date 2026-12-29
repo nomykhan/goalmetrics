@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { tournaments, daysBetween, todayISO, fmtDate } from '../../lib/site';
+const wc = tournaments.world_cup; const ww = tournaments.women_world_cup;
+const eds = [...wc.editions].reverse();
+const latest = wc.editions[wc.editions.length - 1];
+const countdown = daysBetween(todayISO(), '2027-06-24');
+const greatFinals = wc.editions.filter((e) => [1930, 1950, 1954, 1966, 1970, 1986, 2006, 2014, 2022, 2026].includes(e.year));
+---
+<Base title="FIFA World Cup history: every tournament from 1930 to 2026" description="Every FIFA World Cup: hosts, champions, runners-up, final scores and top scorers from Uruguay 1930 to Spain 2026, plus Women's World Cups, champions and records." path="/world-cup">
+  <div class="page-hero">
+    <p class="eyebrow">International football · Atlas</p>
+    <h1>FIFA World Cup history</h1>
+    <p class="lead">Twenty-three men’s tournaments, 9 women’s tournaments, and one story: the most watched sporting event on the planet. Explore every edition by year.</p>
+  </div>
+  <Freshness kind="curated" />
+  <section class="atlas atlas-grid" style="margin-top:14px">
+    <div class="section-head">
+      <div><p class="eyebrow crimson">Men’s World Cup</p><h2>Explore by year</h2></div>
+      <div class="chips" style="margin:0">
+        <a class="chip" href="/world-cup/champions">Champions</a><a class="chip" href="/world-cup/records">Records</a><a class="chip" href="/world-cup/lineups">Final line-ups</a>
+      </div>
+    </div>
+    <div class="year-strip">
+      {wc.editions.map((e: any) => (
+        <a class="year-cell" href={`/world-cup/${e.year}`}><div class="y">{e.year}</div><div class="c">{e.champion}</div><div class="h">{e.host}</div></a>
+      ))}
+    </div>
+    <hr class="rule" />
+    <div class="split-even">
+      <div>
+        <h3>{latest.year}: Spain win their second title</h3>
+        <p style="margin:0 0 8px"><b>{latest.champion}</b> {latest.final_score} <b>{latest.runner_up}</b> — {latest.final_venue}, {fmtDate('2026-07-19')}.</p>
+        <p class="small">{latest.note}</p>
+        <a class="btn" href="/world-cup/2026" style="background:var(--navy);color:#fff">Open the 2026 edition</a>
+      </div>
+      <div>
+        <h3>Champions by nation</h3>
+        <ul class="record-list">{wc.tally.map(([n, v]: any) => <li><span>{n}</span><span class="v">{v}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Greatest finals and moments</h2>
+    <div class="grid g2">
+      {greatFinals.reverse().map((e: any) => (
+        <a class="card" href={`/world-cup/${e.year}`}>
+          <p class="eyebrow">{e.year} · {e.host}</p>
+          <h3>{e.champion} {e.final_score.split('(')[0].trim()} {e.runner_up}</h3>
+          <p class="small muted" style="margin:0">{e.final_venue} — {e.note}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split">
+    <div>
+      <h2>FIFA Women’s World Cup</h2>
+      <div class="year-strip" style="grid-auto-columns:minmax(92px,1fr)">
+        {ww.editions.map((e: any) => <a class="year-cell" href={`/world-cup/women/${e.year}`} style="background:var(--panel);border-color:var(--line)"><div class="y">{e.year}</div><div class="c">{e.champion}</div><div class="h" style="color:var(--muted2)">{e.host}</div></a>)}
+        <a class="year-cell" href="/world-cup/women/2027" style="background:var(--lime-dim);border-color:var(--lime)"><div class="y">2027</div><div class="c">Brazil</div><div class="h" style="color:var(--muted)">Upcoming</div></a>
+      </div>
+      <p class="small muted" style="margin-top:12px">The USA lead the women’s tally with four titles. Spain are the current world champions after beating England 1-0 in Sydney in 2023.</p>
+    </div>
+    <div class="panel" style="background:linear-gradient(160deg,#1a2636,#111823)">
+      <p class="eyebrow">Coming up</p>
+      <p class="fact-num" style="color:var(--lime)">{countdown}</p>
+      <p class="small muted">days until the 2027 Women’s World Cup opens in Brazil ({ww.next.dates}), the first in South America and the first with 32 teams there. <a href="/world-cup/women/2027" style="text-decoration:underline">Preview →</a></p>
+      <hr class="rule" style="border-color:var(--line)" />
+      <h3>2030: three continents</h3>
+      <p class="small muted">Morocco, Portugal and Spain host, with centenary matches in Argentina, Paraguay and Uruguay. 2034: Saudi Arabia.</p>
+      <p class="small muted" style="margin:0">Also explore <a href="/international" style="text-decoration:underline">continental championships</a> — EURO, Copa América, Africa Cup of Nations, AFC Asian Cup and more.</p>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Every edition</h2>
+    <div class="tbl-wrap">
+      <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Year</th><th scope="col" style="text-align:left">Host</th><th scope="col" style="text-align:left">Champion</th><th scope="col" style="text-align:left" class="hide-m">Runner-up</th><th scope="col" style="text-align:left" class="hide-m">Third</th><th scope="col" style="text-align:left" class="hide-m">Top scorer</th></tr></thead>
+        <tbody>{eds.map((e: any) => <tr><td style="text-align:left" class="num"><a href={`/world-cup/${e.year}`}><b>{e.year}</b></a></td><td style="text-align:left">{e.host}</td><td style="text-align:left"><b style="color:var(--lime)">{e.champion}</b></td><td style="text-align:left" class="hide-m">{e.runner_up}</td><td style="text-align:left hide-m">{e.third}</td><td style="text-align:left" class="hide-m">{e.top_scorer} ({e.top_scorer_goals})</td></tr>)}</tbody>
+      </table>
+    </div>
+    <style>.hide-m{} @media (max-width: 640px) { .hide-m { display: none; } }</style>
+  </section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { tournaments } from '../../lib/site';
+const ucl = tournaments.ucl;
+const eds = [...ucl.editions].reverse();
+---
+<Base title="UEFA Champions League finals 1956–2025: every winner" description="Every European Cup and UEFA Champions League final from 1956 to 2025: winners, runners-up and champions by club." path="/competitions/champions-league">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/competitions">Competitions</a> / UEFA Champions League</div>
+    <p class="eyebrow">Europe · 70 finals</p>
+    <h1>UEFA Champions League: every final</h1>
+    <p class="lead">From Real Madrid’s five in a row in the 1950s to PSG’s 5-0 win over Inter in the 2025 final in Munich. The European Cup became the Champions League in 1992–93.</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="atlas atlas-grid" style="margin:14px 0 22px">
+    <p class="eyebrow crimson">Champions by club</p>
+    <ul class="record-list" style="columns:2;column-gap:32px">
+      {ucl.tally.map(([n, v]: any) => <li><span>{n}</span><span class="v">{v}</span></li>)}
+    </ul>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Year</th><th scope="col" style="text-align:left">Winner</th><th scope="col" style="text-align:left">Runner-up</th></tr></thead>
+      <tbody>{eds.map((e: any) => <tr><td style="text-align:left" class="num">{e.year}</td><td style="text-align:left"><b>{e.winner}</b></td><td style="text-align:left" class="muted">{e.runner_up}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="legend-note">{ucl.note} The 2025–26 final winner is not yet verified by our editorial desk and is omitted rather than guessed.</p>
+  <section class="section">
+    <h2>Finals that defined the competition</h2>
+    <div class="grid g3">
+      <div class="card"><span class="tag">1960</span><h3>Real Madrid 7–3 Eintracht Frankfurt</h3><p class="small muted" style="margin:0">At Hampden Park, Glasgow, in front of about 127,000 fans. The fifth straight European Cup for Madrid and still the highest-scoring final.</p></div>
+      <div class="card"><span class="tag">1999</span><h3>Manchester United 2–1 Bayern Munich</h3><p class="small muted" style="margin:0">Two goals in stoppage time in Barcelona completed United’s treble.</p></div>
+      <div class="card"><span class="tag">2005</span><h3>Liverpool 3–3 AC Milan (3–2 pens)</h3><p class="small muted" style="margin:0">Three goals in six minutes in Istanbul turned a 3-0 half-time deficit into the greatest final comeback.</p></div>
+      <div class="card"><span class="tag">2014</span><h3>Real Madrid 4–1 Atlético Madrid (a.e.t.)</h3><p class="small muted" style="margin:0">Sergio Ramos equalised in the 93rd minute; Madrid won La Décima in extra time in Lisbon.</p></div>
+      <div class="card"><span class="tag">2019</span><h3>Liverpool 2–0 Tottenham</h3><p class="small muted" style="margin:0">Mohamed Salah’s early penalty helped Liverpool to a sixth European Cup.</p></div>
+      <div class="card"><span class="tag">2025</span><h3>Paris Saint-Germain 5–0 Inter Milan</h3><p class="small muted" style="margin:0">The biggest final win since 1960 and PSG’s first European Cup.</p></div>
+    </div>
+  </section>
+</Base>

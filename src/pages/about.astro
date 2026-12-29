@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+const P1 = 'Football has always been more than just a game to me. It is a passion, a history, a collection of unforgettable moments and a global language that brings people together.';
+const P2 = 'I created this platform to bring football fans closer to the game they love, offering a place to explore live football, legendary players, historic moments, statistics and everything that makes football special.';
+const P3 = 'This is a passion project built for football lovers, and I hope you enjoy exploring it as much as I enjoy following the beautiful game.';
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Muhammad Nouman', jobTitle: 'Founder of GoalMetrics',
+  homeLocation: { '@type': 'Place', name: 'Bahrain' },
+  affiliation: { '@type': 'Organization', name: 'GoalMetrics' },
+};
+---
+<Base title="About Muhammad Nouman, founder of GoalMetrics" description="Muhammad Nouman is a Grade 3 student and football fan from Bahrain who founded GoalMetrics, a free football website with scores, World Cup history, records and quizzes." path="/about" jsonld={[ld]}>
+  <div class="page-hero">
+    <p class="eyebrow">About the founder</p>
+    <h1>Muhammad Nouman</h1>
+    <p class="lead">Founder of GoalMetrics · Football fan from Bahrain</p>
+  </div>
+  <div class="split">
+    <article class="prose" style="font-size:1.08rem">
+      <blockquote style="border-left-color:var(--lime);background:var(--lime-dim);font-size:1.12rem;margin-bottom:20px">{P1}</blockquote>
+      <p>{P2}</p>
+      <p>{P3}</p>
+      <h2>Meet the founder</h2>
+      <p>Muhammad Nouman is a Grade&nbsp;3 student who lives in Bahrain and follows football with real dedication. He is the creator of GoalMetrics, which brings together the things he loves about football — the match centre and league tables, the World Cup atlas, the legends archive and the quizzes.</p>
+      <p>Like many young fans, he watches how the best players change games. His favourite player is Spain’s <a href="/players/lamine-yamal" style="text-decoration:underline">Lamine Yamal</a>, his favourite goalkeeper is Morocco’s Yassine Bounou, known as “Bono”, and his favourite striker is England’s Harry Kane. He follows their matches closely and keeps an eye on the big tournaments across the world.</p>
+      <h2>Why GoalMetrics</h2>
+      <p>GoalMetrics exists because Muhammad wanted a calm, fast place that brings today’s football together with the history and statistics that make it special — without logins, ads or paywalls. Every result on the site is sourced, every historical claim is checked against published records, and anything that cannot be verified is clearly labelled.</p>
+      <h2>The vision</h2>
+      <ul class="checks">
+        <li>A free, fast football destination for fans in every country.</li>
+        <li>Accurate, sourced information — never invented scores or statistics.</li>
+        <li>History and records treated with the same care as today’s results.</li>
+        <li>Lightweight, sustainable technology that costs almost nothing to run.</li>
+      </ul>
+      <h2>Favourite players</h2>
+      <div class="founder-facts" style="margin:14px 0 10px">
+        <a class="founder-fact" href="/players/lamine-yamal"><span class="lbl">Favourite player</span><span class="val">Lamine Yamal<small>Spain · forward</small></span></a>
+        <div class="founder-fact"><span class="lbl">Favourite goalkeeper</span><span class="val">Yassine Bounou<small>“Bono” · Morocco</small></span></div>
+        <div class="founder-fact"><span class="lbl">Favourite striker</span><span class="val">Harry Kane<small>England</small></span></div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Photos of Muhammad are published with his family’s permission. No school, address or other private details are shown on this website.</p>
+    </article>
+    <aside class="stack">
+      <div class="about-photos">
+        <img class="p1" src="/images/founder/founder-portrait.webp" width="760" height="950" alt="Muhammad Nouman with arms crossed in the players’ tunnel, ready for kick-off" loading="eager" decoding="async" />
+        <img class="p2" src="/images/founder/founder-smile.webp" width="640" height="640" alt="Portrait of Muhammad Nouman smiling in his football kit" loading="lazy" decoding="async" />
+      </div>
+      <figure style="margin:0" class="panel">
+        <img src="/images/founder/founder-hero.webp" width="900" height="1125" alt="Muhammad Nouman balancing a football on his fingertip under stadium floodlights" loading="lazy" decoding="async" style="border-radius:12px;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:50% 30%" />
+        <figcaption class="small muted" style="margin-top:10px">Muhammad Nouman, founder of GoalMetrics, at his favourite place: a floodlit football stadium.</figcaption>
+      </figure>
+      <div class="panel">
+        <h3>How GoalMetrics works</h3>
+        <ul class="list small muted">
+          <li>League tables, fixtures and results from the free public-domain OpenFootball dataset plus current-season Wikipedia results grids, refreshed daily by an automated build.</li>
+          <li>International results from a free CC0 archive of 50,000+ matches.</li>
+          <li>World Cup, continental and club history curated by the editorial desk, with sources.</li>
+          <li>Line-ups only where verified — see the <a href="/world-cup/lineups" style="text-decoration:underline">final line-ups archive</a>.</li>
+        </ul>
+        <p style="margin:10px 0 0"><a class="btn ghost" href="/legal/data-sources">Data sources &amp; credits</a></p>
+      </div>
+    </aside>
+  </div>
+</Base>

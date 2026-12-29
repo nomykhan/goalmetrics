@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import MatchRow from '../../components/MatchRow.astro';
+import StandingsTable from '../../components/StandingsTable.astro';
+import { clubs, allMatches, leagueById, teamLeague, champions, clubForTeam, fmtDate } from '../../lib/site';
+
+export function getStaticPaths() { return (clubs as any[]).map((c) => ({ params: { slug: c.slug } })); }
+const c = (clubs as any[]).find((x) => x.slug === Astro.params.slug)!;
+const names = [c.name, ...(c.aliases || [])];
+const feedNames = Object.keys(teamLeague).filter((t) => clubForTeam(t)?.slug === c.slug);
+const teamMs = allMatches.filter((m) => feedNames.includes(m.team1) || feedNames.includes(m.team2));
+const recent = teamMs.filter((m) => m.score).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).slice(0, 8);
+const next = teamMs.filter((m) => !m.score).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
+const league = feedNames[0] ? leagueById[teamLeague[feedNames[0]]] : null;
+const tableRow = league ? league.table.find((r: any) => feedNames.includes(r.team)) : null;
+const position = league && tableRow ? league.table.indexOf(tableRow) + 1 : null;
+const chs = league ? (champions[league.id] || []).filter((x: any) => feedNames.includes(x.champion)) : [];
+const legends = String(c.legends).split(',').map((s: string) => s.trim());
+const related = (clubs as any[]).filter((x) => x.country === c.country && x.slug !== c.slug);
+const ld = { '@context': 'https://schema.org', '@type': 'SportsTeam', name: c.name, sport: 'Soccer', foundingDate: String(c.founded), location: { '@type': 'Place', name: `${c.city}, ${c.country}` } };
+---
+<Base title={`${c.name}: history, honours and stadium`} description={`${c.name} (${c.city}, ${c.country}): founded ${c.founded}, home ${c.stadium}. ${c.honours}. Club history, legends and current league form.`} path={`/clubs/${c.slug}`} jsonld={[ld]}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/clubs">Clubs</a> / {c.country} / {c.name}</div>
+  </div>
+  <div class="player-head">
+    <TeamBadge team={c.name} size="lg" />
+    <div><p class="eyebrow">{c.country} · founded {c.founded}</p><h1 style="margin:0">{c.name}</h1></div>
+  </div>
+  <dl class="kv">
+    <div><dt>Founded</dt><dd class="num">{c.founded}</dd></div>
+    <div><dt>City</dt><dd>{c.city}</dd></div>
+    <div><dt>Stadium</dt><dd>{c.stadium}</dd></div>
+    {position ? <div><dt>{league.name} 2026–27</dt><dd class="num">{position}th · {tableRow.points} pts</dd></div> : <div><dt>League data</dt><dd>Not in our free feed</dd></div>}
+  </dl>
+  <div class="split">
+    <article class="prose">
+      <h2>History</h2>
+      <p style="font-size:1.05rem">{c.history}</p>
+      <h2>Major honours</h2>
+      <p>{c.honours}</p>
+      <h2>Club legends</h2>
+      <ul class="list">{legends.map((l: string) => <li>{l}</li>)}</ul>
+      <p class="tiny muted">Source: {c.source} Managers and squads change constantly; we list only figures we can verify.</p>
+      {related.length ? <><h2>Other clubs from {c.country}</h2><div class="chips">{related.map((r) => <a class="chip" href={`/clubs/${r.slug}`}>{r.name}</a>)}</div></> : null}
+    </article>
+    <aside class="stack">
+      {recent.length ? <section class="panel"><h2>Recent results</h2><div class="mlist">{recent.map((m) => <MatchRow m={m} mini />)}</div></section> : <section class="panel"><h2>Recent results</h2><p class="muted small">This club is not in the eight leagues we cover with free data. See <a href="/competitions/world-leagues" style="text-decoration:underline">leagues around the world</a>.</p></section>}
+      {next.length ? <section class="panel"><h2>Next matches</h2><div class="mlist">{next.map((m) => <MatchRow m={m} mini />)}</div></section> : null}
+      {league && tableRow ? <section class="panel"><h2>{league.name}</h2><p class="small muted">Position {position} of {league.table.length}</p><StandingsTable table={league.table} compact highlight={feedNames} /></section> : null}
+      {chs.length ? <section class="panel atlas"><h2>League titles in our archive</h2><ul class="record-list">{chs.map((x: any) => <li><span>{x.season}</span><span class="v">{x.points} pts</span></li>)}</ul></section> : null}
+    </aside>
+  </div>
+</Base>

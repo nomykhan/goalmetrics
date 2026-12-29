@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { onThisDay, onThisDayEntries, todayISO, fmtDate } from '../../lib/site';
+const today = todayISO();
+const todays = onThisDayEntries(today);
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const byMonth: Record<number, any[]> = {};
+for (const e of onThisDay as any[]) (byMonth[e.month] ||= []).push(e);
+---
+<Base title="On this day in football history" description="Football history, day by day: 78 dated moments from the FA’s first rules to the 2026 World Cup, the Maracanazo, Maradona, Pelé and more." path="/history/on-this-day">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/history">History</a> / On this day</div>
+    <p class="eyebrow">Atlas · Daily history</p>
+    <h1>On this day in football</h1>
+  </div>
+  <Freshness kind="curated" />
+  <section class="atlas atlas-grid" style="margin-top:14px">
+    <p class="eyebrow crimson">{fmtDate(today)}</p>
+    {todays.length ? todays.map((e) => <p style="font-size:1.1rem;font-weight:600"><b class="num">{e.year}</b> — {e.text}</p>) : <p>Nothing in our archive for today yet — pick a day below.</p>}
+  </section>
+  <div class="chips" style="margin-top:20px">{months.map((m, i) => <a class="chip" href={`#m${i + 1}`}>{m}</a>)}</div>
+  {Object.entries(byMonth).map(([m, list]) => (
+    <section class="section" id={`m${m}`} style="margin-top:24px;scroll-margin-top:80px">
+      <h2>{months[Number(m) - 1]}</h2>
+      <div class="panel"><div class="mlist">
+        {list.map((e) => (
+          <div class="mrow mini" style="grid-template-columns:70px 1fr">
+            <span class="num" style="font-weight:800;color:var(--lime)">{e.day} {months[e.month - 1].slice(0, 3)}</span>
+            <span><b class="num">{e.year}</b> — {e.text}</span>
+          </div>
+        ))}
+      </div></div>
+    </section>
+  ))}
+</Base>

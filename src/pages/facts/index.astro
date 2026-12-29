@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { facts, factOfDay, todayISO } from '../../lib/site';
+const today = todayISO();
+const f = factOfDay(today);
+const list = facts as any[];
+const topics: [string, RegExp][] = [['World Cup', /World Cup/], ['Champions League & clubs', /Champions League|European Cup|club|Arsenal|Manchester|PSG|Real Madrid|Liverpool|Celtic|Barcelona/i], ['Europe & continental', /Euro|European|Copa|Africa|Asian|Gold Cup|CONCACAF/], ['Origins & rules', /FA|Football Association|1863|1872|IFAB|rugby|Laws/], ['Players & records', /Ballon|Mbappé|Messi|Pelé|Ronaldo|Maradona|Klose|Yashin|Pelé|Fontaine/]];
+---
+<Base title="Football facts and insights: 100 verified facts" description="100 verified football facts: World Cup records, Champions League history, continental champions, football's origins and the players who made history — each with its source." path="/facts">
+  <div class="page-hero">
+    <p class="eyebrow">Facts &amp; insights</p>
+    <h1>Football facts</h1>
+    <p class="lead">One hundred verified facts, each with its source. A new fact of the day appears every day.</p>
+  </div>
+  <Freshness kind="curated" />
+  <section class="panel quiz-card" style="margin-top:14px">
+    <p class="eyebrow">Fact of the day · No. {f.id}</p>
+    <p style="font-size:1.25rem;font-weight:700;margin:0">{f.text}</p>
+    <p class="tiny muted" style="margin:8px 0 0">Source: {f.source}</p>
+  </section>
+  <div class="chips" style="margin-top:18px">{topics.map(([name], i) => <a class="chip" href={`#t${i}`}>{name}</a>)}</div>
+  {topics.map(([name, re], i) => {
+    const items = list.filter((x) => re.test(x.text));
+    return (
+      <section class="section" id={`t${i}`} style="margin-top:26px;scroll-margin-top:80px">
+        <h2>{name}</h2>
+        <div class="grid g2">
+          {items.map((x) => <div class="card" style="cursor:default"><p class="eyebrow">No. {x.id}</p><p style="margin:0;font-weight:600">{x.text}</p><p class="tiny muted" style="margin:6px 0 0">Source: {x.source}</p></div>)}
+        </div>
+      </section>
+    );
+  })}
+</Base>

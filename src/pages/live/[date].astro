@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import MatchRow from '../../components/MatchRow.astro';
+import { matchesByDate, datesWithMatches, leagues, fmtDate, fmtDateLong, addDays } from '../../lib/site';
+
+export function getStaticPaths() {
+  return datesWithMatches.map((date) => ({ params: { date } }));
+}
+const { date } = Astro.params;
+const day = matchesByDate[date] || [];
+const byLeague: Record<string, any[]> = {};
+for (const m of day) (byLeague[m.league] ||= []).push(m);
+const prev = datesWithMatches.filter((d) => d < date).pop();
+const next = datesWithMatches.find((d) => d > date);
+const anyPlayed = day.some((m) => m.score);
+---
+<Base title={`Football ${anyPlayed ? 'results' : 'fixtures'} – ${fmtDate(date)}`} description={`${anyPlayed ? 'Results' : 'Fixtures'} for ${fmtDateLong(date)}: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga and the Championship.`} path={`/live/${date}`}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/live">Live centre</a> / {fmtDate(date, false)}</div>
+    <h1>{anyPlayed ? 'Results' : 'Fixtures'}: {fmtDateLong(date)}</h1>
+  </div>
+  <Freshness kind="scores" />
+  <div class="chips" style="justify-content:space-between">
+    <span>{prev ? <a class="chip" href={`/live/${prev}`}>← {fmtDate(prev, false)}</a> : ''}</span>
+    <a class="chip" href="/live">All dates</a>
+    <span>{next ? <a class="chip" href={`/live/${next}`}>{fmtDate(next, false)} →</a> : ''}</span>
+  </div>
+  {day.length === 0 && <div class="empty">No matches on this date.</div>}
+  {leagues.filter((l) => byLeague[l.id]).map((l) => (
+    <div class="comp-block">
+      <div class="cb-head"><h3><a href={`/competitions/${l.id}`}>{l.name}</a></h3><span class="tiny muted">{l.country}</span></div>
+      {byLeague[l.id].map((m) => <MatchRow m={m} />)}
+    </div>
+  ))}
+  <p class="legend-note">Kick-off times are local to the competition’s country (UK, CET or WET), as published by OpenFootball. Scores are full-time results from OpenFootball and Wikipedia season grids.</p>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+const suggestions = ['Mbappé', 'World Cup', 'Liverpool', 'Premier League', 'Maradona', 'Copa América', 'quiz', 'Haaland', 'Leagues', 'Eusébio'];
+---
+<Base title="Search GoalMetrics" description="Search players, clubs, leagues, World Cup editions, tournaments, articles and quizzes on GoalMetrics." path="/search" noindex={false}>
+  <div class="page-hero">
+    <p class="eyebrow">Search</p>
+    <h1>Find anything in football</h1>
+    <p class="lead">Players, clubs, leagues, World Cup editions, continental tournaments, stories and quizzes. Loads in a few kilobytes, works offline after the first visit.</p>
+  </div>
+  <form role="search" onsubmit="return false">
+    <label class="sr" for="q">Search</label>
+    <input class="input" id="q" type="search" placeholder="Search: Mbappé, Liverpool, 1986 World Cup…" autocomplete="off" autofocus />
+  </form>
+  <div class="chips" style="margin-top:12px" id="sugg">{suggestions.map((s) => <button class="chip" type="button" data-s={s}>{s}</button>)}</div>
+  <p class="small muted" id="status" style="margin-top:16px">Start typing to see results.</p>
+  <div class="mlist" id="res" style="max-width:760px"></div>
+<script>
+  const input = document.getElementById('q') as HTMLInputElement;
+  const res = document.getElementById('res')!; const status = document.getElementById('status')!;
+  let items: any[] = [];
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  fetch('/search-index.json').then((r) => r.json()).then((d) => { items = d; status.textContent = `${items.length} items indexed. Type to search.`; const q = new URLSearchParams(location.search).get('q'); if (q) { input.value = q; run(); } });
+  function run() {
+    const q = norm(input.value.trim());
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(input.value.trim())}` : '/search');
+    if (!q) { res.innerHTML = ''; status.textContent = 'Start typing to see results.'; return; }
+    const words = q.split(/\s+/);
+    const hits = items.filter((x) => words.every((w) => x.s.includes(w))).slice(0, 40);
+    status.textContent = hits.length ? `${hits.length} result${hits.length > 1 ? 's' : ''} for “${input.value.trim()}”` : 'No results. Try a player, club, league or year.';
+    res.innerHTML = hits.map((x) => `<a class="result-item" href="${x.h}"><span class="t">${x.t}</span><span class="k">${x.k}</span></a>`).join('');
+  }
+  input.addEventListener('input', run);
+  document.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { input.value = (b as HTMLElement).dataset.s || ''; run(); input.focus(); }));
+</script>
+</Base>

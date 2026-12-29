@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+const scorers = [['Kylian Mbappé', 'France', 22, '2018–2026'], ['Miroslav Klose', 'Germany', 16, '2002–2014'], ['Ronaldo', 'Brazil', 15, '1998–2006'], ['Gerd Müller', 'West Germany', 14, '1970–1974'], ['Just Fontaine', 'France', 13, '1958'],];
+const finals = [['Germany', 8, '1954–2014'], ['Brazil', 7, '1950–2002'], ['Italy', 6, '1934–2006'], ['Argentina', 6, '1930–2022'], ['France', 4, '1998–2022']];
+const goalsTour = [['Just Fontaine', 'France', 13, 1958], ['Sándor Kocsis', 'Hungary', 11, 1954], ['Gerd Müller', 'West Germany', 10, 1970], ['Kylian Mbappé', 'France', 10, 2026], ['Miroslav Klose', 'Germany', 8, 2002], ['Ronaldo', 'Brazil', 8, 2002], ['Geoff Hurst', 'England', 4, 1966]];
+const R = [
+  ['Most goals (career)', 'Kylian Mbappé', '22 goals', '2018–2026; passed Klose’s 16 in 2026'],
+  ['Most goals in one tournament', 'Just Fontaine', '13 goals', '1958, France'],
+  ['Most goals in one match', 'Oleg Salenko', '5 goals', 'Russia 6–1 Cameroon, 1994'],
+  ['Most goals in a final', 'Geoff Hurst / Kylian Mbappé', '3 goals', '1966 final, 2022 final'],
+  ['Biggest win', 'Hungary 10–1 El Salvador', '9-goal margin', '1982 group stage'],
+  ['Biggest semi-final margin', 'Germany 7–1 Brazil', '6-goal margin', '2014, Belo Horizonte'],
+  ['Highest-scoring final', 'England 4–2 West Germany; Argentina 3–3 France', '6 goals each', '1966 (a.e.t.); 2022 (a.e.t.)'],
+  ['Fastest goal', 'Hakan Şükür', '10.8 seconds', 'Turkey v South Korea, 2002 third-place match'],
+  ['Fastest hat-trick', 'László Kiss', '7 minutes', 'Hungary v El Salvador, 1982 (substitute)'],
+  ['Youngest player', 'Norman Whiteside', '17 years 41 days', 'Northern Ireland v Yugoslavia, 1982'],
+  ['Youngest scorer', 'Pelé', '17 years 239 days', 'Brazil v Wales, 1958 quarter-final'],
+  ['Oldest scorer', 'Roger Milla', '42 years 39 days', 'Cameroon v Russia, 1994'],
+  ['Most matches played (before 2026)', 'Lionel Messi', '26 matches', '2006–2022; Lothar Matthäus had 25, 1982–1998'],
+  ['Most tournaments played', 'Lothar Matthäus & Antonio Carbajal (players)', '5 tournaments', 'Matthäus 1982–1998; Carbajal 1950–1966'],
+  ['Most titles as player', 'Pelé', '3', '1958, 1962, 1970'],
+  ['First final decided on penalties', 'Brazil 3–2 Italy (pens)', '0–0 a.e.t.', '1994, Pasadena'],
+  ['First match decided by shootout', 'West Germany 5–4 France (pens)', '3–3 a.e.t.', '1982 semi-final, Seville'],
+];
+---
+<Base title="FIFA World Cup records: goals, hat-tricks, youngest, oldest and biggest wins" description="FIFA World Cup records: all-time top scorers, most finals, single-tournament records, fastest goals, youngest and oldest players, biggest wins and firsts." path="/world-cup/records">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / Records</div>
+    <p class="eyebrow">Atlas · Records</p>
+    <h1>World Cup records</h1>
+    <p class="lead">The numbers that define the World Cup, updated for the 2026 tournament in Canada, Mexico and the United States.</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="grid g2 section" style="margin-top:16px">
+    <section class="atlas">
+      <p class="eyebrow crimson">All-time top scorers</p>
+      <ol class="record-list">{scorers.map(([n, c, g, y]: any) => <li><span><b>{n}</b> <span class="muted">({c}, {y})</span></span><span class="v">{g}</span></li>)}</ol>
+    </section>
+    <section class="atlas atlas-dark">
+      <p class="eyebrow" style="color:var(--lime)">Most finals reached</p>
+      <ol class="record-list" style="color:var(--cream)">{finals.map(([n, g, y]: any) => <li style="border-color:#2a3d6e"><span><b>{n}</b> <span class="muted">({y})</span></span><span class="v">{g}</span></li>)}</ol>
+    </section>
+  </div>
+  <section class="section">
+    <h2>The record book</h2>
+    <div class="tbl-wrap">
+      <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Record</th><th scope="col" style="text-align:left">Holder</th><th scope="col" style="text-align:left">Figure</th><th scope="col" style="text-align:left" class="hide-m">When</th></tr></thead>
+        <tbody>{R.map((r) => <tr><td style="text-align:left;white-space:normal">{r[0]}</td><td style="text-align:left;white-space:normal"><b>{r[1]}</b></td><td style="text-align:left" class="num">{r[2]}</td><td style="text-align:left;white-space:normal" class="muted hide-m">{r[3]}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <style>@media (max-width: 640px) { .hide-m { display: none; } }</style>
+    <p class="legend-note">Sources: FIFA tournament statistics, FIFA official awards and the FIFA World Cup archive. Records are for the men’s World Cup unless stated. Mbappé’s total was updated after the 2026 final.</p>
+  </section>
+</Base>

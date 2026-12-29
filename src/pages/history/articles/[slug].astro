@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { articles, fmtDate, BRAND } from '../../../lib/site';
+export function getStaticPaths() { return (articles as any[]).map((a) => ({ params: { slug: a.slug } })); }
+const a = (articles as any[]).find((x) => x.slug === Astro.params.slug)!;
+const others = (articles as any[]).filter((x) => x.slug !== a.slug).slice(0, 3);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.dek, datePublished: a.date, dateModified: a.date, author: { '@type': 'Organization', name: BRAND.name }, publisher: { '@type': 'Organization', name: BRAND.name }, mainEntityOfPage: `${BRAND.url}/history/articles/${a.slug}` };
+---
+<Base title={a.title} description={a.dek} path={`/history/articles/${a.slug}`} type="article" jsonld={[ld]}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/history">History</a> / Articles</div>
+  </div>
+  <article class="article">
+    <p class="eyebrow">{a.tag}</p>
+    <h1>{a.title}</h1>
+    <p class="dek">{a.dek}</p>
+    <p class="article-meta">{fmtDate(a.date)} · GoalMetrics editorial desk · Sources: {a.sources}</p>
+    {a.body.map((p: string) => <p>{p}</p>)}
+    <p class="article-meta" style="margin-top:24px">Original article by GoalMetrics. Facts checked against {a.sources}.</p>
+  </article>
+  <section class="section" style="max-width:720px">
+    <h2>More stories</h2>
+    <div class="grid g3">
+      {others.map((o) => <a class="card" href={`/history/articles/${o.slug}`}><span class="tag">{o.tag}</span><h3 style="margin-top:8px;font-size:1rem">{o.title}</h3></a>)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,63 @@
+---
+interface Props { questions: any[]; title: string; slug: string }
+const { questions, title, slug } = Astro.props;
+---
+<div class="panel" data-quiz data-title={title} data-slug={slug}>
+  <div class="quiz-meta"><span data-count>Question 1 of {questions.length}</span><span>Score: <b data-score class="num">0</b></span></div>
+  <div class="quiz-progress" style="margin-top:8px"><i data-bar></i></div>
+  <p class="quiz-q" data-q></p>
+  <div class="quiz-opts" data-opts></div>
+  <p class="quiz-why" data-why aria-live="polite"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+    <button class="btn" data-next hidden>Next question</button>
+    <button class="btn ghost" data-share hidden>Share result</button>
+    <button class="btn ghost" data-restart hidden>Play again</button>
+  </div>
+</div>
+<script type="application/json" data-qjson>{JSON.stringify(questions)}</script>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((root) => {
+    const qs = JSON.parse(root.querySelector('[data-qjson]')!.textContent || '[]');
+    const title = root.dataset.title || 'GoalMetrics quiz';
+    const qEl = root.querySelector('[data-q]')!; const oEl = root.querySelector('[data-opts]')!;
+    const whyEl = root.querySelector('[data-why]')!; const scoreEl = root.querySelector('[data-score]')!;
+    const countEl = root.querySelector('[data-count]')!; const bar = root.querySelector('[data-bar]') as HTMLElement;
+    const next = root.querySelector('[data-next]') as HTMLButtonElement; const share = root.querySelector('[data-share]') as HTMLButtonElement;
+    const restart = root.querySelector('[data-restart]') as HTMLButtonElement;
+    let i = 0, score = 0;
+    const url = location.href.split('#')[0];
+    function render() {
+      const q = qs[i];
+      countEl.textContent = `Question ${i + 1} of ${qs.length}`; scoreEl.textContent = String(score);
+      bar.style.width = `${(i / qs.length) * 100}%`;
+      qEl.textContent = q.q; whyEl.textContent = ''; next.hidden = true;
+      oEl.innerHTML = '';
+      q.options.forEach((o: string, k: number) => {
+        const b = document.createElement('button'); b.className = 'quiz-opt'; b.textContent = o;
+        b.addEventListener('click', () => {
+          oEl.querySelectorAll('button').forEach((x) => (x.disabled = true));
+          if (k === q.a) { b.classList.add('right'); score++; scoreEl.textContent = String(score); }
+          else { b.classList.add('wrong'); (oEl.children[q.a] as HTMLElement).classList.add('right'); }
+          whyEl.textContent = q.why; next.hidden = false;
+        });
+        oEl.appendChild(b);
+      });
+    }
+    next.addEventListener('click', () => {
+      i++;
+      if (i < qs.length) render(); else finish();
+    });
+    function finish() {
+      bar.style.width = '100%'; countEl.textContent = 'Finished';
+      qEl.textContent = `You scored ${score} out of ${qs.length}!`;
+      oEl.innerHTML = ''; whyEl.textContent = score === qs.length ? 'Perfect score. Football historian level.' : score >= qs.length * 0.7 ? 'Great knowledge. Try another quiz to reach a perfect score.' : 'Good start — explore the history section and try again.';
+      next.hidden = true; share.hidden = false; restart.hidden = false;
+    }
+    share.addEventListener('click', async () => {
+      const text = `I scored ${score}/${qs.length} on the ${title} on GoalMetrics! ${url}`;
+      try { if (navigator.share) await navigator.share({ title, text, url }); else { await navigator.clipboard.writeText(text); share.textContent = 'Copied to clipboard'; } } catch {}
+    });
+    restart.addEventListener('click', () => { i = 0; score = 0; share.hidden = true; restart.hidden = true; render(); });
+    render();
+  });
+</script>

@@ -1,0 +1,209 @@
+[
+ {
+  "match": "2010 FIFA World Cup final",
+  "date": "2010-07-11",
+  "venue": "Soccer City, Johannesburg",
+  "score": "Spain 1-0 Netherlands (a.e.t.)",
+  "extra": "Iniesta 116’",
+  "home": {
+   "team": "Spain",
+   "formation": "4-3-2-1",
+   "xi": [
+    "Iker Casillas (c)",
+    "Sergio Ramos",
+    "Carles Puyol",
+    "Gerard Piqué",
+    "Joan Capdevila",
+    "Sergio Busquets",
+    "Xabi Alonso",
+    "Xavi Hernández",
+    "Andrés Iniesta",
+    "Pedro Rodríguez",
+    "David Villa"
+   ],
+   "subs": [
+    "Cesc Fàbregas for Xabi Alonso (87’)",
+    "Fernando Torres for David Villa (106’)",
+    "Jesús Navas for Pedro (60’)"
+   ]
+  },
+  "away": {
+   "team": "Netherlands",
+   "formation": "4-2-3-1",
+   "xi": [
+    "Maarten Stekelenburg",
+    "Gregory van der Wiel",
+    "John Heitinga",
+    "Joris Mathijsen",
+    "Giovanni van Bronckhorst (c)",
+    "Mark van Bommel",
+    "Nigel de Jong",
+    "Arjen Robben",
+    "Wesley Sneijder",
+    "Dirk Kuyt",
+    "Robin van Persie"
+   ],
+   "subs": [
+    "Eljero Elia for Nigel de Jong (99’)",
+    "Edson Braafheid for Giovanni van Bronckhorst (105’)",
+    "Rafael van der Vaart for Dirk Kuyt (71’)"
+   ]
+  },
+  "source": "Starting XIs and substitutions as reported by FIFA and major match archives."
+ },
+ {
+  "match": "2014 FIFA World Cup final",
+  "date": "2014-07-13",
+  "venue": "Estádio do Maracanã, Rio de Janeiro",
+  "score": "Germany 1-0 Argentina (a.e.t.)",
+  "extra": "Götze 113’",
+  "home": {
+   "team": "Germany",
+   "formation": "4-2-3-1",
+   "xi": [
+    "Manuel Neuer",
+    "Philipp Lahm (c)",
+    "Jérôme Boateng",
+    "Mats Hummels",
+    "Benedikt Höwedes",
+    "Bastian Schweinsteiger",
+    "Christoph Kramer",
+    "Thomas Müller",
+    "Toni Kroos",
+    "Mesut Özil",
+    "Miroslav Klose"
+   ],
+   "subs": [
+    "André Schürrle for Christoph Kramer (31’)",
+    "Mario Götze for Miroslav Klose (88’)",
+    "Per Mertesacker for Mesut Özil (120’)"
+   ]
+  },
+  "away": {
+   "team": "Argentina",
+   "formation": "4-3-3",
+   "xi": [
+    "Sergio Romero",
+    "Pablo Zabaleta",
+    "Martín Demichelis",
+    "Ezequiel Garay",
+    "Marcos Rojo",
+    "Lucas Biglia",
+    "Javier Mascherano",
+    "Enzo Pérez",
+    "Ezequiel Lavezzi",
+    "Lionel Messi (c)",
+    "Gonzalo Higuaín"
+   ],
+   "subs": [
+    "Fernando Gago for Enzo Pérez (86’)",
+    "Sergio Agüero for Ezequiel Lavezzi (46’)",
+    "Rodrigo Palacio for Gonzalo Higuaín (78’)"
+   ]
+  },
+  "source": "Starting XIs and substitutions as reported by FIFA and major match archives."
+ },
+ {
+  "match": "2018 FIFA World Cup final",
+  "date": "2018-07-15",
+  "venue": "Luzhniki Stadium, Moscow",
+  "score": "France 4-2 Croatia",
+  "home": {
+   "team": "France",
+   "formation": "4-2-3-1",
+   "xi": [
+    "Hugo Lloris (c)",
+    "Benjamin Pavard",
+    "Raphaël Varane",
+    "Samuel Umtiti",
+    "Lucas Hernández",
+    "N’Golo Kanté",
+    "Paul Pogba",
+    "Blaise Matuidi",
+    "Antoine Griezmann",
+    "Kylian Mbappé",
+    "Olivier Giroud"
+   ],
+   "subs": [
+    "Nabil Fekir for Olivier Giroud (81’)",
+    "Steven Nzonzi for N’Golo Kanté (55’)",
+    "Florian Thauvin for Blaise Matuidi (73’)"
+   ]
+  },
+  "away": {
+   "team": "Croatia",
+   "formation": "4-3-3",
+   "xi": [
+    "Danijel Subašić",
+    "Šime Vrsaljko",
+    "Dejan Lovren",
+    "Domagoj Vida",
+    "Ivan Strinić",
+    "Marcelo Brozović",
+    "Luka Modrić (c)",
+    "Ivan Rakitić",
+    "Ante Rebić",
+    "Mario Mandžukić",
+    "Ivan Perišić"
+   ],
+   "subs": [
+    "Andrej Kramarić for Ante Rebić (71’)",
+    "Marko Pjaca for Ivan Strinić (82’)",
+    "Nikola Kalinić for Ivan Perišić (82’)"
+   ]
+  },
+  "source": "Starting XIs and substitutions as reported by FIFA and major match archives."
+ },
+ {
+  "match": "2022 FIFA World Cup final",
+  "date": "2022-12-18",
+  "venue": "Lusail Stadium, Lusail",
+  "score": "Argentina 3-3 France (Argentina won 4-2 on penalties)",
+  "home": {
+   "team": "Argentina",
+   "formation": "4-3-3",
+   "xi": [
+    "Emiliano Martínez",
+    "Nahuel Molina",
+    "Cristian Romero",
+    "Nicolás Otamendi",
+    "Nicolás Tagliafico",
+    "Rodrigo De Paul",
+    "Enzo Fernández",
+    "Ángel Di María",
+    "Lionel Messi (c)",
+    "Julián Álvarez",
+    "Alexis Mac Allister"
+   ],
+   "subs": [
+    "Nahuel Molina for Ángel Di María (64’)",
+    "Marcos Acuña for Alexis Mac Allister (116’)",
+    "Lautaro Martínez for Julián Álvarez (103’)"
+   ]
+  },
+  "away": {
+   "team": "France",
+   "formation": "4-2-3-1",
+   "xi": [
+    "Hugo Lloris (c)",
+    "Jules Koundé",
+    "Raphaël Varane",
+    "Dayot Upamecano",
+    "Theo Hernández",
+    "Aurélien Tchouaméni",
+    "Adrien Rabiot",
+    "Ousmane Dembélé",
+    "Antoine Griezmann",
+    "Kylian Mbappé",
+    "Olivier Giroud"
+   ],
+   "subs": [
+    "Randal Kolo Muani for Ousmane Dembélé (41’)",
+    "Marcus Thuram for Olivier Giroud (41’)",
+    "Eduardo Camavinga for Antoine Griezmann (71’)",
+    "Kingsley Coman for Theo Hernández (71’)"
+   ]
+  },
+  "source": "Starting XIs and substitutions as reported by FIFA and major match archives."
+ }
+]

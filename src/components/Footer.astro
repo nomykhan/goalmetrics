@@ -1,0 +1,49 @@
+---
+import { BRAND, latestResultDate, fmtDate, intlLastDate } from '../lib/site';
+interface Props { stamp: string }
+const { stamp } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span>Goal<b>Metrics</b></span></a>
+        <p class="muted small" style="margin-top:10px;max-width:34ch">{BRAND.tagline}. A free passion project by {BRAND.founder}, built for football lovers around the world.</p>
+      </div>
+      <div>
+        <h4>Football</h4>
+        <ul>
+          <li><a href="/live">Live &amp; scores</a></li>
+          <li><a href="/competitions">League tables</a></li>
+          <li><a href="/world-cup">World Cup history</a></li>
+          <li><a href="/international">International football</a></li>
+          <li><a href="/clubs">Clubs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/players">Players &amp; legends</a></li>
+          <li><a href="/history">Football history</a></li>
+          <li><a href="/history/on-this-day">On this day</a></li>
+          <li><a href="/facts">Facts &amp; insights</a></li>
+          <li><a href="/quiz">Quizzes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="/about">{BRAND.founder}</a></li>
+          <li><a href="/legal/data-sources">Data sources</a></li>
+          <li><a href="/legal/privacy">Privacy</a></li>
+          <li><a href="/search">Search</a></li>
+          <li><a href="/admin">Editor’s guide</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 {BRAND.name}. Free to use. Fixtures and historical scores from OpenFootball (public domain); current-season results also from Wikipedia (CC BY-SA 4.0); international archive from the Kaggle international results dataset (CC0). Latest result: {latestResultDate ? fmtDate(latestResultDate) : 'n/a'}; international archive to {intlLastDate ? fmtDate(intlLastDate) : 'n/a'}. Data refreshed {stamp}.</span>
+      <span>Not affiliated with FIFA, UEFA, any league or club. Club colours and initials are illustrative, not official crests.</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+const L = [
+  { n: 'Saudi Pro League', c: 'Saudi Arabia', f: 1976, t: '18 clubs', big: 'Al-Hilal, Al-Nassr, Al-Ittihad, Al-Ahli', note: 'Al-Hilal have won the most titles (19, as of 2025). Since 2023 the league has attracted players such as Cristiano Ronaldo (Al-Nassr).' },
+  { n: 'Major League Soccer', c: 'United States & Canada', f: 1993, t: 'Conference system', big: 'LA Galaxy, Seattle Sounders, Inter Miami', note: 'First season in 1996. LA Galaxy have won the most MLS Cups. Lionel Messi joined Inter Miami in 2023.' },
+  { n: 'Liga MX', c: 'Mexico', f: 1943, t: '18 clubs', big: 'Club América, Guadalajara, Cruz Azul', note: 'Two tournaments per season, Apertura and Clausura. Club América have won the most titles (as of 2025).' },
+  { n: 'Campeonato Brasileiro Série A', c: 'Brazil', f: 1959, t: '20 clubs', big: 'Palmeiras, Flamengo, Corinthians, São Paulo', note: 'Palmeiras have won the most Série A titles in the modern era (12).' },
+  { n: 'J1 League', c: 'Japan', f: 1993, t: '20 clubs', big: 'Kashima Antlers, Urawa Red Diamonds, Kawasaki Frontale', note: 'Kashima Antlers have won the most J1 titles (8).' },
+  { n: 'K League 1', c: 'South Korea', f: 1983, t: '12 clubs', big: 'Jeonbuk Hyundai Motors, Ulsan HD, FC Seoul', note: 'Jeonbuk Hyundai Motors have won the most titles (9, as of 2025).' },
+  { n: 'Chinese Super League', c: 'China', f: 2004, t: '16 clubs', big: 'Shanghai Port, Beijing Guoan, Shandong Taishan', note: 'Guangzhou FC (formerly Evergrande) won eight titles, a record, between 2011 and 2019.' },
+  { n: 'A-League Men', c: 'Australia', f: 2004, t: 'Franchise league', big: 'Melbourne Victory, Sydney FC, Central Coast Mariners', note: 'Replaced the National Soccer League in 2004. The champions are decided by a Grand Final.' },
+  { n: 'Egyptian Premier League', c: 'Egypt', f: 1948, t: '18 clubs', big: 'Al Ahly, Zamalek', note: 'Al Ahly have won more titles than any other club in African domestic football.' },
+  { n: 'Botola Pro', c: 'Morocco', f: 1956, t: '16 clubs', big: 'Wydad AC, Raja CA', note: 'Morocco’s top division, dominated historically by the Casablanca rivals Wydad and Raja.' },
+];
+---
+<Base title="Football leagues around the world: Saudi Pro League, MLS, Liga MX and more" description="Guide to the world's major football leagues outside Europe: Saudi Pro League, MLS, Liga MX, Brasileirão, J1 League, K League 1, Chinese Super League, A-League, Egypt and Morocco." path="/competitions/world-leagues">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/competitions">Competitions</a> / Leagues around the world</div>
+    <p class="eyebrow">Beyond Europe</p>
+    <h1>Leagues around the world</h1>
+    <p class="lead">Football is global, and so are its leagues. Here is a guide to the major competitions outside Europe. Live tables for these leagues are not yet available from a free, legally usable data source — we list verified facts rather than incomplete data.</p>
+  </div>
+  <div class="grid g2">
+    {L.map((l) => (
+      <article class="card">
+        <p class="eyebrow">{l.c} · founded {l.f}</p>
+        <h3>{l.n}</h3>
+        <p class="small muted">Key clubs: {l.big}</p>
+        <p class="small" style="margin:0">{l.note}</p>
+      </article>
+    ))}
+  </div>
+  <p class="legend-note" style="margin-top:16px">Facts as of December 2026. Sources: league official sites, confederation records and the international results dataset. Club counts can change with league reform.</p>
+</Base>

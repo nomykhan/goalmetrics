@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { latestResultDate, fmtDate, buildStamp, intlLastDate, BRAND } from '../../lib/site';
+const rows = [
+  ['Scores, fixtures, league tables, champions history', 'OpenFootball football.json (github.com/openfootball/football.json)', 'Public domain ("use as you please"). Regenerated daily around 05:00 UTC.', `Latest result: ${latestResultDate ? fmtDate(latestResultDate) : 'n/a'}. Refreshed at build: ${buildStamp}.`],
+  ['International results archive (recent internationals, biggest wins)', 'International football results dataset by Mart Jürisoo (Kaggle), mirrored at github.com/martj42/international_results', 'CC0 1.0 (public domain dedication).', `Last match in archive: ${fmtDate(intlLastDate)}. Updated monthly upstream.`],
+  ['World Cup, continental championships, Champions League and AFC Champions League histories', 'FIFA, UEFA, CONMEBOL, CAF, AFC and CONCACAF official archives; Wikipedia edition lists for cross-checking', 'Facts and dates are not copyrightable; the text on GoalMetrics is original.', 'Reviewed December 2026.'],
+  ['Club and player profiles', 'FIFA, UEFA and club official records; Wikipedia for cross-checking', 'Original editorial text by GoalMetrics.', 'Reviewed December 2026.'],
+  ['Final line-ups (2010, 2014, 2018, 2022)', 'FIFA match reports and major sports archives', 'Facts as reported; original presentation.', 'Reviewed December 2026.'],
+];
+---
+<Base title="Data sources, credits and freshness" description="Where GoalMetrics data comes from: OpenFootball (public domain), the CC0 international results dataset, and FIFA, UEFA, CAF, AFC and CONMEBOL records — with update times." path="/legal/data-sources">
+  <div class="page-hero">
+    <p class="eyebrow">Credits</p>
+    <h1>Data sources &amp; freshness</h1>
+    <p class="lead">Every number on {BRAND.name} comes from a free, legally usable source. Here is where each type of data comes from and when it was updated.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Data on the site</th><th scope="col" style="text-align:left">Source</th><th scope="col" style="text-align:left">Licence</th><th scope="col" style="text-align:left">Freshness</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><td style="text-align:left;white-space:normal">{r[0]}</td><td style="text-align:left;white-space:normal">{r[1]}</td><td style="text-align:left;white-space:normal">{r[2]}</td><td style="text-align:left;white-space:normal">{r[3]}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <section class="section prose" style="max-width:760px">
+    <h2>How the data pipeline works</h2>
+    <p>Once a day, an automated GitHub Actions job downloads the public OpenFootball season files and the international results archive. It recomputes every league table from scratch (three points for a win; tie-breakers: goal difference, then goals scored), then rebuilds the whole website as static pages. Visitors receive plain HTML files from a CDN — there is no server, database or API key.</p>
+    <h2>What we do not show</h2>
+    <p>We do not show minute-by-minute live scores, invented line-ups, simulated statistics or unverified transfer news. If a free source does not provide line-ups, cards, substitutions, possession or shots, the page says so plainly instead of filling the gap.</p>
+    <h2>Attribution</h2>
+    <p>OpenFootball is maintained by Gerald Bauer and contributors under the public-domain dedication at github.com/openfootball/football.json. The international results dataset is maintained by Mart Jürisoo and contributors under CC0 1.0.</p>
+    <p class="small muted">{BRAND.name} is not affiliated with FIFA, UEFA, any league, club or player. Club colours and initials shown on badges are illustrative and are not official crests.</p>
+  </section>
+</Base>

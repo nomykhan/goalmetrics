@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { tournaments, intl, fmtDate } from '../../lib/site';
+const confs = [
+  ['euro', 'UEFA European Championship', 'Europe'], ['copa-america', 'Copa América', 'South America'],
+  ['afcon', 'Africa Cup of Nations', 'Africa'], ['asian-cup', 'AFC Asian Cup', 'Asia'],
+  ['gold-cup', 'CONCACAF Gold Cup', 'North & Central America'], ['confederations', 'FIFA Confederations Cup', 'World (1997–2017)'],
+] as const;
+const confsAny = confs as any[];
+const recent = (intl.recent as any[]).slice(0, 30);
+const biggest = (intl.biggest as any[]).filter((m) => m.tournament !== 'Friendly').slice(0, 12);
+---
+<Base title="International football: EURO, Copa América, AFCON, Asian Cup, Gold Cup and recent results" description="International football history and results: every UEFA European Championship, Copa América, Africa Cup of Nations, AFC Asian Cup and Gold Cup winner, plus recent international results and the biggest international wins." path="/international">
+  <div class="page-hero">
+    <p class="eyebrow">International football</p>
+    <h1>Nations, tournaments and results</h1>
+    <p class="lead">The continental championships that shape world football, plus recent international results from an archive of more than 50,000 matches since 1872.</p>
+  </div>
+  <div class="grid g3">
+    {confsAny.map(([slug, name, region]) => {
+      const t = (tournaments as any)[slug.replace('-', '_')];
+      const latest = t.editions[t.editions.length - 1];
+      return (
+        <a class="card" href={`/international/${slug}`}>
+          <p class="eyebrow">{region} · {t.editions.length} editions</p>
+          <h3>{name}</h3>
+          <p class="small muted" style="margin:0 0 8px">Latest: {latest.year} — <b style="color:var(--text)">{latest.winner}</b></p>
+          <p class="tiny muted" style="margin:0">{t.tally.slice(0, 3).map(([n, v]: any) => `${n} ${v}`).join(' · ')}</p>
+        </a>
+      );
+    })}
+    <a class="card" href="/world-cup"><p class="eyebrow">World</p><h3>FIFA World Cup</h3><p class="small muted" style="margin:0">23 men’s tournaments and 9 women’s tournaments. <b style="color:var(--text)">Latest: Spain 2026</b></p></a>
+  </div>
+  <section class="section split">
+    <div>
+      <h2>Recent international results</h2>
+      <Freshness kind="intl" />
+      <div class="panel">
+        <div class="mlist">
+          {recent.map((m: any) => (
+            <div class="mrow mini">
+              <span class="team home"><span class="name">{m.home}</span></span>
+              <span class="score num"><span class="ft2"><span>{m.hs}</span><span class="muted">-</span><span>{m.as}</span></span><span class="ht">{fmtDate(m.date, false)}</span></span>
+              <span class="team"><span class="name">{m.away}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="legend-note">Showing the 30 most recent senior internationals in the dataset. The dataset excludes some recent matches and friendlies outside major windows.</p>
+    </div>
+    <div>
+      <h2>Biggest international wins</h2>
+      <div class="panel">
+        <ol class="record-list">
+          {biggest.map((m: any) => <li style="border-color:var(--line)"><span><b>{m.home} {m.hs}–{m.as} {m.away}</b><br /><span class="tiny muted">{m.tournament} · {fmtDate(m.date)}</span></span><span class="v">+{Math.abs(m.hs - m.as)}</span></li>)}
+        </ol>
+      </div>
+      <p class="legend-note">Competitive matches only, from the international results dataset (CC0).</p>
+    </div>
+  </section>
+</Base>

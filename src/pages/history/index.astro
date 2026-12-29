@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { articles, onThisDayEntries, todayISO, fmtDate } from '../../lib/site';
+const tl = [
+  [1863, 'The Football Association is founded in London and adopts the first common rules.'],
+  [1871, 'The FA Cup, the world’s oldest football competition, is played for the first time.'],
+  [1872, 'Scotland v England in Glasgow is the first official international match (0-0).'],
+  [1886, 'The International Football Association Board (IFAB) is formed to set the Laws of the Game.'],
+  [1904, 'FIFA is founded in Paris by seven national associations.'],
+  [1930, 'The first FIFA World Cup is held in Uruguay; Uruguay win on home soil.'],
+  [1950, 'Uruguay beat Brazil 2-1 at the Maracanã in the Maracanazo.'],
+  [1954, 'West Germany’s 3-2 win over Hungary in Bern is the Miracle of Bern.'],
+  [1958, 'Brazil win their first World Cup; a 17-year-old Pelé scores twice in the final.'],
+  [1963, 'Lev Yashin becomes the only goalkeeper to win the Ballon d’Or.'],
+  [1966, 'England win the World Cup at Wembley with Geoff Hurst’s hat-trick in the final.'],
+  [1970, 'Brazil’s third title, broadcast in colour, brings the Jules Rimet trophy permanently.'],
+  [1974, 'The Netherlands’ Total Football reaches the final; the new World Cup trophy debuts.'],
+  [1982, 'Italy win the World Cup in Spain; the first 24-team tournament and first shootout.'],
+  [1985, 'The Heysel disaster; English clubs are banned from Europe for five years.'],
+  [1986, 'Maradona’s Hand of God and Goal of the Century; Argentina win the World Cup.'],
+  [1991, 'The first official FIFA Women’s World Cup is held in China.'],
+  [1992, 'The European Cup becomes the UEFA Champions League.'],
+  [1995, 'The Bosman ruling allows players to move freely at the end of their contracts.'],
+  [1998, 'France win their first World Cup; the tournament expands to 32 teams.'],
+  [2002, 'The first World Cup in Asia, hosted by South Korea and Japan.'],
+  [2008, 'Spain begin a run of three consecutive major titles with Euro 2008.'],
+  [2010, 'The first World Cup in Africa; Spain win their first title in Johannesburg.'],
+  [2012, 'Goal-line technology is approved by IFAB.'],
+  [2014, 'Germany beat Brazil 7-1 and win the World Cup at the Maracanã.'],
+  [2018, 'VAR is used at a World Cup for the first time in Russia.'],
+  [2022, 'Argentina beat France in one of the greatest finals; Morocco reach the semi-finals.'],
+  [2026, 'The first 48-team World Cup across Canada, Mexico and the USA; Spain win their second title.'],
+];
+const today = todayISO();
+const otd = onThisDayEntries(today);
+const decades = Array.from(new Set(tl.map(([y]) => `${Math.floor((y as number) / 10) * 10}s`)));
+---
+<Base title="Football history: timeline, legendary teams and historic matches" description="Football history from the 1863 FA rules to the 2026 World Cup: timeline, legendary teams, historic finals, great comebacks and original articles." path="/history">
+  <div class="page-hero">
+    <p class="eyebrow">Football history &amp; legends</p>
+    <h1>Football history</h1>
+    <p class="lead">From a London tavern in 1863 to the Maracanã and Lusail: the moments, teams and matches that made the beautiful game.</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="grid g3">
+    <a class="card" href="/history/timeline"><p class="eyebrow">Explore</p><h3>Timeline of football</h3><p class="small muted" style="margin:0">Decade by decade, 1860s to 2020s.</p></a>
+    <a class="card" href="/history/on-this-day"><p class="eyebrow">Daily</p><h3>On this day</h3><p class="small muted" style="margin:0">78 dated moments in football history.</p></a>
+    <a class="card" href="/players"><p class="eyebrow">Legends</p><h3>Legendary players</h3><p class="small muted" style="margin:0">Pelé, Maradona, Cruyff, Beckenbauer, Yashin and more.</p></a>
+  </div>
+  <section class="section">
+    <h2>Articles</h2>
+    <div class="grid g3">
+      {(articles as any[]).slice().reverse().map((a) => (
+        <a class="card" href={`/history/articles/${a.slug}`}>
+          <span class="tag">{a.tag}</span>
+          <h3 style="margin-top:10px">{a.title}</h3>
+          <p class="small muted" style="margin:0">{a.dek}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section split">
+    <div class="atlas atlas-grid">
+      <p class="eyebrow crimson">Atlas · Timeline</p>
+      <h2>Key moments</h2>
+      <div class="timeline" style="color:var(--navy)">
+        {tl.slice().reverse().slice(0, 12).map(([y, t]) => <div class="tl-item" style="border-color:#e0d2b2"><span class="tl-min num" style="color:var(--crimson)">{y}</span><span class="tl-text">{t}</span></div>)}
+      </div>
+      <p style="margin:14px 0 0"><a href="/history/timeline" style="text-decoration:underline;font-weight:700">Full timeline →</a></p>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">On this day · {fmtDate(today)}</p>
+      {otd.length ? otd.map((e) => <p><b class="num">{e.year}</b> — {e.text}</p>) : <p class="muted">No entry for today yet. Browse the archive below.</p>}
+      <a class="btn ghost" href="/history/on-this-day">All on-this-day entries</a>
+      <hr class="rule" style="border-color:var(--line)" />
+      <p class="eyebrow">Explore by decade</p>
+      <div class="chips">{decades.map((d) => <a class="chip" href={`/history/timeline#${d}`}>{d}</a>)}</div>
+    </div>
+  </section>
+</Base>

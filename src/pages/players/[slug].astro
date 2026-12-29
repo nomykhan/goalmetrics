@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import { players } from '../../lib/site';
+export function getStaticPaths() { return (players as any[]).map((p) => ({ params: { slug: p.slug } })); }
+const p = (players as any[]).find((x) => x.slug === Astro.params.slug)!;
+const others = (players as any[]).filter((x) => x.kind === p.kind && x.slug !== p.slug).slice(0, 6);
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: p.name, alternateName: p.full, nationality: p.country, birthDate: p.born, description: p.key, jobTitle: 'Football player' };
+---
+<Base title={`${p.name}: career, honours and records`} description={`${p.name} (${p.full}), ${p.country}. ${p.position}, ${p.era}. ${p.key}. Honours, records and career history.`} path={`/players/${p.slug}`} jsonld={[ld]}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/players">Players</a> / {p.kind === 'legend' ? 'Legends' : 'Current stars'} / {p.name}</div>
+  </div>
+  <div class="player-head">
+    <TeamBadge team={p.country} size="lg" />
+    <div>
+      <p class="eyebrow">{p.country} · {p.position}</p>
+      <h1 style="margin:0">{p.name}</h1>
+      <p class="muted" style="margin:4px 0 0">{p.full}</p>
+    </div>
+  </div>
+  <div class="split" style="margin-top:20px">
+    <article class="prose">
+      {(Array.isArray(p.bio) ? p.bio : [p.bio]).map((b: string) => <p>{b}</p>)}
+      {p.quote ? <blockquote>{p.quote}</blockquote> : null}
+      <h2>Honours</h2>
+      <ul class="checks">{p.honours.map((h: string) => <li>{h}</li>)}</ul>
+      <h2 style="margin-top:24px">Records &amp; milestones</h2>
+      <ul class="checks">{p.records.map((h: string) => <li>{h}</li>)}</ul>
+      <p class="tiny muted" style="margin-top:20px">Source: {p.source}</p>
+    </article>
+    <aside class="stack">
+      <section class="panel">
+        <p class="eyebrow">Signature</p>
+        <p class="stat-hero" style="font-size:1.7rem;letter-spacing:-.01em">{p.key}</p>
+        <dl class="kv">
+          <div><dt>Born</dt><dd class="num">{p.born}</dd></div>
+          {p.died ? <div><dt>Died</dt><dd class="num">{p.died}</dd></div> : null}
+          <div><dt>Position</dt><dd>{p.position}</dd></div>
+          <div><dt>Era</dt><dd>{p.era}</dd></div>
+        </dl>
+        <p class="eyebrow">Clubs</p>
+        <p class="small" style="margin:0">{p.clubs}</p>
+      </section>
+      <section class="panel">
+        <h3>More {p.kind === 'legend' ? 'legends' : 'stars'}</h3>
+        <div class="chips">{others.map((o) => <a class="chip" href={`/players/${o.slug}`}>{o.name}</a>)}</div>
+        <p class="tiny muted" style="margin:0">Career goals and assists vary by source (friendlies, youth games). We report only official figures from FIFA, UEFA or club records.</p>
+      </section>
+    </aside>
+  </div>
+</Base>

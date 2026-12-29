@@ -1,0 +1,22 @@
+{
+  "name": "goalmetrics",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "data": "node scripts/fetch-data.mjs && python3 scripts/fetch_wiki_results.py",
+    "build:full": "npm run data && npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4"
+  },
+  "private": true,
+  "type": "module"
+}

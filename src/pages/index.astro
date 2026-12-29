@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import MatchRow from '../components/MatchRow.astro';
+import StandingsTable from '../components/StandingsTable.astro';
+import TeamBadge from '../components/TeamBadge.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Founder from '../components/Founder.astro';
+import { allMatches, matchesByDate, playedMatches, upcomingMatches, leagueById, todayISO, addDays, fmtDate, factOfDay, onThisDayEntries, articles, tournaments, players, quizzes, daysBetween, BRAND } from '../lib/site';
+
+const today = todayISO();
+// choose the most relevant day: today if matches exist, else latest result day, else next fixture day
+const stripDay = matchesByDate[today] ? today : (playedMatches.length ? [...playedMatches].sort((a, b) => b.date.localeCompare(a.date))[0].date : upcomingMatches[0]?.date);
+const strip = (matchesByDate[stripDay] || []).slice(0, 14);
+const upcoming = upcomingMatches.filter((m) => m.date >= addDays(today, -1)).slice(0, 6);
+const latest = [...playedMatches].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+const featured = latest.find((m) => ['premier-league', 'la-liga', 'serie-a', 'bundesliga'].includes(m.league)) || latest[0];
+const topLeagues = ['premier-league', 'la-liga', 'serie-a', 'bundesliga'].map((id) => leagueById[id]);
+const fact = factOfDay(today);
+const otd = onThisDayEntries(today);
+const dayIdx = Math.floor(Date.now() / 86400000);
+const spotlight = (players as any[])[dayIdx % players.length];
+const quiz = (quizzes as any[])[dayIdx % quizzes.length];
+const wc = tournaments.world_cup;
+const wcw = tournaments.women_world_cup;
+const wcCountdown = daysBetween(today, '2027-06-24');
+const recentStories = (articles as any[]).slice(0, 3);
+const titleLd = { '@context': 'https://schema.org', '@type': 'SportsOrganization', name: BRAND.name, sport: 'Soccer' };
+---
+<Base title="Football scores, World Cup history, records and quizzes" jsonld={[titleLd]}>
+  <section class="hero">
+    <p class="eyebrow" style="margin-top:18px">The football experience · {fmtDate(stripDay)}</p>
+    <div class="hero-grid">
+      <article class="hero-main">
+        <svg class="pitch" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="598" height="358" fill="none" stroke="#c6f432" stroke-width="2"/><line x1="300" y1="1" x2="300" y2="359" stroke="#c6f432" stroke-width="2"/><circle cx="300" cy="180" r="60" fill="none" stroke="#c6f432" stroke-width="2"/><rect x="1" y="90" width="90" height="180" fill="none" stroke="#c6f432" stroke-width="2"/><rect x="509" y="90" width="90" height="180" fill="none" stroke="#c6f432" stroke-width="2"/></svg>
+        <div>
+          <div class="date-line"><span class="tag ft">Full-time</span> &nbsp;{leagueById[featured.league]?.name} · {featured.round} · {fmtDate(featured.date)}</div>
+          <div class="hero-match" style="margin-top:18px">
+            <a class="tm" href={`/match/${featured.id}`}><TeamBadge team={featured.team1} size="xl" /><span>{featured.team1}</span></a>
+            <div class="big num">{featured.score.ft[0]}–{featured.score.ft[1]}{featured.score.ht ? <small>HT {featured.score.ht[0]}–{featured.score.ht[1]}</small> : <small>&nbsp;</small>}</div>
+            <a class="tm" href={`/match/${featured.id}`}><TeamBadge team={featured.team2} size="xl" /><span>{featured.team2}</span></a>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <a class="btn" href={`/match/${featured.id}`}>Match centre</a>
+          <span>Result from OpenFootball and Wikipedia results grids. Line-ups, cards and shots are not available on our free data plan — see <a href={`/match/${featured.id}#lineups`} style="text-decoration:underline">line-ups</a>.</span>
+        </div>
+      </article>
+      <aside class="side-stack">
+        <div class="panel">
+          <p class="eyebrow">Fact of the day · No. {fact.id}</p>
+          <p style="font-size:1.02rem;font-weight:600;margin:0">{fact.text}</p>
+          <p class="tiny muted" style="margin:8px 0 0">Source: {fact.source} · <a href="/facts" style="text-decoration:underline">All 100 facts</a></p>
+        </div>
+        <div class="panel atlas atlas-grid" style="padding:18px">
+          <p class="eyebrow crimson">Atlas · This day in history</p>
+          {otd.length ? otd.slice(0, 2).map((e) => (
+            <p style="margin:0 0 8px;font-weight:600"><b class="num">{e.year}</b> — {e.text}</p>
+          )) : <p style="margin:0;font-weight:600">No entry for {fmtDate(today, false)} yet. Explore <a href="/history/on-this-day" style="text-decoration:underline">the archive</a>.</p>}
+          <p class="tiny muted" style="margin:8px 0 0">78 dated entries · <a href="/history/on-this-day" style="text-decoration:underline">On this day</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <Founder />
+
+  <section class="section">
+    <SectionHead title={`Latest results · ${fmtDate(stripDay)}`} more="/live" moreLabel="Live & scores centre" />
+    <div class="strip">
+      {strip.map((m) => (
+        <a class="score-card" href={`/match/${m.id}`}>
+          <div class="sc-top"><span>{m.leagueName}</span><span class="num">{m.time} {m.tz}</span></div>
+          <div class="sc-line"><TeamBadge team={m.team1} /><span class="name">{m.team1}</span><b class="num">{m.score ? m.score.ft[0] : m.time}</b></div>
+          <div class="sc-line"><TeamBadge team={m.team2} /><span class="name">{m.team2}</span><b class="num">{m.score ? m.score.ft[1] : ''}</b></div>
+          <div class="sc-foot">{m.score ? `Full-time${m.score.ht ? ` · HT ${m.score.ht[0]}-${m.score.ht[1]}` : ''}` : 'Scheduled'} · {m.round}</div>
+        </a>
+      ))}
+      {strip.length === 0 && <div class="empty">No matches published for this date.</div>}
+    </div>
+  </section>
+
+  <div class="split section">
+    <section>
+      <SectionHead title="Trending football stories" more="/history" moreLabel="History & stories" />
+      <div class="grid g3">
+        {recentStories.map((a) => (
+          <a class="card" href={`/history/articles/${a.slug}`}>
+            <span class="tag">{a.tag}</span>
+            <h3 style="margin-top:10px">{a.title}</h3>
+            <p class="small muted" style="margin:0">{a.dek}</p>
+          </a>
+        ))}
+      </div>
+      <SectionHead title="Coming up" more="/live" moreLabel="All fixtures" />
+      <div class="comp-block">
+        {upcoming.map((m) => <MatchRow m={m} mini />)}
+      </div>
+    </section>
+    <section>
+      <SectionHead title="Day quiz" more="/quiz" moreLabel="All quizzes" />
+      <a class="card quiz-card" href={`/quiz/${quiz.slug}`}>
+        <p class="eyebrow">Daily quiz · {quiz.questions.length} questions</p>
+        <h3>{quiz.title}</h3>
+        <p class="small muted">{quiz.dek}</p>
+        <span class="btn">Play now</span>
+      </a>
+      <SectionHead title="Player spotlight" more="/players" moreLabel="All players" />
+      <a class="card" href={`/players/${spotlight.slug}`} style="display:flex;gap:16px;align-items:center">
+        <TeamBadge team={spotlight.country} size="lg" />
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px">{spotlight.country} · {spotlight.position}</p>
+          <h3 style="margin:0">{spotlight.name}</h3>
+          <p class="small muted" style="margin:4px 0 0">{spotlight.key}</p>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <section class="section">
+    <SectionHead title="League tables" more="/competitions" moreLabel="All leagues" eyebrow="Europe · 2026–27 season" />
+    <div class="grid g4">
+      {topLeagues.map((l) => (
+        <div class="panel" style="padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+            <h3 style="margin:0"><a href={`/competitions/${l.id}`}>{l.name}</a></h3>
+            <span class="tiny muted">{l.country}</span>
+          </div>
+          <div class="tbl-wrap" style="border:0">
+            <table class="tbl"><tbody>
+              {l.table.slice(0, 5).map((r: any, i: number) => (
+                <tr><td style="padding:7px 6px"><span class={`pos${i === 0 ? ' top' : ''}`}>{i + 1}</span></td><td style="padding:7px 6px"><span class="team-cell" style="min-width:0"><TeamBadge team={r.team} /><span style="overflow:hidden;text-overflow:ellipsis;max-width:150px">{r.team}</span></span></td><td class="num" style="padding:7px 6px">{r.played}</td><td class="num pts" style="padding:7px 6px">{r.points}</td></tr>
+              ))}
+            </tbody></table>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="legend-note">Tables computed by GoalMetrics from every published result of the 2026–27 season (3 points for a win, goal difference, goals scored).</p>
+  </section>
+
+  <section class="section atlas atlas-grid" id="world-cup-atlas">
+    <div class="section-head">
+      <div><p class="eyebrow crimson">Atlas · World Cup history</p><h2>Every World Cup, from 1930 Montevideo to 2026 New Jersey</h2></div>
+      <a class="more" href="/world-cup" style="color:var(--crimson)">Open the World Cup atlas →</a>
+    </div>
+    <div class="year-strip">
+      {wc.editions.map((e: any) => (
+        <a class="year-cell" href={`/world-cup/${e.year}`}>
+          <div class="y">{e.year}</div><div class="c">{e.champion}</div><div class="h">{e.host}</div>
+        </a>
+      ))}
+    </div>
+    <hr class="rule" />
+    <div class="grid g3">
+      <div>
+        <h3>Champions by nation</h3>
+        <ul class="record-list">
+          {wc.tally.slice(0, 6).map(([n, v]: any) => <li><span>{n}</span><span class="v">{v}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>2027 Women’s World Cup</h3>
+        <p class="fact-num" style="color:var(--crimson)">{wcCountdown}</p>
+        <p class="small muted" style="margin:4px 0 8px">days until kick-off in Brazil ({wcw.next.dates}), the first 32-team Women’s World Cup in South America. <a href="/world-cup/women/2027" style="text-decoration:underline">Preview →</a></p>
+        <p class="small muted" style="margin:0">Men’s World Cup 2030: Morocco, Portugal and Spain, with centenary matches in Argentina, Paraguay and Uruguay. 2034: Saudi Arabia.</p>
+      </div>
+      <div>
+        <h3>Records</h3>
+        <ul class="record-list">
+          <li><span>Most World Cup goals (all time)</span><span class="v">Mbappé 22</span></li>
+          <li><span>Most goals in one tournament</span><span class="v">Fontaine 13</span></li>
+          <li><span>Most titles</span><span class="v">Brazil 5</span></li>
+          <li><span>Biggest final win</span><span class="v">Brazil 5–2</span></li>
+        </ul>
+        <p class="tiny muted" style="margin-top:8px"><a href="/world-cup/records" style="text-decoration:underline">All World Cup records →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section split">
+    <div class="panel">
+      <p class="eyebrow">The latest verified results</p>
+      <div class="mlist">
+        {latest.slice(0, 6).map((m) => <MatchRow m={m} mini />)}
+      </div>
+    </div>
+    <div class="panel" style="background:var(--grad-panel)">
+      <img src="/images/founder/founder-smile.webp" width="640" height="640" alt="Muhammad Nouman smiling" loading="lazy" decoding="async" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);margin-bottom:12px" />
+      <p class="eyebrow">Behind GoalMetrics</p>
+      <h2>Made for football lovers</h2>
+      <p class="muted small">GoalMetrics is a free passion project founded by {BRAND.founder}, a football fan from Bahrain. No login, no tracking, no ads — just scores, history, legends, facts and quizzes.</p>
+      <a class="btn ghost" href="/about">About Muhammad Nouman</a>
+    </div>
+  </section>
+</Base>

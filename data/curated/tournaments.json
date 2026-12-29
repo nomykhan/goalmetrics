@@ -1,0 +1,2258 @@
+{
+ "world_cup": {
+  "name": "FIFA World Cup",
+  "editions": [
+   {
+    "year": 1930,
+    "host": "Uruguay",
+    "champion": "Uruguay",
+    "runner_up": "Argentina",
+    "third": "United States",
+    "fourth": "Yugoslavia",
+    "final_score": "4-2",
+    "final_venue": "Estadio Centenario, Montevideo",
+    "top_scorer": "Guillermo Stábile",
+    "top_scorer_team": "Argentina",
+    "top_scorer_goals": 8,
+    "golden_ball": null,
+    "note": "The first World Cup: 13 teams, one group in Montevideo after a transatlantic voyage."
+   },
+   {
+    "year": 1934,
+    "host": "Italy",
+    "champion": "Italy",
+    "runner_up": "Czechoslovakia",
+    "third": "Germany",
+    "fourth": "Austria",
+    "final_score": "2-1 (a.e.t.)",
+    "final_venue": "Stadio Nazionale, Rome",
+    "top_scorer": "Oldřich Nejedlý",
+    "top_scorer_team": "Czechoslovakia",
+    "top_scorer_goals": 5,
+    "golden_ball": null,
+    "note": "The first tournament with a straight knockout format; hosts Italy won on home soil."
+   },
+   {
+    "year": 1938,
+    "host": "France",
+    "champion": "Italy",
+    "runner_up": "Hungary",
+    "third": "Brazil",
+    "fourth": "Sweden",
+    "final_score": "4-2",
+    "final_venue": "Stade Olympique de Colombes, Paris",
+    "top_scorer": "Leônidas",
+    "top_scorer_team": "Brazil",
+    "top_scorer_goals": 7,
+    "golden_ball": null,
+    "note": "Italy became the first back-to-back champions; the last World Cup before a 12-year break."
+   },
+   {
+    "year": 1950,
+    "host": "Brazil",
+    "champion": "Uruguay",
+    "runner_up": "Brazil",
+    "third": "Sweden",
+    "fourth": "Spain",
+    "final_score": "2-1",
+    "final_venue": "Estádio do Maracanã, Rio de Janeiro",
+    "top_scorer": "Ademir",
+    "top_scorer_team": "Brazil",
+    "top_scorer_goals": 8,
+    "golden_ball": null,
+    "note": "Decided by a final-round group match. Uruguay’s win over Brazil is remembered as the Maracanazo."
+   },
+   {
+    "year": 1954,
+    "host": "Switzerland",
+    "champion": "West Germany",
+    "runner_up": "Hungary",
+    "third": "Austria",
+    "fourth": "Uruguay",
+    "final_score": "3-2",
+    "final_venue": "Wankdorf Stadium, Bern",
+    "top_scorer": "Sándor Kocsis",
+    "top_scorer_team": "Hungary",
+    "top_scorer_goals": 11,
+    "golden_ball": null,
+    "note": "The Miracle of Bern: underdogs West Germany overturned the Mighty Magyars from 2-0 down."
+   },
+   {
+    "year": 1958,
+    "host": "Sweden",
+    "champion": "Brazil",
+    "runner_up": "Sweden",
+    "third": "France",
+    "fourth": "West Germany",
+    "final_score": "5-2",
+    "final_venue": "Råsundastadion, Stockholm",
+    "top_scorer": "Just Fontaine",
+    "top_scorer_team": "France",
+    "top_scorer_goals": 13,
+    "golden_ball": null,
+    "note": "A 17-year-old Pelé announced himself; Fontaine’s 13 goals remain a single-tournament record."
+   },
+   {
+    "year": 1962,
+    "host": "Chile",
+    "champion": "Brazil",
+    "runner_up": "Czechoslovakia",
+    "third": "Chile",
+    "fourth": "Yugoslavia",
+    "final_score": "3-1",
+    "final_venue": "Estadio Nacional, Santiago",
+    "top_scorer": "Six players (4 goals each)",
+    "top_scorer_team": "Various",
+    "top_scorer_goals": 4,
+    "golden_ball": null,
+    "note": "Brazil defended the title with Garrincha starring; the top-scorer crown was shared by six players."
+   },
+   {
+    "year": 1966,
+    "host": "England",
+    "champion": "England",
+    "runner_up": "West Germany",
+    "third": "Portugal",
+    "fourth": "Soviet Union",
+    "final_score": "4-2 (a.e.t.)",
+    "final_venue": "Wembley Stadium, London",
+    "top_scorer": "Eusébio",
+    "top_scorer_team": "Portugal",
+    "top_scorer_goals": 9,
+    "golden_ball": null,
+    "note": "England’s only World Cup, with Geoff Hurst’s hat-trick in the final."
+   },
+   {
+    "year": 1970,
+    "host": "Mexico",
+    "champion": "Brazil",
+    "runner_up": "Italy",
+    "third": "West Germany",
+    "fourth": "Uruguay",
+    "final_score": "4-1",
+    "final_venue": "Estadio Azteca, Mexico City",
+    "top_scorer": "Gerd Müller",
+    "top_scorer_team": "West Germany",
+    "top_scorer_goals": 10,
+    "golden_ball": null,
+    "note": "The first World Cup broadcast in colour; Brazil’s third title brought the Jules Rimet trophy permanently."
+   },
+   {
+    "year": 1974,
+    "host": "West Germany",
+    "champion": "West Germany",
+    "runner_up": "Netherlands",
+    "third": "Poland",
+    "fourth": "Brazil",
+    "final_score": "2-1",
+    "final_venue": "Olympiastadion, Munich",
+    "top_scorer": "Grzegorz Lato",
+    "top_scorer_team": "Poland",
+    "top_scorer_goals": 7,
+    "golden_ball": null,
+    "note": "The first tournament to use the new FIFA World Cup trophy. Total Football’s Netherlands lost the final."
+   },
+   {
+    "year": 1978,
+    "host": "Argentina",
+    "champion": "Argentina",
+    "runner_up": "Netherlands",
+    "third": "Brazil",
+    "fourth": "Italy",
+    "final_score": "3-1 (a.e.t.)",
+    "final_venue": "Estadio Monumental, Buenos Aires",
+    "top_scorer": "Mario Kempes",
+    "top_scorer_team": "Argentina",
+    "top_scorer_goals": 6,
+    "golden_ball": null,
+    "note": "Argentina won their first title at home; Kempes scored twice in the final."
+   },
+   {
+    "year": 1982,
+    "host": "Spain",
+    "champion": "Italy",
+    "runner_up": "West Germany",
+    "third": "Poland",
+    "fourth": "France",
+    "final_score": "3-1",
+    "final_venue": "Estadio Santiago Bernabéu, Madrid",
+    "top_scorer": "Paolo Rossi",
+    "top_scorer_team": "Italy",
+    "top_scorer_goals": 6,
+    "golden_ball": "Paolo Rossi",
+    "note": "The first 24-team World Cup. Rossi’s six goals and Italy’s 3-2 win over Brazil are legend."
+   },
+   {
+    "year": 1986,
+    "host": "Mexico",
+    "champion": "Argentina",
+    "runner_up": "West Germany",
+    "third": "France",
+    "fourth": "Belgium",
+    "final_score": "3-2",
+    "final_venue": "Estadio Azteca, Mexico City",
+    "top_scorer": "Gary Lineker",
+    "top_scorer_team": "England",
+    "top_scorer_goals": 6,
+    "golden_ball": "Diego Maradona",
+    "note": "Maradona’s tournament: the Hand of God and the Goal of the Century against England."
+   },
+   {
+    "year": 1990,
+    "host": "Italy",
+    "champion": "West Germany",
+    "runner_up": "Argentina",
+    "third": "Italy",
+    "fourth": "England",
+    "final_score": "1-0",
+    "final_venue": "Stadio Olimpico, Rome",
+    "top_scorer": "Salvatore Schillaci",
+    "top_scorer_team": "Italy",
+    "top_scorer_goals": 6,
+    "golden_ball": "Salvatore Schillaci",
+    "note": "A tight, defensive tournament settled by Andreas Brehme’s penalty."
+   },
+   {
+    "year": 1994,
+    "host": "United States",
+    "champion": "Brazil",
+    "runner_up": "Italy",
+    "third": "Sweden",
+    "fourth": "Bulgaria",
+    "final_score": "0-0 (Brazil won 3-2 on penalties)",
+    "final_venue": "Rose Bowl, Pasadena",
+    "top_scorer": "Hristo Stoichkov & Oleg Salenko",
+    "top_scorer_team": "Bulgaria & Russia",
+    "top_scorer_goals": 6,
+    "golden_ball": "Romário",
+    "note": "The first final decided on penalties; Brazil’s fourth title, their first in 24 years."
+   },
+   {
+    "year": 1998,
+    "host": "France",
+    "champion": "France",
+    "runner_up": "Brazil",
+    "third": "Croatia",
+    "fourth": "Netherlands",
+    "final_score": "3-0",
+    "final_venue": "Stade de France, Saint-Denis",
+    "top_scorer": "Davor Šuker",
+    "top_scorer_team": "Croatia",
+    "top_scorer_goals": 6,
+    "golden_ball": "Ronaldo",
+    "note": "The first 32-team World Cup. Zidane scored twice in the final for France."
+   },
+   {
+    "year": 2002,
+    "host": "South Korea & Japan",
+    "champion": "Brazil",
+    "runner_up": "Germany",
+    "third": "Turkey",
+    "fourth": "South Korea",
+    "final_score": "2-0",
+    "final_venue": "International Stadium, Yokohama",
+    "top_scorer": "Ronaldo",
+    "top_scorer_team": "Brazil",
+    "top_scorer_goals": 8,
+    "golden_ball": "Oliver Kahn",
+    "note": "The first World Cup in Asia. Ronaldo scored both goals in the final to reach a record 15 career World Cup goals at the time."
+   },
+   {
+    "year": 2006,
+    "host": "Germany",
+    "champion": "Italy",
+    "runner_up": "France",
+    "third": "Germany",
+    "fourth": "Portugal",
+    "final_score": "1-1 (Italy won 5-3 on penalties)",
+    "final_venue": "Olympiastadion, Berlin",
+    "top_scorer": "Miroslav Klose",
+    "top_scorer_team": "Germany",
+    "top_scorer_goals": 5,
+    "golden_ball": "Fabio Cannavaro",
+    "note": "Zidane’s headbutt and Italy’s fourth title."
+   },
+   {
+    "year": 2010,
+    "host": "South Africa",
+    "champion": "Spain",
+    "runner_up": "Netherlands",
+    "third": "Germany",
+    "fourth": "Uruguay",
+    "final_score": "1-0 (a.e.t.)",
+    "final_venue": "Soccer City, Johannesburg",
+    "top_scorer": "Thomas Müller",
+    "top_scorer_team": "Germany",
+    "top_scorer_goals": 5,
+    "golden_ball": "Diego Forlán",
+    "note": "The first World Cup in Africa. Andrés Iniesta’s 116th-minute goal gave Spain their first title."
+   },
+   {
+    "year": 2014,
+    "host": "Brazil",
+    "champion": "Germany",
+    "runner_up": "Argentina",
+    "third": "Netherlands",
+    "fourth": "Brazil",
+    "final_score": "1-0 (a.e.t.)",
+    "final_venue": "Estádio do Maracanã, Rio de Janeiro",
+    "top_scorer": "James Rodríguez",
+    "top_scorer_team": "Colombia",
+    "top_scorer_goals": 6,
+    "golden_ball": "Lionel Messi",
+    "note": "Germany’s 7-1 semi-final win over Brazil, then Mario Götze’s winner in the final."
+   },
+   {
+    "year": 2018,
+    "host": "Russia",
+    "champion": "France",
+    "runner_up": "Croatia",
+    "third": "Belgium",
+    "fourth": "England",
+    "final_score": "4-2",
+    "final_venue": "Luzhniki Stadium, Moscow",
+    "top_scorer": "Harry Kane",
+    "top_scorer_team": "England",
+    "top_scorer_goals": 6,
+    "golden_ball": "Luka Modrić",
+    "note": "The first World Cup with VAR. Croatia reached their first final."
+   },
+   {
+    "year": 2022,
+    "host": "Qatar",
+    "champion": "Argentina",
+    "runner_up": "France",
+    "third": "Croatia",
+    "fourth": "Morocco",
+    "final_score": "3-3 (Argentina won 4-2 on penalties)",
+    "final_venue": "Lusail Stadium, Lusail",
+    "top_scorer": "Kylian Mbappé",
+    "top_scorer_team": "France",
+    "top_scorer_goals": 8,
+    "golden_ball": "Lionel Messi",
+    "note": "The first World Cup in the Middle East and the last 32-team edition. Mbappé’s hat-trick could not stop Argentina; Messi completed his career with the trophy."
+   },
+   {
+    "year": 2026,
+    "host": "Canada, Mexico & United States",
+    "champion": "Spain",
+    "runner_up": "Argentina",
+    "third": "England",
+    "fourth": "France",
+    "final_score": "1-0 (a.e.t.)",
+    "final_venue": "New York New Jersey Stadium, New Jersey",
+    "top_scorer": "Kylian Mbappé",
+    "top_scorer_team": "France",
+    "top_scorer_goals": 10,
+    "golden_ball": null,
+    "note": "The first 48-team World Cup. Ferran Torres scored the only goal as Spain won their second title. England beat France 6-4 for third place; Mbappé’s 10 goals were the most in one edition since Gerd Müller in 1970."
+   }
+  ],
+  "tally": [
+   [
+    "Brazil",
+    5
+   ],
+   [
+    "Italy",
+    4
+   ],
+   [
+    "Argentina",
+    3
+   ],
+   [
+    "West Germany",
+    3
+   ],
+   [
+    "France",
+    2
+   ],
+   [
+    "Spain",
+    2
+   ],
+   [
+    "Uruguay",
+    2
+   ],
+   [
+    "England",
+    1
+   ],
+   [
+    "Germany",
+    1
+   ]
+  ],
+  "upcoming": [
+   {
+    "year": 2030,
+    "host": "Morocco, Portugal & Spain (centenary matches in Argentina, Paraguay & Uruguay)",
+    "status": "Hosts confirmed"
+   },
+   {
+    "year": 2034,
+    "host": "Saudi Arabia",
+    "status": "Hosts confirmed"
+   }
+  ]
+ },
+ "women_world_cup": {
+  "name": "FIFA Women’s World Cup",
+  "editions": [
+   {
+    "year": 1991,
+    "host": "China",
+    "champion": "United States",
+    "runner_up": "Norway",
+    "final_score": "2-1 (a.e.t.)",
+    "final_venue": "Tianhe Stadium, Guangzhou",
+    "top_scorer": "Michelle Akers",
+    "top_scorer_team": "United States",
+    "top_scorer_goals": 10,
+    "note": "The first official FIFA Women’s World Cup, with 12 teams."
+   },
+   {
+    "year": 1995,
+    "host": "Sweden",
+    "champion": "Norway",
+    "runner_up": "Germany",
+    "final_score": "2-0",
+    "final_venue": "Råsundastadion, Stockholm",
+    "top_scorer": "Ann-Kristin Aarønes",
+    "top_scorer_team": "Norway",
+    "top_scorer_goals": 6,
+    "note": "Norway, unbeaten throughout, won their first title."
+   },
+   {
+    "year": 1999,
+    "host": "United States",
+    "champion": "United States",
+    "runner_up": "China",
+    "final_score": "0-0 (USA won 5-4 on penalties)",
+    "final_venue": "Rose Bowl, Pasadena",
+    "top_scorer": "Sissi & Sun Wen",
+    "top_scorer_team": "Brazil & China",
+    "top_scorer_goals": 7,
+    "note": "Brandi Chastain’s winning penalty at the Rose Bowl in front of more than 90,000 fans."
+   },
+   {
+    "year": 2003,
+    "host": "United States",
+    "champion": "Germany",
+    "runner_up": "Sweden",
+    "final_score": "2-1 (a.e.t.)",
+    "final_venue": "Home Depot Center, Carson",
+    "top_scorer": "Birgit Prinz",
+    "top_scorer_team": "Germany",
+    "top_scorer_goals": 7,
+    "note": "Nia Künzer’s golden goal won Germany their first title."
+   },
+   {
+    "year": 2007,
+    "host": "China",
+    "champion": "Germany",
+    "runner_up": "Brazil",
+    "final_score": "2-0",
+    "final_venue": "Hongkou Stadium, Shanghai",
+    "top_scorer": "Marta",
+    "top_scorer_team": "Brazil",
+    "top_scorer_goals": 7,
+    "note": "Germany did not concede a goal all tournament and became the first repeat champions."
+   },
+   {
+    "year": 2011,
+    "host": "Germany",
+    "champion": "Japan",
+    "runner_up": "United States",
+    "final_score": "2-2 (Japan won 3-1 on penalties)",
+    "final_venue": "Waldstadion, Frankfurt",
+    "top_scorer": "Homare Sawa",
+    "top_scorer_team": "Japan",
+    "top_scorer_goals": 5,
+    "note": "Japan came back twice and won on penalties, months after the 2011 earthquake and tsunami."
+   },
+   {
+    "year": 2015,
+    "host": "Canada",
+    "champion": "United States",
+    "runner_up": "Japan",
+    "final_score": "5-2",
+    "final_venue": "BC Place, Vancouver",
+    "top_scorer": "Carli Lloyd",
+    "top_scorer_team": "United States",
+    "top_scorer_goals": 6,
+    "note": "Carli Lloyd scored a hat-trick inside the first 16 minutes of the final."
+   },
+   {
+    "year": 2019,
+    "host": "France",
+    "champion": "United States",
+    "runner_up": "Netherlands",
+    "final_score": "2-0",
+    "final_venue": "Parc Olympique Lyonnais, Décines",
+    "top_scorer": "Ellen White, Alex Morgan & Megan Rapinoe",
+    "top_scorer_team": "England & United States",
+    "top_scorer_goals": 6,
+    "note": "The USA defended their title and won a fourth World Cup."
+   },
+   {
+    "year": 2023,
+    "host": "Australia & New Zealand",
+    "champion": "Spain",
+    "runner_up": "England",
+    "final_score": "1-0",
+    "final_venue": "Stadium Australia, Sydney",
+    "top_scorer": "Hinata Miyazawa",
+    "top_scorer_team": "Japan",
+    "top_scorer_goals": 5,
+    "note": "The first 32-team Women’s World Cup. Olga Carmona’s goal won Spain their first title."
+   }
+  ],
+  "next": {
+   "year": 2027,
+   "host": "Brazil",
+   "dates": "24 June – 25 July 2027",
+   "teams": 32,
+   "status": "Scheduled"
+  },
+  "tally": [
+   [
+    "United States",
+    4
+   ],
+   [
+    "Germany",
+    2
+   ],
+   [
+    "Japan",
+    1
+   ],
+   [
+    "Norway",
+    1
+   ],
+   [
+    "Spain",
+    1
+   ]
+  ]
+ },
+ "euro": {
+  "name": "UEFA European Championship",
+  "editions": [
+   {
+    "year": 1960,
+    "host": "France",
+    "winner": "Soviet Union",
+    "runner_up": "Yugoslavia",
+    "score": "2-1 (a.e.t.)"
+   },
+   {
+    "year": 1964,
+    "host": "Spain",
+    "winner": "Spain",
+    "runner_up": "Soviet Union",
+    "score": "2-1"
+   },
+   {
+    "year": 1968,
+    "host": "Italy",
+    "winner": "Italy",
+    "runner_up": "Yugoslavia",
+    "score": "1-1, replay 2-0"
+   },
+   {
+    "year": 1972,
+    "host": "Belgium",
+    "winner": "West Germany",
+    "runner_up": "Soviet Union",
+    "score": "3-0"
+   },
+   {
+    "year": 1976,
+    "host": "Yugoslavia",
+    "winner": "Czechoslovakia",
+    "runner_up": "West Germany",
+    "score": "2-2 (Czechoslovakia won 5-3 on penalties)"
+   },
+   {
+    "year": 1980,
+    "host": "Italy",
+    "winner": "West Germany",
+    "runner_up": "Belgium",
+    "score": "2-1"
+   },
+   {
+    "year": 1984,
+    "host": "France",
+    "winner": "France",
+    "runner_up": "Spain",
+    "score": "2-0"
+   },
+   {
+    "year": 1988,
+    "host": "West Germany",
+    "winner": "Netherlands",
+    "runner_up": "Soviet Union",
+    "score": "2-0"
+   },
+   {
+    "year": 1992,
+    "host": "Sweden",
+    "winner": "Denmark",
+    "runner_up": "Germany",
+    "score": "2-0"
+   },
+   {
+    "year": 1996,
+    "host": "England",
+    "winner": "Germany",
+    "runner_up": "Czech Republic",
+    "score": "2-1 (a.e.t., golden goal)"
+   },
+   {
+    "year": 2000,
+    "host": "Belgium & Netherlands",
+    "winner": "France",
+    "runner_up": "Italy",
+    "score": "2-1 (a.e.t., golden goal)"
+   },
+   {
+    "year": 2004,
+    "host": "Portugal",
+    "winner": "Portugal",
+    "runner_up": "Greece",
+    "score": "1-0"
+   },
+   {
+    "year": 2008,
+    "host": "Austria & Switzerland",
+    "winner": "Spain",
+    "runner_up": "Germany",
+    "score": "1-0"
+   },
+   {
+    "year": 2012,
+    "host": "Poland & Ukraine",
+    "winner": "Spain",
+    "runner_up": "Italy",
+    "score": "4-0"
+   },
+   {
+    "year": 2016,
+    "host": "France",
+    "winner": "Portugal",
+    "runner_up": "France",
+    "score": "1-0 (a.e.t.)"
+   },
+   {
+    "year": 2020,
+    "host": "Pan-European (played 2021)",
+    "winner": "Italy",
+    "runner_up": "England",
+    "score": "1-1 (Italy won 3-2 on penalties)"
+   },
+   {
+    "year": 2024,
+    "host": "Germany",
+    "winner": "Spain",
+    "runner_up": "England",
+    "score": "2-1"
+   }
+  ],
+  "tally": [
+   [
+    "Spain",
+    4
+   ],
+   [
+    "France",
+    2
+   ],
+   [
+    "Italy",
+    2
+   ],
+   [
+    "Portugal",
+    2
+   ],
+   [
+    "West Germany",
+    2
+   ],
+   [
+    "Czechoslovakia",
+    1
+   ],
+   [
+    "Denmark",
+    1
+   ],
+   [
+    "Germany",
+    1
+   ],
+   [
+    "Netherlands",
+    1
+   ],
+   [
+    "Soviet Union",
+    1
+   ]
+  ]
+ },
+ "copa_america": {
+  "name": "Copa América",
+  "editions": [
+   {
+    "year": 1916,
+    "label": "1916",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1917,
+    "label": "1917",
+    "winner": "Uruguay",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1919,
+    "label": "1919",
+    "winner": "Brazil",
+    "runner_up": "Uruguay"
+   },
+   {
+    "year": 1920,
+    "label": "1920",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1921,
+    "label": "1921",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1922,
+    "label": "1922",
+    "winner": "Brazil",
+    "runner_up": "Paraguay"
+   },
+   {
+    "year": 1923,
+    "label": "1923",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1924,
+    "label": "1924",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1925,
+    "label": "1925",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1926,
+    "label": "1926",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1927,
+    "label": "1927",
+    "winner": "Argentina",
+    "runner_up": "Uruguay"
+   },
+   {
+    "year": 1929,
+    "label": "1929",
+    "winner": "Argentina",
+    "runner_up": "Paraguay"
+   },
+   {
+    "year": 1935,
+    "label": "1935",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1937,
+    "label": "1937",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1939,
+    "label": "1939",
+    "winner": "Peru",
+    "runner_up": "Uruguay"
+   },
+   {
+    "year": 1941,
+    "label": "1941",
+    "winner": "Argentina",
+    "runner_up": "Uruguay"
+   },
+   {
+    "year": 1942,
+    "label": "1942",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1945,
+    "label": "1945",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1946,
+    "label": "1946",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1947,
+    "label": "1947",
+    "winner": "Argentina",
+    "runner_up": "Paraguay"
+   },
+   {
+    "year": 1949,
+    "label": "1949",
+    "winner": "Brazil",
+    "runner_up": "Paraguay"
+   },
+   {
+    "year": 1953,
+    "label": "1953",
+    "winner": "Paraguay",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1955,
+    "label": "1955",
+    "winner": "Argentina",
+    "runner_up": "Chile"
+   },
+   {
+    "year": 1956,
+    "label": "1956",
+    "winner": "Uruguay",
+    "runner_up": "Chile"
+   },
+   {
+    "year": 1957,
+    "label": "1957",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1959,
+    "label": "1959 (Argentina)",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1959,
+    "label": "1959 (Ecuador)",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1963,
+    "label": "1963",
+    "winner": "Bolivia",
+    "runner_up": "Paraguay"
+   },
+   {
+    "year": 1967,
+    "label": "1967",
+    "winner": "Uruguay",
+    "runner_up": "Argentina"
+   },
+   {
+    "year": 1975,
+    "label": "1975",
+    "winner": "Peru",
+    "runner_up": "Colombia"
+   },
+   {
+    "year": 1979,
+    "label": "1979",
+    "winner": "Paraguay",
+    "runner_up": "Chile"
+   },
+   {
+    "year": 1983,
+    "label": "1983",
+    "winner": "Uruguay",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1987,
+    "label": "1987",
+    "winner": "Uruguay",
+    "runner_up": "Chile"
+   },
+   {
+    "year": 1989,
+    "label": "1989",
+    "winner": "Brazil",
+    "runner_up": "Uruguay"
+   },
+   {
+    "year": 1991,
+    "label": "1991",
+    "winner": "Argentina",
+    "runner_up": "Brazil"
+   },
+   {
+    "year": 1993,
+    "label": "1993",
+    "winner": "Argentina",
+    "runner_up": "Mexico",
+    "score": "2-1"
+   },
+   {
+    "year": 1995,
+    "label": "1995",
+    "winner": "Uruguay",
+    "runner_up": "Brazil",
+    "score": "1-1 (Uruguay 5-3 pens)"
+   },
+   {
+    "year": 1997,
+    "label": "1997",
+    "winner": "Brazil",
+    "runner_up": "Bolivia",
+    "score": "3-1"
+   },
+   {
+    "year": 1999,
+    "label": "1999",
+    "winner": "Brazil",
+    "runner_up": "Uruguay",
+    "score": "3-0"
+   },
+   {
+    "year": 2001,
+    "label": "2001",
+    "winner": "Colombia",
+    "runner_up": "Mexico",
+    "score": "1-0"
+   },
+   {
+    "year": 2004,
+    "label": "2004",
+    "winner": "Brazil",
+    "runner_up": "Argentina",
+    "score": "2-2 (Brazil 4-2 pens)"
+   },
+   {
+    "year": 2007,
+    "label": "2007",
+    "winner": "Brazil",
+    "runner_up": "Argentina",
+    "score": "3-0"
+   },
+   {
+    "year": 2011,
+    "label": "2011",
+    "winner": "Uruguay",
+    "runner_up": "Paraguay",
+    "score": "3-0"
+   },
+   {
+    "year": 2015,
+    "label": "2015",
+    "winner": "Chile",
+    "runner_up": "Argentina",
+    "score": "0-0 (Chile 4-1 pens)"
+   },
+   {
+    "year": 2016,
+    "label": "2016 Copa América Centenario",
+    "winner": "Chile",
+    "runner_up": "Argentina",
+    "score": "0-0 (Chile 4-2 pens)"
+   },
+   {
+    "year": 2019,
+    "label": "2019",
+    "winner": "Brazil",
+    "runner_up": "Peru",
+    "score": "3-1"
+   },
+   {
+    "year": 2021,
+    "label": "2021",
+    "winner": "Argentina",
+    "runner_up": "Brazil",
+    "score": "1-0"
+   },
+   {
+    "year": 2024,
+    "label": "2024",
+    "winner": "Argentina",
+    "runner_up": "Colombia",
+    "score": "1-0 (a.e.t.)"
+   }
+  ],
+  "tally": [
+   [
+    "Argentina",
+    16
+   ],
+   [
+    "Uruguay",
+    15
+   ],
+   [
+    "Brazil",
+    9
+   ],
+   [
+    "Chile",
+    2
+   ],
+   [
+    "Paraguay",
+    2
+   ],
+   [
+    "Peru",
+    2
+   ],
+   [
+    "Bolivia",
+    1
+   ],
+   [
+    "Colombia",
+    1
+   ]
+  ]
+ },
+ "afcon": {
+  "name": "Africa Cup of Nations",
+  "editions": [
+   {
+    "year": 1957,
+    "winner": "Egypt",
+    "runner_up": "Ethiopia",
+    "score": "4-0"
+   },
+   {
+    "year": 1959,
+    "winner": "Egypt",
+    "runner_up": "Sudan",
+    "score": "2-1"
+   },
+   {
+    "year": 1962,
+    "winner": "Ethiopia",
+    "runner_up": "Egypt",
+    "score": "4-2 (a.e.t.)"
+   },
+   {
+    "year": 1963,
+    "winner": "Ghana",
+    "runner_up": "Sudan",
+    "score": "3-0"
+   },
+   {
+    "year": 1965,
+    "winner": "Ghana",
+    "runner_up": "Tunisia",
+    "score": "3-2 (a.e.t.)"
+   },
+   {
+    "year": 1968,
+    "winner": "DR Congo",
+    "runner_up": "Ghana",
+    "score": "1-0"
+   },
+   {
+    "year": 1970,
+    "winner": "Sudan",
+    "runner_up": "Ghana",
+    "score": "1-0"
+   },
+   {
+    "year": 1972,
+    "winner": "Congo",
+    "runner_up": "Mali",
+    "score": "3-2"
+   },
+   {
+    "year": 1974,
+    "winner": "DR Congo (as Zaire)",
+    "runner_up": "Zambia",
+    "score": "2-0, replay 2-0"
+   },
+   {
+    "year": 1976,
+    "winner": "Morocco",
+    "runner_up": "Guinea",
+    "score": "Final group"
+   },
+   {
+    "year": 1978,
+    "winner": "Ghana",
+    "runner_up": "Uganda",
+    "score": "2-0"
+   },
+   {
+    "year": 1980,
+    "winner": "Nigeria",
+    "runner_up": "Algeria",
+    "score": "3-0"
+   },
+   {
+    "year": 1982,
+    "winner": "Ghana",
+    "runner_up": "Libya",
+    "score": "1-1 (Ghana 7-6 pens)"
+   },
+   {
+    "year": 1984,
+    "winner": "Cameroon",
+    "runner_up": "Nigeria",
+    "score": "3-1"
+   },
+   {
+    "year": 1986,
+    "winner": "Egypt",
+    "runner_up": "Cameroon",
+    "score": "0-0 (Egypt 5-4 pens)"
+   },
+   {
+    "year": 1988,
+    "winner": "Cameroon",
+    "runner_up": "Nigeria",
+    "score": "1-0"
+   },
+   {
+    "year": 1990,
+    "winner": "Algeria",
+    "runner_up": "Nigeria",
+    "score": "1-0"
+   },
+   {
+    "year": 1992,
+    "winner": "Ivory Coast",
+    "runner_up": "Ghana",
+    "score": "0-0 (Ivory Coast 11-10 pens)"
+   },
+   {
+    "year": 1994,
+    "winner": "Nigeria",
+    "runner_up": "Zambia",
+    "score": "2-1"
+   },
+   {
+    "year": 1996,
+    "winner": "South Africa",
+    "runner_up": "Tunisia",
+    "score": "2-0"
+   },
+   {
+    "year": 1998,
+    "winner": "Egypt",
+    "runner_up": "South Africa",
+    "score": "2-0"
+   },
+   {
+    "year": 2000,
+    "winner": "Cameroon",
+    "runner_up": "Nigeria",
+    "score": "2-2 (Cameroon 4-3 pens)"
+   },
+   {
+    "year": 2002,
+    "winner": "Cameroon",
+    "runner_up": "Senegal",
+    "score": "0-0 (Cameroon 4-3 pens)"
+   },
+   {
+    "year": 2004,
+    "winner": "Tunisia",
+    "runner_up": "Morocco",
+    "score": "2-1"
+   },
+   {
+    "year": 2006,
+    "winner": "Egypt",
+    "runner_up": "Ivory Coast",
+    "score": "0-0 (Egypt 4-2 pens)"
+   },
+   {
+    "year": 2008,
+    "winner": "Egypt",
+    "runner_up": "Cameroon",
+    "score": "1-0"
+   },
+   {
+    "year": 2010,
+    "winner": "Egypt",
+    "runner_up": "Ghana",
+    "score": "1-0"
+   },
+   {
+    "year": 2012,
+    "winner": "Zambia",
+    "runner_up": "Ivory Coast",
+    "score": "0-0 (Zambia 8-7 pens)"
+   },
+   {
+    "year": 2013,
+    "winner": "Nigeria",
+    "runner_up": "Burkina Faso",
+    "score": "1-0"
+   },
+   {
+    "year": 2015,
+    "winner": "Ivory Coast",
+    "runner_up": "Ghana",
+    "score": "0-0 (Ivory Coast 9-8 pens)"
+   },
+   {
+    "year": 2017,
+    "winner": "Cameroon",
+    "runner_up": "Egypt",
+    "score": "2-1"
+   },
+   {
+    "year": 2019,
+    "winner": "Algeria",
+    "runner_up": "Senegal",
+    "score": "1-0"
+   },
+   {
+    "year": 2021,
+    "winner": "Senegal",
+    "runner_up": "Egypt",
+    "score": "0-0 (Senegal 4-2 pens)"
+   },
+   {
+    "year": 2023,
+    "winner": "Ivory Coast",
+    "runner_up": "Nigeria",
+    "score": "2-1 (a.e.t.)"
+   },
+   {
+    "year": 2025,
+    "winner": "Senegal",
+    "runner_up": "Morocco",
+    "score": "1-0 (a.e.t.)"
+   }
+  ],
+  "tally": [
+   [
+    "Egypt",
+    7
+   ],
+   [
+    "Cameroon",
+    5
+   ],
+   [
+    "Ghana",
+    4
+   ],
+   [
+    "Ivory Coast",
+    3
+   ],
+   [
+    "Nigeria",
+    3
+   ],
+   [
+    "Algeria",
+    2
+   ],
+   [
+    "Senegal",
+    2
+   ],
+   [
+    "Congo",
+    1
+   ],
+   [
+    "DR Congo",
+    1
+   ],
+   [
+    "DR Congo (as Zaire)",
+    1
+   ],
+   [
+    "Ethiopia",
+    1
+   ],
+   [
+    "Morocco",
+    1
+   ],
+   [
+    "South Africa",
+    1
+   ],
+   [
+    "Sudan",
+    1
+   ],
+   [
+    "Tunisia",
+    1
+   ],
+   [
+    "Zambia",
+    1
+   ]
+  ],
+  "note": "The 2025 final was played in January 2026 in Rabat. Senegal beat Morocco 1-0 after extra time; CAF later stripped Senegal of the title, and the Court of Arbitration for Sport reinstated Senegal as champions on 24 November 2026."
+ },
+ "asian_cup": {
+  "name": "AFC Asian Cup",
+  "editions": [
+   {
+    "year": 1956,
+    "winner": "South Korea",
+    "runner_up": "Israel",
+    "score": null
+   },
+   {
+    "year": 1960,
+    "winner": "South Korea",
+    "runner_up": "Israel",
+    "score": null
+   },
+   {
+    "year": 1964,
+    "winner": "Israel",
+    "runner_up": "India",
+    "score": null
+   },
+   {
+    "year": 1968,
+    "winner": "Iran",
+    "runner_up": "Burma",
+    "score": null
+   },
+   {
+    "year": 1972,
+    "winner": "Iran",
+    "runner_up": "South Korea",
+    "score": null
+   },
+   {
+    "year": 1976,
+    "winner": "Iran",
+    "runner_up": "Kuwait",
+    "score": null
+   },
+   {
+    "year": 1980,
+    "winner": "Kuwait",
+    "runner_up": "South Korea",
+    "score": null
+   },
+   {
+    "year": 1984,
+    "winner": "Saudi Arabia",
+    "runner_up": "China",
+    "score": null
+   },
+   {
+    "year": 1988,
+    "winner": "Saudi Arabia",
+    "runner_up": "South Korea",
+    "score": null
+   },
+   {
+    "year": 1992,
+    "winner": "Japan",
+    "runner_up": "Saudi Arabia",
+    "score": "1-0"
+   },
+   {
+    "year": 1996,
+    "winner": "Saudi Arabia",
+    "runner_up": "United Arab Emirates",
+    "score": "0-0 (Saudi Arabia 4-2 pens)"
+   },
+   {
+    "year": 2000,
+    "winner": "Japan",
+    "runner_up": "Saudi Arabia",
+    "score": "1-0"
+   },
+   {
+    "year": 2004,
+    "winner": "Japan",
+    "runner_up": "China",
+    "score": "3-1"
+   },
+   {
+    "year": 2007,
+    "winner": "Iraq",
+    "runner_up": "Saudi Arabia",
+    "score": "1-0"
+   },
+   {
+    "year": 2011,
+    "winner": "Japan",
+    "runner_up": "Australia",
+    "score": "1-0 (a.e.t.)"
+   },
+   {
+    "year": 2015,
+    "winner": "Australia",
+    "runner_up": "South Korea",
+    "score": "2-1 (a.e.t.)"
+   },
+   {
+    "year": 2019,
+    "winner": "Qatar",
+    "runner_up": "Japan",
+    "score": "3-1"
+   },
+   {
+    "year": 2023,
+    "winner": "Qatar",
+    "runner_up": "Jordan",
+    "score": "3-1"
+   }
+  ],
+  "tally": [
+   [
+    "Japan",
+    4
+   ],
+   [
+    "Iran",
+    3
+   ],
+   [
+    "Saudi Arabia",
+    3
+   ],
+   [
+    "Qatar",
+    2
+   ],
+   [
+    "South Korea",
+    2
+   ],
+   [
+    "Australia",
+    1
+   ],
+   [
+    "Iraq",
+    1
+   ],
+   [
+    "Israel",
+    1
+   ],
+   [
+    "Kuwait",
+    1
+   ]
+  ],
+  "next": {
+   "year": 2027,
+   "host": "Saudi Arabia",
+   "status": "Scheduled"
+  }
+ },
+ "gold_cup": {
+  "name": "CONCACAF Gold Cup",
+  "editions": [
+   {
+    "year": 1991,
+    "winner": "United States",
+    "runner_up": "Honduras",
+    "score": "2-1 (pens)"
+   },
+   {
+    "year": 1993,
+    "winner": "Mexico",
+    "runner_up": "United States",
+    "score": "4-0"
+   },
+   {
+    "year": 1996,
+    "winner": "Mexico",
+    "runner_up": "Brazil",
+    "score": "2-0"
+   },
+   {
+    "year": 1998,
+    "winner": "Mexico",
+    "runner_up": "United States",
+    "score": "1-0"
+   },
+   {
+    "year": 2000,
+    "winner": "Canada",
+    "runner_up": "Colombia",
+    "score": "2-0"
+   },
+   {
+    "year": 2002,
+    "winner": "United States",
+    "runner_up": "Costa Rica",
+    "score": "2-0"
+   },
+   {
+    "year": 2005,
+    "winner": "United States",
+    "runner_up": "Panama",
+    "score": "0-0 (USA 3-1 pens)"
+   },
+   {
+    "year": 2007,
+    "winner": "United States",
+    "runner_up": "Mexico",
+    "score": "2-1"
+   },
+   {
+    "year": 2009,
+    "winner": "Mexico",
+    "runner_up": "United States",
+    "score": "5-0"
+   },
+   {
+    "year": 2011,
+    "winner": "Mexico",
+    "runner_up": "United States",
+    "score": "4-2"
+   },
+   {
+    "year": 2013,
+    "winner": "United States",
+    "runner_up": "Panama",
+    "score": "1-0"
+   },
+   {
+    "year": 2015,
+    "winner": "Mexico",
+    "runner_up": "Jamaica",
+    "score": "3-1"
+   },
+   {
+    "year": 2017,
+    "winner": "United States",
+    "runner_up": "Jamaica",
+    "score": "2-1"
+   },
+   {
+    "year": 2019,
+    "winner": "Mexico",
+    "runner_up": "United States",
+    "score": "1-0"
+   },
+   {
+    "year": 2021,
+    "winner": "United States",
+    "runner_up": "Mexico",
+    "score": "1-0 (a.e.t.)"
+   },
+   {
+    "year": 2023,
+    "winner": "Mexico",
+    "runner_up": "Panama",
+    "score": "1-0"
+   }
+  ],
+  "tally": [
+   [
+    "Mexico",
+    8
+   ],
+   [
+    "United States",
+    7
+   ],
+   [
+    "Canada",
+    1
+   ]
+  ],
+  "note": "Edition list covers 1991–2023."
+ },
+ "confederations": {
+  "name": "FIFA Confederations Cup",
+  "editions": [
+   {
+    "year": 1997,
+    "winner": "Brazil",
+    "runner_up": "Australia",
+    "score": "6-0"
+   },
+   {
+    "year": 1999,
+    "winner": "Mexico",
+    "runner_up": "Brazil",
+    "score": "4-3"
+   },
+   {
+    "year": 2001,
+    "winner": "France",
+    "runner_up": "Japan",
+    "score": "1-0"
+   },
+   {
+    "year": 2003,
+    "winner": "France",
+    "runner_up": "Cameroon",
+    "score": "1-0 (a.e.t., golden goal)"
+   },
+   {
+    "year": 2005,
+    "winner": "Brazil",
+    "runner_up": "Argentina",
+    "score": "4-1"
+   },
+   {
+    "year": 2009,
+    "winner": "Brazil",
+    "runner_up": "United States",
+    "score": "3-2"
+   },
+   {
+    "year": 2013,
+    "winner": "Brazil",
+    "runner_up": "Spain",
+    "score": "3-0"
+   },
+   {
+    "year": 2017,
+    "winner": "Germany",
+    "runner_up": "Chile",
+    "score": "1-0"
+   }
+  ],
+  "tally": [
+   [
+    "Brazil",
+    4
+   ],
+   [
+    "France",
+    2
+   ],
+   [
+    "Germany",
+    1
+   ],
+   [
+    "Mexico",
+    1
+   ]
+  ],
+  "note": "Contested 1997–2017, then discontinued."
+ },
+ "ucl": {
+  "name": "UEFA Champions League",
+  "editions": [
+   {
+    "year": 1956,
+    "winner": "Real Madrid",
+    "runner_up": "Stade de Reims"
+   },
+   {
+    "year": 1957,
+    "winner": "Real Madrid",
+    "runner_up": "Fiorentina"
+   },
+   {
+    "year": 1958,
+    "winner": "Real Madrid",
+    "runner_up": "AC Milan"
+   },
+   {
+    "year": 1959,
+    "winner": "Real Madrid",
+    "runner_up": "Stade de Reims"
+   },
+   {
+    "year": 1960,
+    "winner": "Real Madrid",
+    "runner_up": "Eintracht Frankfurt"
+   },
+   {
+    "year": 1961,
+    "winner": "Benfica",
+    "runner_up": "Barcelona"
+   },
+   {
+    "year": 1962,
+    "winner": "Benfica",
+    "runner_up": "Real Madrid"
+   },
+   {
+    "year": 1963,
+    "winner": "AC Milan",
+    "runner_up": "Benfica"
+   },
+   {
+    "year": 1964,
+    "winner": "Inter Milan",
+    "runner_up": "Real Madrid"
+   },
+   {
+    "year": 1965,
+    "winner": "Inter Milan",
+    "runner_up": "Benfica"
+   },
+   {
+    "year": 1966,
+    "winner": "Real Madrid",
+    "runner_up": "Partizan"
+   },
+   {
+    "year": 1967,
+    "winner": "Celtic",
+    "runner_up": "Inter Milan"
+   },
+   {
+    "year": 1968,
+    "winner": "Manchester United",
+    "runner_up": "Benfica"
+   },
+   {
+    "year": 1969,
+    "winner": "AC Milan",
+    "runner_up": "Ajax"
+   },
+   {
+    "year": 1970,
+    "winner": "Feyenoord",
+    "runner_up": "Celtic"
+   },
+   {
+    "year": 1971,
+    "winner": "Ajax",
+    "runner_up": "Panathinaikos"
+   },
+   {
+    "year": 1972,
+    "winner": "Ajax",
+    "runner_up": "Inter Milan"
+   },
+   {
+    "year": 1973,
+    "winner": "Ajax",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 1974,
+    "winner": "Bayern Munich",
+    "runner_up": "Atlético Madrid"
+   },
+   {
+    "year": 1975,
+    "winner": "Bayern Munich",
+    "runner_up": "Leeds United"
+   },
+   {
+    "year": 1976,
+    "winner": "Bayern Munich",
+    "runner_up": "Saint-Étienne"
+   },
+   {
+    "year": 1977,
+    "winner": "Liverpool",
+    "runner_up": "Borussia Mönchengladbach"
+   },
+   {
+    "year": 1978,
+    "winner": "Liverpool",
+    "runner_up": "Club Brugge"
+   },
+   {
+    "year": 1979,
+    "winner": "Nottingham Forest",
+    "runner_up": "Malmö FF"
+   },
+   {
+    "year": 1980,
+    "winner": "Nottingham Forest",
+    "runner_up": "Hamburger SV"
+   },
+   {
+    "year": 1981,
+    "winner": "Liverpool",
+    "runner_up": "Real Madrid"
+   },
+   {
+    "year": 1982,
+    "winner": "Aston Villa",
+    "runner_up": "Bayern Munich"
+   },
+   {
+    "year": 1983,
+    "winner": "Hamburger SV",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 1984,
+    "winner": "Liverpool",
+    "runner_up": "Roma"
+   },
+   {
+    "year": 1985,
+    "winner": "Juventus",
+    "runner_up": "Liverpool"
+   },
+   {
+    "year": 1986,
+    "winner": "Steaua București",
+    "runner_up": "Barcelona"
+   },
+   {
+    "year": 1987,
+    "winner": "Porto",
+    "runner_up": "Bayern Munich"
+   },
+   {
+    "year": 1988,
+    "winner": "PSV Eindhoven",
+    "runner_up": "Benfica"
+   },
+   {
+    "year": 1989,
+    "winner": "AC Milan",
+    "runner_up": "Steaua București"
+   },
+   {
+    "year": 1990,
+    "winner": "AC Milan",
+    "runner_up": "Benfica"
+   },
+   {
+    "year": 1991,
+    "winner": "Red Star Belgrade",
+    "runner_up": "Marseille"
+   },
+   {
+    "year": 1992,
+    "winner": "Barcelona",
+    "runner_up": "Sampdoria"
+   },
+   {
+    "year": 1993,
+    "winner": "Marseille",
+    "runner_up": "AC Milan"
+   },
+   {
+    "year": 1994,
+    "winner": "AC Milan",
+    "runner_up": "Barcelona"
+   },
+   {
+    "year": 1995,
+    "winner": "Ajax",
+    "runner_up": "AC Milan"
+   },
+   {
+    "year": 1996,
+    "winner": "Juventus",
+    "runner_up": "Ajax"
+   },
+   {
+    "year": 1997,
+    "winner": "Borussia Dortmund",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 1998,
+    "winner": "Real Madrid",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 1999,
+    "winner": "Manchester United",
+    "runner_up": "Bayern Munich"
+   },
+   {
+    "year": 2000,
+    "winner": "Real Madrid",
+    "runner_up": "Valencia"
+   },
+   {
+    "year": 2001,
+    "winner": "Bayern Munich",
+    "runner_up": "Valencia"
+   },
+   {
+    "year": 2002,
+    "winner": "Real Madrid",
+    "runner_up": "Bayer Leverkusen"
+   },
+   {
+    "year": 2003,
+    "winner": "AC Milan",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 2004,
+    "winner": "Porto",
+    "runner_up": "Monaco"
+   },
+   {
+    "year": 2005,
+    "winner": "Liverpool",
+    "runner_up": "AC Milan"
+   },
+   {
+    "year": 2006,
+    "winner": "Barcelona",
+    "runner_up": "Arsenal"
+   },
+   {
+    "year": 2007,
+    "winner": "AC Milan",
+    "runner_up": "Liverpool"
+   },
+   {
+    "year": 2008,
+    "winner": "Manchester United",
+    "runner_up": "Chelsea"
+   },
+   {
+    "year": 2009,
+    "winner": "Barcelona",
+    "runner_up": "Manchester United"
+   },
+   {
+    "year": 2010,
+    "winner": "Inter Milan",
+    "runner_up": "Bayern Munich"
+   },
+   {
+    "year": 2011,
+    "winner": "Barcelona",
+    "runner_up": "Manchester United"
+   },
+   {
+    "year": 2012,
+    "winner": "Chelsea",
+    "runner_up": "Bayern Munich"
+   },
+   {
+    "year": 2013,
+    "winner": "Bayern Munich",
+    "runner_up": "Borussia Dortmund"
+   },
+   {
+    "year": 2014,
+    "winner": "Real Madrid",
+    "runner_up": "Atlético Madrid"
+   },
+   {
+    "year": 2015,
+    "winner": "Barcelona",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 2016,
+    "winner": "Real Madrid",
+    "runner_up": "Atlético Madrid"
+   },
+   {
+    "year": 2017,
+    "winner": "Real Madrid",
+    "runner_up": "Juventus"
+   },
+   {
+    "year": 2018,
+    "winner": "Real Madrid",
+    "runner_up": "Liverpool"
+   },
+   {
+    "year": 2019,
+    "winner": "Liverpool",
+    "runner_up": "Tottenham Hotspur"
+   },
+   {
+    "year": 2020,
+    "winner": "Bayern Munich",
+    "runner_up": "Paris Saint-Germain"
+   },
+   {
+    "year": 2021,
+    "winner": "Chelsea",
+    "runner_up": "Manchester City"
+   },
+   {
+    "year": 2022,
+    "winner": "Real Madrid",
+    "runner_up": "Liverpool"
+   },
+   {
+    "year": 2023,
+    "winner": "Manchester City",
+    "runner_up": "Inter Milan"
+   },
+   {
+    "year": 2024,
+    "winner": "Real Madrid",
+    "runner_up": "Borussia Dortmund"
+   },
+   {
+    "year": 2025,
+    "winner": "Paris Saint-Germain",
+    "runner_up": "Inter Milan"
+   }
+  ],
+  "tally": [
+   [
+    "Real Madrid",
+    15
+   ],
+   [
+    "AC Milan",
+    7
+   ],
+   [
+    "Bayern Munich",
+    6
+   ],
+   [
+    "Liverpool",
+    6
+   ],
+   [
+    "Barcelona",
+    5
+   ],
+   [
+    "Ajax",
+    4
+   ],
+   [
+    "Inter Milan",
+    3
+   ],
+   [
+    "Manchester United",
+    3
+   ],
+   [
+    "Benfica",
+    2
+   ],
+   [
+    "Chelsea",
+    2
+   ],
+   [
+    "Juventus",
+    2
+   ],
+   [
+    "Nottingham Forest",
+    2
+   ],
+   [
+    "Porto",
+    2
+   ],
+   [
+    "Aston Villa",
+    1
+   ],
+   [
+    "Borussia Dortmund",
+    1
+   ],
+   [
+    "Celtic",
+    1
+   ],
+   [
+    "Feyenoord",
+    1
+   ],
+   [
+    "Hamburger SV",
+    1
+   ],
+   [
+    "Manchester City",
+    1
+   ],
+   [
+    "Marseille",
+    1
+   ],
+   [
+    "PSV Eindhoven",
+    1
+   ],
+   [
+    "Paris Saint-Germain",
+    1
+   ],
+   [
+    "Red Star Belgrade",
+    1
+   ],
+   [
+    "Steaua București",
+    1
+   ]
+  ],
+  "note": "European Cup (1956–1992) and UEFA Champions League (1993 onwards). Edition list covers 1956–2025."
+ },
+ "afc_cl": {
+  "name": "AFC Champions League",
+  "editions": [
+   {
+    "year": 2012,
+    "winner": "Ulsan Hyundai",
+    "runner_up": "Al-Ahli",
+    "label": "2012"
+   },
+   {
+    "year": 2013,
+    "winner": "Guangzhou Evergrande",
+    "runner_up": "FC Seoul",
+    "label": "2013"
+   },
+   {
+    "year": 2014,
+    "winner": "Western Sydney Wanderers",
+    "runner_up": "Al-Hilal",
+    "label": "2014"
+   },
+   {
+    "year": 2015,
+    "winner": "Guangzhou Evergrande",
+    "runner_up": "Al-Ahli",
+    "label": "2015"
+   },
+   {
+    "year": 2016,
+    "winner": "Jeonbuk Hyundai Motors",
+    "runner_up": "Al-Ain",
+    "label": "2016"
+   },
+   {
+    "year": 2017,
+    "winner": "Urawa Red Diamonds",
+    "runner_up": "Al-Hilal",
+    "label": "2017"
+   },
+   {
+    "year": 2018,
+    "winner": "Kashima Antlers",
+    "runner_up": "Persepolis",
+    "label": "2018"
+   },
+   {
+    "year": 2019,
+    "winner": "Al-Hilal",
+    "runner_up": "Urawa Red Diamonds",
+    "label": "2019"
+   },
+   {
+    "year": 2020,
+    "winner": "Ulsan Hyundai",
+    "runner_up": "Persepolis",
+    "label": "2020"
+   },
+   {
+    "year": 2021,
+    "winner": "Al-Hilal",
+    "runner_up": "Pohang Steelers",
+    "label": "2021"
+   },
+   {
+    "year": 2022,
+    "winner": "Urawa Red Diamonds",
+    "runner_up": "Al-Hilal",
+    "label": "2022"
+   },
+   {
+    "year": 2023,
+    "winner": "Al-Ain",
+    "runner_up": "Yokohama F. Marinos",
+    "label": "2023"
+   },
+   {
+    "year": 2024,
+    "winner": "Al-Ahli (Saudi Arabia)",
+    "runner_up": "Kawasaki Frontale",
+    "label": "2023/2024"
+   },
+   {
+    "year": 2025,
+    "winner": "Al-Ahli (Saudi Arabia)",
+    "runner_up": "Repeat champions (AFC Champions League Elite)",
+    "label": "2024/2025"
+   }
+  ],
+  "tally": [
+   [
+    "Al-Ahli (Saudi Arabia)",
+    2
+   ],
+   [
+    "Al-Hilal",
+    2
+   ],
+   [
+    "Guangzhou Evergrande",
+    2
+   ],
+   [
+    "Ulsan Hyundai",
+    2
+   ],
+   [
+    "Urawa Red Diamonds",
+    2
+   ],
+   [
+    "Al-Ain",
+    1
+   ],
+   [
+    "Jeonbuk Hyundai Motors",
+    1
+   ],
+   [
+    "Kashima Antlers",
+    1
+   ],
+   [
+    "Western Sydney Wanderers",
+    1
+   ]
+  ],
+  "note": "From the 2024/25 season the competition is called the AFC Champions League Elite."
+ }
+}

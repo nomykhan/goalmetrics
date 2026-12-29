@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { quizzes } from '../../lib/site';
+---
+<Base title="Football quizzes: World Cup, history, clubs and players" description="Free football quizzes with instant answers and explanations: World Cup champions, finalists, Golden Boot winners, football history, guess the club and guess the player." path="/quiz">
+  <div class="page-hero">
+    <p class="eyebrow">Quizzes</p>
+    <h1>Football quizzes</h1>
+    <p class="lead">No login, no sign-up. Instant answers with explanations, and a share button for your score.</p>
+  </div>
+  <div class="grid g3">
+    {(quizzes as any[]).map((q) => (
+      <a class="card quiz-card" href={`/quiz/${q.slug}`}>
+        <p class="eyebrow">{q.questions.length} questions</p>
+        <h3>{q.title}</h3>
+        <p class="small muted" style="margin:0 0 12px">{q.dek}</p>
+        <span class="btn">Play</span>
+      </a>
+    ))}
+  </div>
+</Base>

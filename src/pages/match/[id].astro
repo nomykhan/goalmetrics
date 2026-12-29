@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import MatchRow from '../../components/MatchRow.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import StandingsTable from '../../components/StandingsTable.astro';
+import Freshness from '../../components/Freshness.astro';
+import { allMatches, matchWindowStart, matchWindowEnd, leagueById, fmtDate, fmtDateLong, h2h, positionInTable, lineups } from '../../lib/site';
+
+export function getStaticPaths() {
+  const ms = allMatches.filter((m) => m.date >= matchWindowStart && m.date <= matchWindowEnd);
+  return ms.map((m) => ({ params: { id: m.id } }));
+}
+const m = allMatches.find((x) => x.id === Astro.params.id)!;
+const l = leagueById[m.league];
+const done = !!m.score;
+const h = h2h(m.team1, m.team2, 6);
+const p1 = positionInTable(m.team1, m.league); const p2 = positionInTable(m.team2, m.league);
+const roundMatches = l.matches.filter((x: any) => x.round === m.round).sort((a: any, b: any) => (a.date + a.time).localeCompare(b.date + b.time));
+const curatedLineup = (lineups as any[]).find((x) => x.date === m.date);
+const ld = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${m.team1} vs ${m.team2}`, startDate: `${m.date}T${m.time || '12:00'}:00`, eventStatus: 'https://schema.org/EventScheduled', sport: 'Soccer', location: { '@type': 'Place', name: l.country }, organizer: { '@type': 'Organization', name: l.name } };
+---
+<Base title={`${m.team1} vs ${m.team2}${done ? ` ${m.score.ft[0]}-${m.score.ft[1]}` : ''} – ${l.name} ${m.round}`} description={`${m.team1} vs ${m.team2}, ${fmtDateLong(m.date)}, ${l.name} (${l.country}). ${done ? `Full-time: ${m.score.ft[0]}-${m.score.ft[1]}.` : `Kick-off ${m.time} (${l.tz}).`} Score, head-to-head and table context.`} path={`/match/${m.id}`} jsonld={[ld]}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/live">Live</a> / <a href={`/competitions/${l.id}`}>{l.name}</a> / {m.round}</div>
+    <p class="eyebrow">{l.name} · {m.round} · {fmtDateLong(m.date)}</p>
+  </div>
+  <div class="hero-main" style="min-height:0">
+    <div class="hero-match">
+      <a class="tm" href={`/competitions/${l.id}`}><TeamBadge team={m.team1} size="xl" /><span>{m.team1}</span></a>
+      <div class="big num">{done ? `${m.score.ft[0]}–${m.score.ft[1]}` : 'v'}<small>{done ? 'Full-time' : `${m.time} ${m.tz}`}</small>{done && m.score.ht ? <small class="num muted">HT {m.score.ht[0]}–{m.score.ht[1]}</small> : null}</div>
+      <a class="tm" href={`/competitions/${l.id}`}><TeamBadge team={m.team2} size="xl" /><span>{m.team2}</span></a>
+    </div>
+    <div class="hero-foot" style="justify-content:center">
+      {done ? <span>Final score published by {m.source === 'wikipedia' ? 'Wikipedia’s season results grid (CC BY-SA 4.0)' : 'OpenFootball'}. Half-time score shown where the source provides it.</span> : <span>Fixture published by OpenFootball. Kick-off {m.time} local time ({l.tz}).</span>}
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Match sections">
+    <a href="#summary">Summary</a><a href="#lineups">Line-ups</a><a href="#h2h">Head-to-head</a><a href="#table">Table context</a><a href="#round">Round</a>
+  </nav>
+  <div class="split">
+    <div class="stack">
+      <section class="panel" id="summary">
+        <h2>Match summary</h2>
+        <dl class="kv">
+          <div><dt>Competition</dt><dd><a href={`/competitions/${l.id}`}>{l.name}</a></dd></div>
+          <div><dt>Round</dt><dd>{m.round}</dd></div>
+          <div><dt>Date</dt><dd>{fmtDateLong(m.date)}</dd></div>
+          <div><dt>{done ? 'Result' : 'Kick-off'}</dt><dd>{done ? `${m.team1} ${m.score.ft[0]}–${m.score.ft[1]} ${m.team2}` : `${m.time} (${l.tz})`}</dd></div>
+        </dl>
+        {done && m.goals1.length + m.goals2.length > 0 ? (
+          <div class="timeline">
+            {[...m.goals1.map((g: any) => ({ ...g, side: m.team1 })), ...m.goals2.map((g: any) => ({ ...g, side: m.team2 }))].sort((a: any, b: any) => a.minute - b.minute).map((g: any) => (
+              <div class="tl-item"><span class="tl-min num">{g.minute}′</span><span class="tl-text"><b>{g.name}</b> <span class="tl-sub">({g.side}{g.penalty ? ', pen.' : ''}{g.owngoal ? ', own goal' : ''})</span></span></div>
+            ))}
+          </div>
+        ) : (
+          <div class="notice warn"><span><strong>Match timeline unavailable.</strong> Our free data source publishes scores only — not goalscorers, cards or substitutions. No events are shown rather than estimated ones.</span></div>
+        )}
+      </section>
+      <section class="panel" id="lineups">
+        <h2>Line-ups</h2>
+        {curatedLineup ? <p>Curated line-up available — see <a href="/world-cup/lineups">World Cup final line-ups</a>.</p> : (
+          <div class="notice warn"><span><strong>Line-ups are not available on our free data plan.</strong> Free and legally usable feeds for this match do not publish confirmed starting XI, substitutes, cards or possession. We will not invent them. Confirmed line-ups for featured World Cup finals are available in our <a href="/world-cup/lineups" style="text-decoration:underline">curated line-ups archive</a>.</span></div>
+        )}
+        <div class="grid g2">
+          <div><h3>{m.team1}</h3><ul class="xi">{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => <li class="muted"><span class="no">—</span> Unavailable</li>)}</ul></div>
+          <div><h3>{m.team2}</h3><ul class="xi">{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => <li class="muted"><span class="no">—</span> Unavailable</li>)}</ul></div>
+        </div>
+      </section>
+      <section class="panel" id="h2h">
+        <h2>Head-to-head</h2>
+        <p class="small muted">All league meetings in our archive (seasons 2010–11 to 2026–27): {h.matches} matches. {m.team1} {h.wins[m.team1] || 0} wins · {h.wins.d} draws · {h.wins[m.team2] || 0} {m.team2} wins.</p>
+        {h.recent.length ? <div class="mlist">{h.recent.map((x: any) => (
+          <div class="mrow mini">
+            <span class="team home"><span class="name">{x.t1}</span></span>
+            <span class="score num"><span class="ft2"><span>{x.ft[0]}</span><span class="muted">-</span><span>{x.ft[1]}</span></span><span class="ht">{fmtDate(x.d, true)}</span></span>
+            <span class="team"><span class="name">{x.t2}</span></span>
+          </div>
+        ))}</div> : <p class="muted">No previous meetings in our archive.</p>}
+      </section>
+    </div>
+    <aside class="stack">
+      <section class="panel" id="table">
+        <h2>{l.name} table</h2>
+        <p class="small muted">{m.team1}: {p1 ? `${p1}th` : 'not in table'} · {m.team2}: {p2 ? `${p2}th` : 'not in table'}</p>
+        <StandingsTable table={l.table} compact highlight={[m.team1, m.team2]} />
+      </section>
+      <section class="panel" id="round">
+        <h2>{m.round}</h2>
+        <div class="mlist">{roundMatches.slice(0, 10).map((x: any) => <MatchRow m={x} mini />)}</div>
+      </section>
+      <Freshness kind="scores" />
+    </aside>
+  </div>
+</Base>

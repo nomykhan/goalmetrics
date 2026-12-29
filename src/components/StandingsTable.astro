@@ -1,0 +1,33 @@
+---
+import TeamBadge from './TeamBadge.astro';
+import { clubForTeam } from '../lib/site';
+interface Props { table: any[]; highlight?: string[]; compact?: boolean; zones?: string }
+const { table, highlight = [], compact = false, zones } = Astro.props;
+---
+<div class="tbl-wrap">
+  <table class="tbl">
+    <thead>
+      <tr><th scope="col" style="width:34px">#</th><th scope="col" style="text-align:left">Team</th><th scope="col">P</th>{!compact && <><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GF</th><th scope="col">GA</th></>}<th scope="col">GD</th><th scope="col">Pts</th><th scope="col" class="hide-m">Form</th></tr>
+    </thead>
+    <tbody>
+      {table.map((r, i) => (
+        <tr style={highlight.includes(r.team) ? 'background:rgba(198,244,50,.05)' : ''}>
+          <td><span class={`pos${i === 0 ? ' top' : ''}`}>{i + 1}</span></td>
+          <td>
+            <span class="team-cell">
+              <TeamBadge team={r.team} />
+              {clubForTeam(r.team) ? <a href={`/clubs/${clubForTeam(r.team).slug}`}>{r.team}</a> : <span>{r.team}</span>}
+            </span>
+          </td>
+          <td class="num">{r.played}</td>
+          {!compact && <><td class="num">{r.won}</td><td class="num">{r.drawn}</td><td class="num">{r.lost}</td><td class="num">{r.gf}</td><td class="num">{r.ga}</td></>}
+          <td class="num">{r.gd > 0 ? '+' : ''}{r.gd}</td>
+          <td class="num pts">{r.points}</td>
+          <td class="hide-m"><span class="form">{r.form.split('').map((f: string) => <span class={f} title={f === 'W' ? 'Win' : f === 'D' ? 'Draw' : 'Loss'}>{f}</span>)}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{zones && <p class="legend-note">{zones}</p>}
+<style>@media (max-width: 640px) { .hide-m { display: none; } }</style>

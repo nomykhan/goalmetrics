@@ -1,0 +1,25 @@
+---
+import TeamBadge from './TeamBadge.astro';
+import { clubForTeam } from '../lib/site';
+interface Props { m: any; mini?: boolean; link?: boolean; sub?: string }
+const { m, mini = false, link = true, sub } = Astro.props;
+const done = !!m.score;
+const c1 = clubForTeam(m.team1); const c2 = clubForTeam(m.team2);
+const Tag: any = link ? 'a' : 'div';
+---
+<Tag class={`mrow${mini ? ' mini' : ''}`} href={link ? `/match/${m.id}` : undefined} style={link ? '' : 'cursor:default'}>
+  <span class="team home">
+    <span class="name">{m.team1}</span>
+    {c1 ? <a href={`/clubs/${c1.slug}`} aria-label={`${c1.name} profile`} style="display:flex"><TeamBadge team={m.team1} /></a> : <TeamBadge team={m.team1} />}
+  </span>
+  <span class="score">
+    {done ? <span class="ft2 num"><span>{m.score.ft[0]}</span><span class="muted">-</span><span>{m.score.ft[1]}</span></span> : <span class="ko">{m.time ? m.time + ' ' + m.tz : 'TBC'}</span>}
+    {done && m.score.ht ? <span class="ht num">HT {m.score.ht[0]}-{m.score.ht[1]}</span> : null}
+    {!done ? <span class="ht">kick-off ({m.tz || 'local'})</span> : null}
+  </span>
+  <span class="team">
+    {c2 ? <a href={`/clubs/${c2.slug}`} aria-label={`${c2.name} profile`} style="display:flex"><TeamBadge team={m.team2} /></a> : <TeamBadge team={m.team2} />}
+    <span class="name">{m.team2}</span>
+  </span>
+  {sub ? <span class="sr">{sub}</span> : null}
+</Tag>

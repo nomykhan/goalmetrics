@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import MatchRow from '../../components/MatchRow.astro';
+import StandingsTable from '../../components/StandingsTable.astro';
+import { matchesByDate, datesWithMatches, leagues, todayISO, fmtDate, addDays, leagueById, season } from '../../lib/site';
+
+const today = todayISO();
+// most relevant day at build time
+const anchor = datesWithMatches.includes(today) ? today : (datesWithMatches.filter((d) => d <= today).pop() || datesWithMatches[0]);
+const day = matchesByDate[anchor] || [];
+const byLeague: Record<string, any[]> = {};
+for (const m of day) (byLeague[m.league] ||= []).push(m);
+const recentDays = datesWithMatches.filter((d) => d <= today).slice(-8).reverse();
+const nextDays = datesWithMatches.filter((d) => d > today).slice(0, 8);
+const anyPlayed = day.some((m) => m.score);
+---
+<Base title="Live football scores, fixtures and results" description="Football scores, fixtures and results for Europe's top leagues, updated daily from free public-domain data. Browse by date and competition." path="/live">
+  <div class="page-hero">
+    <p class="eyebrow">Live football centre</p>
+    <h1>Scores, fixtures and results</h1>
+    <p class="lead">Eight European leagues in one place: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie and Primeira Liga.</p>
+  </div>
+  <Freshness kind="scores" />
+  <div class="chips">
+    <span class="chip on">All competitions</span>
+    {leagues.map((l) => <a class="chip" href={`/competitions/${l.id}`}>{l.name}</a>)}
+  </div>
+  <nav class="chips" aria-label="Choose date">
+    {nextDays.slice().reverse().map((d) => <a class="chip" href={`/live/${d}`}>{fmtDate(d, false)}</a>)}
+    <span class="chip on">{fmtDate(anchor)}</span>
+    {recentDays.map((d) => <a class="chip" href={`/live/${d}`}>{fmtDate(d, false)}</a>)}
+  </nav>
+
+  <h2>{anyPlayed ? 'Results' : 'Fixtures'} · {fmtDate(anchor)}</h2>
+  {Object.keys(byLeague).length === 0 && <div class="empty">No matches published for this date. Try another date above.</div>}
+  {leagues.filter((l) => byLeague[l.id]).map((l) => (
+    <div class="comp-block">
+      <div class="cb-head">
+        <h3><a href={`/competitions/${l.id}`}>{l.name}</a> <span class="tiny muted">· {l.country}</span></h3>
+        <a class="more small" href={`/competitions/${l.id}`} style="color:var(--lime)">Table →</a>
+      </div>
+      {byLeague[l.id].map((m) => <MatchRow m={m} />)}
+    </div>
+  ))}
+
+  <section class="section">
+    <h2>Standings at a glance</h2>
+    <div class="grid g2">
+      {leagues.slice(0, 4).map((l) => (
+        <div>
+          <h3><a href={`/competitions/${l.id}`}>{l.name}</a></h3>
+          <StandingsTable table={l.table.slice(0, 8)} compact />
+        </div>
+      ))}
+    </div>
+    <p style="margin-top:12px"><a class="btn ghost" href="/competitions">All league tables</a></p>
+  </section>
+</Base>

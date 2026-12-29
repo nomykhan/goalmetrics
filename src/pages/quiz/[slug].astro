@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuizBox from '../../components/QuizBox.astro';
+import { quizzes } from '../../lib/site';
+export function getStaticPaths() { return (quizzes as any[]).map((q) => ({ params: { slug: q.slug } })); }
+const q = (quizzes as any[]).find((x) => x.slug === Astro.params.slug)!;
+const others = (quizzes as any[]).filter((x) => x.slug !== q.slug);
+const ld = { '@context': 'https://schema.org', '@type': 'Quiz', name: q.title, about: 'Association football', educationalLevel: 'Beginner to expert' };
+---
+<Base title={q.title} description={`${q.dek} ${q.questions.length} questions with instant explanations. Free, no login.`} path={`/quiz/${q.slug}`} jsonld={[ld]}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/quiz">Quizzes</a> / {q.title}</div>
+    <p class="eyebrow">{q.questions.length} questions</p>
+    <h1>{q.title}</h1>
+    <p class="lead">{q.dek}</p>
+  </div>
+  <div class="split">
+    <div><QuizBox questions={q.questions} title={q.title} slug={q.slug} /></div>
+    <aside class="panel">
+      <h3>More quizzes</h3>
+      <div class="chips">{others.map((o) => <a class="chip" href={`/quiz/${o.slug}`}>{o.title}</a>)}</div>
+      <p class="small muted" style="margin:0">Questions are generated from our curated World Cup and club data, or written by the editorial desk. Each answer shows why it is correct.</p>
+    </aside>
+  </div>
+</Base>

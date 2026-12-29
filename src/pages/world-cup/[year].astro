@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import TeamBadge from '../../components/TeamBadge.astro';
+import Freshness from '../../components/Freshness.astro';
+import { tournaments, lineups } from '../../lib/site';
+export function getStaticPaths() { return tournaments.world_cup.editions.map((e) => ({ params: { year: String(e.year) } })); }
+const e = tournaments.world_cup.editions.find((x) => String(x.year) === Astro.params.year)!;
+const eds = tournaments.world_cup.editions;
+const idx = eds.indexOf(e);
+const prev = eds[idx - 1]; const next = eds[idx + 1];
+const lu = (lineups as any[]).find((l) => l.date.startsWith(String(e.year)));
+const finalScore = e.final_score.split('(')[0].trim();
+---
+<Base title={`${e.year} FIFA World Cup: ${e.champion} beat ${e.runner_up}`} description={`${e.year} FIFA World Cup in ${e.host}. Final: ${e.champion} ${e.final_score} ${e.runner_up} at ${e.final_venue}. Third: ${e.third}. Top scorer: ${e.top_scorer} (${e.top_scorer_goals}).`} path={`/world-cup/${e.year}`}>
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / {e.year}</div>
+    <p class="eyebrow">FIFA World Cup · {e.host}</p>
+    <h1>{e.year} World Cup: {e.champion} are champions</h1>
+    <p class="lead">{e.note}</p>
+  </div>
+  <Freshness kind="curated" />
+  <div class="hero-main atlas atlas-grid" style="min-height:0;border-color:#e4d6b6;background:radial-gradient(120% 120% at 100% 0%, rgba(214,69,69,.14), transparent 45%), var(--cream)">
+    <div>
+      <div class="date-line" style="color:#5d6885"><span class="tag" style="background:var(--navy);color:#fff">Final</span> &nbsp;{e.final_venue}</div>
+      <div class="hero-match" style="margin-top:18px">
+        <div class="tm" style="color:var(--navy)"><TeamBadge team={e.champion} size="xl" /><span>{e.champion}</span></div>
+        <div class="big num" style="color:var(--navy)">{finalScore}{e.final_score.includes('penalties') ? <small style="color:var(--crimson)">{e.final_score.match(/\(([^)]+)\)/)?.[1]}</small> : <small style="color:#5d6885">&nbsp;</small>}</div>
+        <div class="tm" style="color:var(--navy)"><TeamBadge team={e.runner_up} size="xl" /><span>{e.runner_up}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="panel"><p class="eyebrow">Champion</p><h3 style="margin:0">{e.champion}</h3></div>
+    <div class="panel"><p class="eyebrow">Runner-up</p><h3 style="margin:0">{e.runner_up}</h3></div>
+    <div class="panel"><p class="eyebrow">Third place</p><h3 style="margin:0">{e.third}</h3></div>
+    <div class="panel"><p class="eyebrow">Fourth place</p><h3 style="margin:0">{e.fourth}</h3></div>
+    <div class="panel"><p class="eyebrow">Host</p><h3 style="margin:0">{e.host}</h3></div>
+    <div class="panel"><p class="eyebrow">Top scorer</p><h3 style="margin:0">{e.top_scorer}</h3><p class="small muted" style="margin:2px 0 0">{e.top_scorer_team} · {e.top_scorer_goals} goals</p></div>
+    <div class="panel"><p class="eyebrow">Golden Ball</p><h3 style="margin:0">{e.golden_ball || 'Not awarded before 1982'}</h3></div>
+    <div class="panel"><p class="eyebrow">Final venue</p><h3 style="margin:0;font-size:.98rem">{e.final_venue}</h3></div>
+  </div>
+  {lu ? (
+    <section class="section" id="lineups">
+      <h2>Final line-ups</h2>
+      <p class="small muted">{lu.score} · {lu.venue}</p>
+      <div class="grid g2">
+        {[lu.home, lu.away].map((t: any) => (
+          <div class="pitch-card">
+            <p class="eyebrow" style="color:#c6f432">{t.team} · {t.formation}</p>
+            <ol class="xi">{t.xi.map((n: string, i: number) => <li><span class="no">{i + 1}</span>{n}</li>)}</ol>
+            <p class="eyebrow" style="color:#9fe0b0;margin-top:14px">Substitutes used</p>
+            <ul class="small" style="margin:0;padding-left:18px;position:relative;z-index:1">{t.subs.map((s: string) => <li>{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="legend-note">{lu.source} <a href="/world-cup/lineups" style="text-decoration:underline">All curated line-ups →</a></p>
+    </section>
+  ) : (
+    <p class="notice warn" style="margin-top:14px"><span><strong>Final line-ups not yet in our curated archive.</strong> We add confirmed line-ups only when we can verify them against FIFA and major archives. See the <a href="/world-cup/lineups" style="text-decoration:underline">line-ups archive</a>.</span></p>
+  )}
+  <section class="section">
+    <h2>Read the story</h2>
+    <div class="grid g2">
+      {e.year === 2022 && <a class="card" href="/history/articles/qatar-2022-final"><h3>The greatest final: Argentina and France</h3><p class="small muted" style="margin:0">3-3 after extra time, two hat-tricks, a shootout in Lusail.</p></a>}
+      {e.year === 1950 && <a class="card" href="/history/articles/maracanazo-1950"><h3>The Maracanazo</h3><p class="small muted" style="margin:0">How Uruguay silenced 200,000 Brazilians.</p></a>}
+      {e.year === 1954 && <a class="card" href="/history/articles/miracle-of-bern"><h3>The Miracle of Bern</h3><p class="small muted" style="margin:0">West Germany 3-2 Hungary in the rain.</p></a>}
+      {e.year === 2014 && <a class="card" href="/history/articles/seven-one-belo-horizonte"><h3>Belo Horizonte, 2014: the night Brazil lost 1-7</h3><p class="small muted" style="margin:0">Five goals in 29 minutes.</p></a>}
+      {e.year === 1966 && <a class="card" href="/history/articles/wembley-goal-1966"><h3>1966 and the Wembley goal</h3><p class="small muted" style="margin:0">The goal that has never stopped being argued about.</p></a>}
+      {![1950, 1954, 1966, 2014, 2022].includes(e.year) && <a class="card" href="/history/timeline"><h3>Football timeline</h3><p class="small muted" style="margin:0">Follow football’s history decade by decade.</p></a>}
+      <a class="card" href="/world-cup/champions"><h3>All champions</h3><p class="small muted" style="margin:0">Every World Cup winner and the tally by nation.</p></a>
+    </div>
+  </section>
+  <nav class="chips" style="justify-content:space-between;margin-top:24px">
+    <span>{prev ? <a class="chip" href={`/world-cup/${prev.year}`}>← {prev.year}: {prev.champion}</a> : ''}</span>
+    <span>{next ? <a class="chip" href={`/world-cup/${next.year}`}>{next.year}: {next.champion} →</a> : <a class="chip" href="/world-cup">All editions</a>}</span>
+  </nav>
+</Base>

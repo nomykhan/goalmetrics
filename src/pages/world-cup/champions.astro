@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freshness from '../../components/Freshness.astro';
+import { tournaments } from '../../lib/site';
+const wc = tournaments.world_cup; const ww = tournaments.women_world_cup;
+---
+<Base title="FIFA World Cup champions: every winner, men’s and women’s" description="Every FIFA World Cup champion from Uruguay 1930 to Spain 2026 and every Women's World Cup winner from 1991 to 2023, with titles by nation." path="/world-cup/champions">
+  <div class="page-hero">
+    <div class="crumbs"><a href="/world-cup">World Cup</a> / Champions</div>
+    <p class="eyebrow">Atlas · Records</p>
+    <h1>World Cup champions</h1>
+  </div>
+  <Freshness kind="curated" />
+  <section class="split section" style="margin-top:16px">
+    <div>
+      <h2>Men’s World Cup</h2>
+      <ul class="record-list">
+        {wc.tally.map(([n, v]: any) => <li style="border-color:var(--line)"><a href="/world-cup">{n}</a><span class="v">{v}</span></li>)}
+      </ul>
+      <p class="small muted" style="margin-top:14px">Eight nations have won the men’s World Cup. Thirteen of the 23 tournaments have been won by Brazil, Germany or Italy. Netherlands have reached three finals without winning.</p>
+    </div>
+    <div>
+      <h2>Women’s World Cup</h2>
+      <ul class="record-list">
+        {ww.tally.map(([n, v]: any) => <li style="border-color:var(--line)"><span>{n}</span><span class="v">{v}</span></li>)}
+      </ul>
+      <p class="small muted" style="margin-top:14px">The USA have won half of all women’s titles (4 of 9). Germany (2), Norway (1), Japan (1) and Spain (1) are the other champions.</p>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Every final</h2>
+    <div class="tbl-wrap">
+      <table class="tbl"><thead><tr><th scope="col" style="text-align:left">Year</th><th scope="col" style="text-align:left">Winner</th><th scope="col">Score</th><th scope="col" style="text-align:left">Runner-up</th><th scope="col" style="text-align:left" class="hide-m">Venue</th></tr></thead>
+        <tbody>{wc.editions.map((e: any) => <tr><td style="text-align:left" class="num"><a href={`/world-cup/${e.year}`}>{e.year}</a></td><td style="text-align:left"><b>{e.champion}</b></td><td class="num">{e.final_score.split('(')[0].trim()}</td><td style="text-align:left">{e.runner_up}</td><td style="text-align:left muted hide-m">{e.final_venue}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <style>@media (max-width: 700px) { .hide-m { display: none; } }</style>
+  </section>
+</Base>
