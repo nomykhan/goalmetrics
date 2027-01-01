@@ -35,6 +35,7 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
   <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  {import.meta.env.PROD && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0403a05f990e4102bf982110a6d648e4"}'></script>}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
