@@ -94,7 +94,10 @@ def get_soup(title: str):
     for attempt in range(3):
         try:
             html = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=40).read()
-            return BeautifulSoup(html, 'lxml')
+            try:
+                return BeautifulSoup(html, 'lxml')
+            except Exception:
+                return BeautifulSoup(html, 'html.parser')
         except Exception as e:
             print('  retry', e); time.sleep(3)
     return None
